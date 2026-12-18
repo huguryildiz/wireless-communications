@@ -1,0 +1,22 @@
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Copyright (c) 2026 Hüseyin Uğur Yıldız
+
+This license applies to the original course content in this repository: the
+slide text, the redrawn figures, the worked examples and the course plan. The
+source content is in `slides/src/ch1/` through `slides/src/ch6/` and in
+`docs/`. Published slide decks built from these files carry the same license.
+
+You are free to share and adapt this material for non-commercial purposes,
+provided you give appropriate credit, link to this license, indicate changes,
+and license your adaptations under the same terms. You may not imply that the
+licensor endorses you or your use.
+
+The full legal code is at:
+https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+A plain-language summary is at:
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Material in `source/` is third-party and is not licensed by this repository.
+It is not reproduced, quoted or redistributed here.

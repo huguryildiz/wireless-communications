@@ -1,0 +1,25 @@
+# --- macOS ---
+.DS_Store
+._*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+
+# --- Restricted reference material (kept on disk, never tracked) ---
+# Public lecture slides from other universities and textbooks. They are read,
+# never reproduced or redistributed. A fresh clone will not contain any of it.
+source/
+
+# --- Lecture slides: generated decks ---
+slides/out/
+slides/pdf/
+slides/src/c*.body.html
+
+# --- Local working area ---
+.claude/*
+!.claude/settings.json
+.vscode/
+*.tmp
+*.log
