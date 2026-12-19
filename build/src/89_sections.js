@@ -70,6 +70,22 @@ CONTENT.SECTIONS = {
         'm2-echo','m2-pdp','m2-pdp-b','m2-typical','m2-filter','m2-filter-b','m2-bc','m2-bc-b','m2-ex-pdp','m2-ex-pdp-b',
         'm2-flat-f','m2-flat-t','m2-ex-systems','m2-four','m2-real-delay','m2-lab-delay'] },
     { n:'2.4', title:'Summary',                                 ids:['m2-chain','m2-quick','m2-synth'] }
+  ],
+
+  M3: [
+    { n:'3.0', title:'Opening',                                 ids:['m3-open'] },
+    { n:'3.1', title:'Modulation and error rates in fading',    ids:[
+        'm3-bits', 'm3-const', 'm3-snr', 'm3-noise', 'm3-bpsk', 'm3-bpsk-b', 'm3-qam', 'm3-qam-b',
+        'm3-curves', 'm3-ex-price', 'm3-ex-price-b', 'm3-fadesnr', 'm3-berinst', 'm3-avg', 'm3-avg-b',
+        'm3-deep', 'm3-awgn-ray', 'm3-penalty', 'm3-higher', 'm3-higher-b', 'm3-ex-link', 'm3-ex-link-b',
+        'm3-outage', 'm3-outage-b', 'm3-ex-outage', 'm3-ex-outage-b', 'm3-which', 'm3-real-fade',
+        'm3-lab-ber'] },
+    { n:'3.2', title:'Diversity',                               ids:[
+        'm3-idea', 'm3-both', 'm3-both-b', 'm3-sources', 'm3-space', 'm3-ex-phone', 'm3-ex-phone-b',
+        'm3-struct', 'm3-sc', 'm3-sc-b', 'm3-mrc', 'm3-mrc-b', 'm3-mrc-gain', 'm3-egc', 'm3-egc-b',
+        'm3-three', 'm3-which-comb', 'm3-mrc-ber', 'm3-mrc-ber-b', 'm3-gain', 'm3-dim', 'm3-compare',
+        'm3-ex-far', 'm3-ex-far-b', 'm3-real-div', 'm3-lab-div'] },
+    { n:'3.3', title:'Summary',                                 ids:['m3-chain', 'm3-quick', 'm3-synth'] }
   ]
 };
 
@@ -112,7 +128,26 @@ CONTENT.BOOK = {
      coherence bandwidth and flat against selective fading (3.3.3) */
   'm2-echo':'3.1', 'm2-pdp':'3.3.2', 'm2-pdp-b':'3.3.2', 'm2-typical':'3.1', 'm2-filter':'3.3.3', 'm2-filter-b':'3.3.3',
   'm2-bc':'3.3.3', 'm2-bc-b':'3.3.3', 'm2-ex-pdp':'3.3.2', 'm2-ex-pdp-b':'3.3.2, 3.3.3', 'm2-flat-f':'3.3.3', 'm2-flat-t':'3.3, 3.3.2',
-  'm2-ex-systems':'3.3.3', 'm2-real-delay':'3.1, 3.3.2, 3.3.3', 'm2-lab-delay':'3.3.3'
+  'm2-ex-systems':'3.3.3', 'm2-real-delay':'3.1, 3.3.2, 3.3.3', 'm2-lab-delay':'3.3.3',
+
+  /* 3.1 · signal space and amplitude-phase constellations (5.3, 5.3.2, 5.3.3), SNR per bit (6.1.1),
+     error rates of BPSK and QPSK (6.1.2) and of MQAM (6.1.4), outage (6.3.1), average error rate (6.3.2),
+     Craig's form of Q (6.2). The exact Gray bit error rate of 16-QAM and its Rayleigh average are derived
+     in the scenes from (6.18)-(6.22) and (6.60) and carry the section anchor only. */
+  'm3-bits':'5.3', 'm3-const':'5.3.2, 5.3.3', 'm3-snr':'6.1.1', 'm3-noise':'6.1.1', 'm3-bpsk':'6.1.2', 'm3-bpsk-b':'6.1.2',
+  'm3-qam':'6.1.4', 'm3-qam-b':'6.1.4', 'm3-curves':'6.1.2, 6.1.4', 'm3-ex-price':'6.1.2, 6.1.4', 'm3-ex-price-b':'6.1.4',
+  'm3-fadesnr':'6.3', 'm3-berinst':'6.3.2', 'm3-avg':'6.2, 6.3.2', 'm3-avg-b':'6.3.2', 'm3-deep':'6.3.2', 'm3-awgn-ray':'6.3.2',
+  'm3-penalty':'6.3.2', 'm3-higher':'6.3.2', 'm3-higher-b':'6.3.2', 'm3-ex-link':'6.1.2, 6.3.2', 'm3-ex-link-b':'6.3.2',
+  'm3-outage':'6.3.1', 'm3-outage-b':'6.3.1', 'm3-ex-outage':'6.3.1', 'm3-ex-outage-b':'6.3.1', 'm3-which':'6.3',
+  'm3-real-fade':'6.1, 6.3', 'm3-lab-ber':'6.1, 6.3.1, 6.3.2',
+
+  /* 3.2 · independent fading paths (7.1), receiver model, array gain and diversity order (7.2.1), selection (7.2.2),
+     equal-gain (7.2.4), maximal-ratio (7.2.5), moment generating functions (7.4.1), correlation over a distance (3.2.1) */
+  'm3-idea':'7.1', 'm3-both':'7.2.2', 'm3-both-b':'7.2.2', 'm3-sources':'7.1', 'm3-space':'3.2.1, 7.1', 'm3-ex-phone':'7.1', 'm3-ex-phone-b':'7.1, 3.3.4',
+  'm3-struct':'7.2.1', 'm3-sc':'7.2.2', 'm3-sc-b':'7.2.2', 'm3-mrc':'7.2.5', 'm3-mrc-b':'7.2.5', 'm3-mrc-gain':'7.2.5',
+  'm3-egc':'7.2.4', 'm3-egc-b':'7.2.4', 'm3-three':'7.2', 'm3-which-comb':'7.2', 'm3-mrc-ber':'7.2.5', 'm3-mrc-ber-b':'6.2, 7.4.1',
+  'm3-gain':'7.1, 7.2.1', 'm3-dim':'7.2.2, 7.2.5', 'm3-compare':'7.2', 'm3-ex-far':'7.2.5', 'm3-ex-far-b':'2.5.1, 7.2.5',
+  'm3-real-div':'7.1, 7.2', 'm3-lab-div':'7.2'
 };
 
 /* ---- derivation --------------------------------------------------------
