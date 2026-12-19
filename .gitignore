@@ -23,3 +23,5 @@ slides/src/c*.body.html
 .vscode/
 *.tmp
 *.log
+slides/src/ch*/part*.body.html
+slides/src/ch*/tex_all.json
