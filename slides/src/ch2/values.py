@@ -111,7 +111,7 @@ EX4['ratio'] = EX4['T'] / EX4['Tc']; EX4['burst_Tc'] = EX4['burst'] / EX4['Tc']
 
 # Delay and delay spread
 EXTRA_300M = 300.0 / C                                     # 1 microsecond
-DELAY_TYPICAL = {'indoor': (10e-9, 1000e-9), 'suburb': (200e-9, 2000e-9), 'city': (1e-6, 30e-6)}   # Goldsmith 2005 Sec. 3.1
+DELAY_TYPICAL = {'indoor': (10e-9, 1000e-9), 'urban': (1e-6, 10e-6), 'rural': (10e-6, 100e-6)}   # Goldsmith March 2020 draft Sec. 3.1
 
 
 def delay_stats(profile):

@@ -66,12 +66,13 @@ def fig_typical():
     for t, nm in ((10e-9, '10 ns'), (100e-9, '100 ns'), (1e-6, '1 µs'), (10e-6, '10 µs'), (100e-6, '100 µs')):
         s += f'<line x1="{X(t):.1f}" y1="352" x2="{X(t):.1f}" y2="368" stroke="{INK}" stroke-width="2"/>' + lab(X(t), 400, nm, 24)
         s += f'<line x1="{X(t):.1f}" y1="40" x2="{X(t):.1f}" y2="352" stroke="#E1E4EE" stroke-width="1.5"/>'
-    for i, (nm, (a, b), c) in enumerate((('Indoor', V.DELAY_TYPICAL['indoor'], BLUE), ('Suburb', V.DELAY_TYPICAL['suburb'], NAVY), ('City', V.DELAY_TYPICAL['city'], RED))):
+    for i, (nm, (a, b), c) in enumerate((('Indoor', V.DELAY_TYPICAL['indoor'], BLUE), ('Urban', V.DELAY_TYPICAL['urban'], NAVY), ('Rural', V.DELAY_TYPICAL['rural'], RED))):
         y = 60 + i * 100
         s += f'<rect x="{X(a):.1f}" y="{y}" width="{X(b)-X(a):.1f}" height="56" fill="{c}" opacity="0.85"/>' + lab(x0 - 20, y + 38, nm, 32, 'end', c, 700)
-        s += lab(X(b) + 14, y + 38, {0: '10 ns – 1 µs', 1: '0.2 – 2 µs', 2: '1 – 30 µs'}[i], 26, 'start', c, 700)
+        txt = {0: '10 ns – 1 µs', 1: '1 – 10 µs', 2: '10 – 100 µs'}[i]
+        s += lab(X(b) + 14, y + 38, txt, 26, 'start', c, 700) if i < 2 else lab(X(a) - 14, y + 38, txt, 26, 'end', c, 700)   # rural label sits left of its bar
     s += lab(X(10e-9), 118, '10 ns – 1 µs', 24, 'start', '#FFFFFF', 700) if False else ''
-    return svg(W, H, s, 'Typical RMS delay spread ranges on a log axis: indoor 10 nanoseconds to 1 microsecond, suburbs 0.2 to 2 microseconds, cities 1 to 30 microseconds', scale=0.97)
+    return svg(W, H, s, 'Typical RMS delay spread ranges on a log axis: indoor 10 nanoseconds to 1 microsecond, urban microcells 1 to 10 microseconds, rural macrocells 10 to 100 microseconds', scale=0.97)
 
 
 def fig_filter():
@@ -204,8 +205,8 @@ def build():
     out.append(slide(EB4, 'The power delay profile', body, aside=f'Learns: the profile and the RMS delay spread. Profile (0, 0 dB), (0.8 us, -3 dB), (2.65 us, -6 dB): mean delay {V.EX5["mu"]*1e6:.3f} us, RMS spread {V.EX5["sd"]*1e6:.3f} us (values.EX5, power-weighted, by hand: mean 0.609 us, variance 0.819 us^2). The arrow starts at the mean delay and is one RMS spread long. Goldsmith 2005 Sec. 3.3.1.'))
 
     body = ('<div class="stage">' + fig_typical()
-            + '<p class="ann f" style="margin-top:10px">Indoors the echoes are close in time; in a city, far buildings and hills deliver echoes several microseconds late. The ranges are typical, not limits.</p></div>')
-    out.append(slide(EB4, 'Typical delay spreads', body, aside='Learns: typical RMS delay spreads. Goldsmith 2005 Sec. 3.1: indoor 10 to 1000 ns, suburbs 200 to 2000 ns, urban 1 to 30 us.'))
+            + '<p class="ann f" style="margin-top:10px">Indoors the echoes are close in time; outdoors, far buildings and hills deliver echoes microseconds to tens of microseconds late. The ranges are typical, not limits.</p></div>')
+    out.append(slide(EB4, 'Typical delay spreads', body, aside='Learns: typical RMS delay spreads. Goldsmith March 2020 draft Sec. 3.1: indoor 10 to 1000 ns, urban microcells 1 to 10 us, rural macrocells 10 to 100 us.'))
 
     e = V.EX5
     st = Steps()
@@ -282,7 +283,7 @@ def build():
     out.append(slide(EB4, 'Classify the channel', body, st='Practice', aside='Practice. Rule: the channel is nearly constant over the packet if the packet is at most T_c/5 (answers Yes, Yes, No; no slow or fast verdict, the symbol time is not given); flat if B at most B_c/5, selective if at least 5 B_c. Answer key (values.PRACT): ' + key + '. The train link: f_D = 1388 Hz at 83.3 m/s and 5 GHz, T_c = 0.72 ms, shorter than the 1 ms packet.'))
 
     out.append(summary_slide(EB4, EB4, [
-        ('Delay spread', '<p class="lead" style="font-size:32px">Echoes arrive late. The RMS delay spread is 10 ns to 1 µs indoors and 1 to 30 µs in cities.</p>'),
+        ('Delay spread', '<p class="lead" style="font-size:32px">Echoes arrive late. The RMS delay spread is 10 ns to 1 µs indoors and 1 to 100 µs outdoors.</p>'),
         ('Coherence bandwidth', M('B_c \\approx 1/\\sigma_\\tau', 40)),
         ('Flat or selective', '<p class="lead" style="font-size:32px">Compare the signal bandwidth with B<sub>c</sub>. A wide signal sees notches and inter-symbol interference.</p>'),
         ('Four kinds', '<p class="lead" style="font-size:32px">Slow or fast in time, flat or selective in frequency. A frequency-selective channel can be static or time-varying.</p>')],

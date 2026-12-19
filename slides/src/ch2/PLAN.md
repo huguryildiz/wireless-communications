@@ -39,7 +39,7 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 33 | opener | Delay spread and frequency selectivity | Start of the section. |
 | 34 | teaching | Echoes arrive late | a longer route means a later copy. 300 m / (3e8 m/s) = 1 us (values.EXTRA_300M). Route lengths and strengths are illustrative. |
 | 35 | teaching | The power delay profile | the profile and the RMS delay spread. Profile (0, 0 dB), (0.8 us, -3 dB), (2.65 us, -6 dB): mean delay 0.609 us, RMS spread 0.905 us (values.EX5, power-weighted, by hand: mean 0.609 us, variance 0.819 us^2). The arrow starts at the mean delay and is one RMS spread long. Goldsmith 2005 Sec. 3.3.1. |
-| 36 | teaching | Typical delay spreads | typical RMS delay spreads. Goldsmith 2005 Sec. 3.1: indoor 10 to 1000 ns, suburbs 200 to 2000 ns, urban 1 to 30 us. |
+| 36 | teaching | Typical delay spreads | typical RMS delay spreads. Goldsmith March 2020 draft Sec. 3.1: indoor 10 to 1000 ns, urban microcells 1 to 10 us, rural macrocells 10 to 100 us. |
 | 37 | example | From a profile to a coherence bandwidth · Example 5 | Worked solution: (a) Find the coherence bandwidth.; (b) Two carriers 50 kHz apart: do they fade together? And two that are 2 MHz apart? |
 | 38 | teaching | The channel as a filter | echoes make the frequency response ripple. Two paths, echo amplitude 0.8 of the direct path, delay 0.2 us and 1 us; notches fall where the echo is half a cycle out of step with the direct path. |
 | 39 | teaching | Coherence bandwidth | coherence bandwidth Bc ~ 1/sigma. Goldsmith 2005 Sec. 3.3.2: Bc ~ 1/sigma, with constants such as 0.02/sigma (correlation 0.9) and 0.2/sigma (correlation 0.5) in use. Response: the three-path profile of Example 5 with fixed path phases. |

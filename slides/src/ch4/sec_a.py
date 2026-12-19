@@ -90,11 +90,11 @@ def fig_rule():
         s += f'<line x1="{x}" x2="{x+w}" y1="{Y(T):.1f}" y2="{Y(T):.1f}" stroke="{BLUE}" stroke-width="3" stroke-dasharray="14 8"/>'
         s += lab(x + w + 14, Y(T) + 8, name, 24, 'start', BLUE, 700)
     s += lab(x - 100, 36, 'Typical delay spread (Chapter 2)', 24, 'start', INK, 700)
-    for k, (name, (a, b), col) in enumerate((('indoor', (1e-8, 1e-6), '#9FB6E3'), ('suburb', (2e-7, 2e-6), '#E9B824'), ('city', (1e-6, 3e-5), '#C8102E'))):
+    for k, (name, (a, b), col) in enumerate((('indoor', (1e-8, 1e-6), '#9FB6E3'), ('urban', (1e-6, 1e-5), '#E9B824'), ('rural', (1e-5, 1e-4), '#C8102E'))):
         yy = 52 + k * 30
         s += f'<rect x="{X(a):.1f}" y="{yy}" width="{X(b) - X(a):.1f}" height="24" fill="{col}" fill-opacity="0.8"/>'
         s += lab(X(a) + 8, yy + 19, name, 22, 'start', INK if col != '#C8102E' else '#FFFFFF', 700)
-    return svg(W, H, s, 'Symbol time against RMS delay spread on log scales. A diagonal line marks symbol time equal to ten times the delay spread. Above the line ISI is small, below it ISI is likely and an equalizer may be needed. Three dashed lines show the symbol times of GSM, 5 and 20 megasymbols per second. Bars along the top show typical delay spreads for indoor, suburban and city environments')
+    return svg(W, H, s, 'Symbol time against RMS delay spread on log scales. A diagonal line marks symbol time equal to ten times the delay spread. Above the line ISI is small, below it ISI is likely and an equalizer may be needed. Three dashed lines show the symbol times of GSM, 5 and 20 megasymbols per second. Bars along the top show typical delay spreads for indoor, urban microcell and rural macrocell environments')
 
 
 def fig_eye_read():
@@ -151,7 +151,7 @@ def build():
             + '<p class="lead f" style="font-size:30px;margin-top:16px">Rule of thumb: ISI stays small when the <b>symbol time is at least about ten times the RMS delay spread</b>.</p>'
             + '<p class="ann f" style="margin-top:12px">Same idea as Chapter 2, seen in time: a symbol shorter than the echoes cannot hide them. The factor 10 is approximate.</p>'
             + '</div></div></div>')
-    out.append(slide(EB1, 'The symbol time rule', body, aside='Learns: Ts >= about 10 sigma means ISI is small (Week 8 formula of the course plan). Delay-spread bands: Chapter 2 values.DELAY_TYPICAL (Goldsmith 2005 Sec. 3.1): indoor 10 ns to 1 us, suburb 0.2 to 2 us, city 1 to 30 us. The rule of thumb is approximate; Goldsmith writes the condition as Ts much larger than sigma. GSM symbol time 3.69 us from 270.833 ksymbol/s (3GPP TS 45.001). Chapter 2 called a channel flat when B is at most Bc/5; the safer factor 10 is used here for ISI.', k=0.97))
+    out.append(slide(EB1, 'The symbol time rule', body, aside='Learns: Ts >= about 10 sigma means ISI is small (Week 8 formula of the course plan). Delay-spread bands: Chapter 2 values.DELAY_TYPICAL (Goldsmith March 2020 draft Sec. 3.1): indoor 10 ns to 1 us, urban microcell 1 to 10 us, rural macrocell 10 to 100 us. The rule of thumb is approximate; Goldsmith writes the condition as Ts much larger than sigma. GSM symbol time 3.69 us from 270.833 ksymbol/s (3GPP TS 45.001). Chapter 2 called a channel flat when B is at most Bc/5; the safer factor 10 is used here for ISI.', k=0.97))
 
     # Example 1
     G_, S5, S20 = list(V.SYSTEMS); O_, C_ = list(V.SIGMAS)
