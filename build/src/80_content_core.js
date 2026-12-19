@@ -41,7 +41,7 @@ const CONTENT = {
      of what it points into. Course chapter numbers and textbook chapter
      numbers differ, so an anchor is never rendered as a bare number. */
   BOOKMARK:'AG',
-  BOOKREF:'Goldsmith, <i>Wireless Communications</i>, Cambridge University Press, 2005',
+  BOOKREF:'Goldsmith, <i>Wireless Communications</i>, draft of March 2020 for Stanford EE359',
 
   /* On screen the mark is an open book drawn as inline SVG in `currentColor`,
      because the artifact is one offline file and fetches nothing. */

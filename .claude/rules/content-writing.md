@@ -12,7 +12,7 @@ These rules apply to the artifact, notes, PDFs, practice questions, and instruct
 
 ## Who this is for
 
-Second-year undergraduates. This constraint decides every writing question, and it outranks
+Senior undergraduates. This constraint decides every writing question, and it outranks
 completeness, elegance and rigour for its own sake.
 
 - **Plain first, formal second.** Every scene says what is going on in ordinary words before it says

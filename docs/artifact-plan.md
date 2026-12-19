@@ -40,7 +40,7 @@ So `DESIGN.md` and the content rules are taken from `communication-systems` unch
 
 Module numbers equal the chapter numbers of the slide decks, so a student sees "Chapter 3" in both.
 
-Textbook anchors point to Goldsmith (*Wireless Communications*, 2005), the catalog textbook. The engine prints one textbook mark per course. Trunking and handoff (M6) are developed in Rappaport, not in Goldsmith, so those sections name Rappaport in a card and carry no anchor.
+Textbook anchors point to the March 2020 draft of Goldsmith, *Wireless Communications*, that Stanford EE359 posts for its students. Its chapters match the 2005 catalog edition, but its section, equation and table numbers differ, so every anchor is looked up in the draft. The engine prints one textbook mark per course. Trunking and handoff (M6) are developed in Rappaport, not in Goldsmith, so those sections name Rappaport in a card and carry no anchor.
 
 ## Laboratories
 

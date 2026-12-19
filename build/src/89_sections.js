@@ -34,6 +34,28 @@ CONTENT.CHAPTERS = [
    ids it holds. The cover takes no address. A module whose scenes are not
    written yet has no entry. */
 CONTENT.SECTIONS = {
+
+  M0: [
+    { n:'0', ids:['m0-howto'] }
+  ],
+
+  M1: [
+    { n:'1.0', title:'Opening',                                 ids:['m1-open'] },
+    { n:'1.1', title:'Wireless communications today',           ids:[
+        'm1-hard','m1-link','m1-history','m1-gens','m1-spectrum','m1-terms'] },
+    { n:'1.2', title:'Decibels, noise and the link budget',     ids:[
+        'm1-db','m1-noise','m1-noise-b','m1-snr','m1-budget','m1-budget-b','m1-margin',
+        'm1-ex-wifi','m1-ex-wifi-b','m1-real-budget','m1-lab-budget'] },
+    { n:'1.3', title:'Path loss',                               ids:[
+        'm1-scales','m1-mech','m1-friis','m1-friis-b','m1-freq','m1-ex-fspl',
+        'm1-tworay','m1-tworay-b','m1-tworay-c','m1-logdist','m1-logdist-b','m1-exponents',
+        'm1-hata','m1-indoor','m1-ex-radius','m1-ex-radius-b','m1-real-path','m1-lab-path'] },
+    { n:'1.4', title:'Shadowing and coverage',                  ids:[
+        'm1-scatter','m1-shadow','m1-shadow-b','m1-combined','m1-outage','m1-outage-b','m1-margin-tab',
+        'm1-ex-edge','m1-ex-power','m1-ex-power-b','m1-cover','m1-cover-b','m1-cover-c','m1-ex-cover',
+        'm1-real-shadow','m1-lab-outage'] },
+    { n:'1.5', title:'Summary',                                 ids:['m1-chain','m1-quick','m1-synth'] }
+  ]
 };
 
 /* ---- textbook anchors --------------------------------------------------
@@ -41,6 +63,22 @@ CONTENT.SECTIONS = {
    Rappaport, not Goldsmith; those scenes name Rappaport in a card and carry
    no anchor here. */
 CONTENT.BOOK = {
+  /* 1.1 · Goldsmith Ch. 1: history (1.1), systems (1.2), spectrum (1.3), challenges (1.6) */
+  'm1-hard':'1.6', 'm1-link':'2.1, 2.2', 'm1-history':'1.1', 'm1-gens':'1.1.3', 'm1-spectrum':'1.3', 'm1-terms':'1.2.2',
+  /* 1.2 · dBm and the link budget (2.3, footnote 3), SNR and P_min (2.2, 2.7.2).
+     The kTB noise floor is not developed in the book's Chapter 2, so those scenes carry no anchor. */
+  'm1-db':'2.3', 'm1-snr':'2.2, 2.7.2', 'm1-budget':'2.3', 'm1-budget-b':'2.2, 2.3', 'm1-margin':'2.7.2',
+  'm1-ex-wifi':'2.3, 2.9.6', 'm1-ex-wifi-b':'2.3, 2.9.6', 'm1-real-budget':'2.3', 'm1-lab-budget':'2.3',
+  /* 1.3 · free space (2.3), two rays (2.4), single slope (2.5.1), Hata (2.9.2), indoor (2.9.6) */
+  'm1-scales':'2', 'm1-mech':'2.1, 2.8', 'm1-friis':'2.3', 'm1-friis-b':'2.3', 'm1-freq':'2.3', 'm1-ex-fspl':'2.3',
+  'm1-tworay':'2.4', 'm1-tworay-b':'2.4', 'm1-tworay-c':'2.4', 'm1-logdist':'2.5.1', 'm1-logdist-b':'2.5.1',
+  'm1-exponents':'2.5.1', 'm1-hata':'2.9.2', 'm1-indoor':'2.9.6', 'm1-ex-radius':'2.3, 2.5.1', 'm1-ex-radius-b':'2.5.1',
+  'm1-real-path':'2.3, 2.4, 2.9', 'm1-lab-path':'2.5.1',
+  /* 1.4 · shadowing (2.6), combined model (2.7.1), outage (2.7.2), coverage (2.7.3) */
+  'm1-scatter':'2.6', 'm1-shadow':'2.6', 'm1-shadow-b':'2.6', 'm1-combined':'2.7.1',
+  'm1-outage':'2.7.2', 'm1-outage-b':'2.7.2', 'm1-margin-tab':'2.7.2', 'm1-ex-edge':'2.7.2',
+  'm1-ex-power':'2.7.2', 'm1-ex-power-b':'2.7.2', 'm1-cover':'2.7.3', 'm1-cover-b':'2.7.3', 'm1-cover-c':'2.7.3',
+  'm1-ex-cover':'2.7.3', 'm1-real-shadow':'2.6, 2.7', 'm1-lab-outage':'2.7.2, 2.7.3'
 };
 
 /* ---- derivation --------------------------------------------------------
