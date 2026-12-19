@@ -142,8 +142,8 @@ def build():
 
     body = ('<div class="stage">' + fig_contrib()
             + '<p class="lead f" style="margin-top:10px">At the sampling instant the receiver sees <b>this symbol plus echoes of the earlier ones</b>. Their signs are random, so the echoes sometimes add and sometimes subtract.</p>'
-            + '<p class="ann f" style="margin-top:8px">Example channel: echoes of 0.6 and 0.3 of the size of the symbol. In the worst case only 0.1 of the symbol is left, so a little noise causes an error.</p></div>')
-    out.append(slide(EB1, 'Each sample is a sum', body, aside='Learns: the received sample is the symbol plus ISI terms from earlier symbols. Channel taps 1, 0.6, 0.3 (illustrative); sums 1.9, 0.7, 0.1 are the three cases drawn (arithmetic, sec_a.fig_contrib). The worst-case margin is the eye opening 1 - 0.6 - 0.3 = 0.1.'))
+            + '<p class="ann f" style="margin-top:8px">Example channel: echoes of 0.6 and 0.3 of the size of the symbol. In the worst case only 0.1 of the symbol is left, so a little noise causes an error. More power does not help: the echoes grow with the symbol, so ISI sets an error floor.</p></div>')
+    out.append(slide(EB1, 'Each sample is a sum', body, aside='Learns: the received sample is the symbol plus ISI terms from earlier symbols. Channel taps 1, 0.6, 0.3 (illustrative); sums 1.9, 0.7, 0.1 are the three cases drawn (arithmetic, sec_a.fig_contrib). The worst-case margin is the eye opening 1 - 0.6 - 0.3 = 0.1. Raising the power scales the echoes too, so the BER cannot fall below an ISI floor (irreducible error floor; Stanford EE359 lecture 10).'))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1080px 1fr;gap:30px;align-items:center">'
             + f'<div>{fig_rule()}</div><div>'

@@ -33,7 +33,7 @@ One row per slide, in deck order. Kind: cover, opener, teaching, example or summ
 | 27 | teaching | Faster means more fades · Simulated | fade rate grows with the Doppler shift. Same fading pattern, position = f_D x time (in wavelengths): 5 Hz and 50 Hz. |
 | 28 | teaching | Coherence time | coherence time Tc ~ 1/f_D, with f_D the maximum Doppler shift. Curve: classical correlation J0(2 pi f_D t); at t = 1/f_D it is 0.22. Other constants in use (0.423/f_D, 9/(16 pi f_D)) follow from other correlation levels. Goldsmith 2005 Sec. 3.3.3: Tc ~ 1/B_d. |
 | 29 | example | A packet inside a fade · Example 4 | Worked solution: (a) Find f_D and T_c.; (b) How does the packet compare with T_c? And the burst? |
-| 30 | teaching | Slow fading and fast fading | slow fading means symbol time much shorter than Tc, fast fading means symbol time longer than Tc. Goldsmith 2005 Sec. 3.3.3 and Table of channel types. |
+| 30 | teaching | Slow fading and fast fading | slow fading means symbol time much shorter than Tc, fast fading means symbol time longer than Tc. The words also have a scale meaning (shadowing slow, multipath fast), used in Chapter 1 and in many course notes. Goldsmith 2005 Sec. 3.3.3 and Table of channel types. |
 | 31 | teaching | Fading trace · Demo |  |
 | 32 | summary | Summary · Doppler and time variation | The key results of the section, one per card, and one common mistake. |
 | 33 | opener | Delay spread and frequency selectivity | Start of the section. |

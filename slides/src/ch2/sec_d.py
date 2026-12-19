@@ -199,7 +199,7 @@ def build():
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1250px 1fr;gap:30px;align-items:center">'
             + f'<div>{fig_pdp()}</div><div>'
             + '<p class="lead" style="font-size:30px">The <b>power delay profile</b> lists the power of each copy against its delay.</p>'
-            + '<p class="ann f" style="margin-top:14px">The <b>RMS delay spread</b> measures how widely the power is spread around its average delay. It is not the time between the first and the last echo.</p>'
+            + '<p class="ann f" style="margin-top:14px">The <b>RMS delay spread</b> measures how widely the power is spread around its average delay. It is not the maximum excess delay, the time between the first and the last echo; some texts use that larger number instead.</p>'
             + '</div></div></div>')
     out.append(slide(EB4, 'The power delay profile', body, aside=f'Learns: the profile and the RMS delay spread. Profile (0, 0 dB), (0.8 us, -3 dB), (2.65 us, -6 dB): mean delay {V.EX5["mu"]*1e6:.3f} us, RMS spread {V.EX5["sd"]*1e6:.3f} us (values.EX5, power-weighted, by hand: mean 0.609 us, variance 0.819 us^2). The arrow starts at the mean delay and is one RMS spread long. Goldsmith 2005 Sec. 3.3.1.'))
 
@@ -286,7 +286,7 @@ def build():
         ('Coherence bandwidth', M('B_c \\approx 1/\\sigma_\\tau', 40)),
         ('Flat or selective', '<p class="lead" style="font-size:32px">Compare the signal bandwidth with B<sub>c</sub>. A wide signal sees notches and inter-symbol interference.</p>'),
         ('Four kinds', '<p class="lead" style="font-size:32px">Slow or fast in time, flat or selective in frequency. A frequency-selective channel can be static or time-varying.</p>')],
-        'taking the delay spread as the time between the first and the last echo: it is a power-weighted spread, so weak late echoes count little.'))
+        'mixing the RMS delay spread with the maximum excess delay (first to last echo): the RMS value is power-weighted, so weak late echoes count little. Some texts use the maximum; check which one a number means.'))
 
     out.append(slide('Chapter 2', 'Chapter 2 in one page', '<div class="stage">' + fig_one_page()
                      + '<p class="ann f" style="margin-top:20px">Chapter 3 shows how a link copes with deep fades in time (diversity); Chapter 4 copes with notches in frequency (equalization and OFDM).</p></div>',

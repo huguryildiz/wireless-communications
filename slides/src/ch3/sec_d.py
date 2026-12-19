@@ -296,8 +296,9 @@ def build():
             + '<p class="lead" style="font-size:30px"><b>Diversity gain</b> = the SNR saved at the same BER. Read it off along a horizontal line.</p>'
             + table(rows, ['N', 'needed at 10⁻³', 'diversity gain', 'needed at 10⁻⁵'], [90, 220, 230, 220], 27)
             + '<p class="ann f" style="margin-top:16px">With $N$ branches the BER falls about $N$ decades for every +10 dB at high SNR: the more branches, the steeper the line. A lower target BER gives a larger diversity gain.</p>'
+            + '<p class="ann f" style="margin-top:10px">Words differ between books: the slope $N$ is the <b>diversity order</b>. Goldsmith calls the slope the diversity gain and the rise in mean SNR the <b>array gain</b>.</p>'
             + '</div></div></div>')
-    out.append(slide(EB4, 'Reading the diversity gain', body, aside=f'Learns: diversity gain read from the curves, MRC, BPSK or QPSK, i.i.d. Rayleigh. values.N_MRC at 1e-3: {n1:.2f}, {n2:.2f}, {n4:.2f} dB; savings {n1-n2:.1f} and {n2-n4:.1f} dB (total {n1-n4:.1f} dB with 4 branches). At 1e-5: {V.N_MRC[1][1e-5]:.1f}, {V.N_MRC[2][1e-5]:.1f}, {V.N_MRC[4][1e-5]:.1f} dB. Slope rule N decades per 10 dB is a high-SNR approximation.', k=0.95))
+    out.append(slide(EB4, 'Reading the diversity gain', body, aside=f'Learns: diversity gain read from the curves, MRC, BPSK or QPSK, i.i.d. Rayleigh. values.N_MRC at 1e-3: {n1:.2f}, {n2:.2f}, {n4:.2f} dB; savings {n1-n2:.1f} and {n2-n4:.1f} dB (total {n1-n4:.1f} dB with 4 branches). At 1e-5: {V.N_MRC[1][1e-5]:.1f}, {V.N_MRC[2][1e-5]:.1f}, {V.N_MRC[4][1e-5]:.1f} dB. Slope rule N decades per 10 dB is a high-SNR approximation. Terms: here diversity gain = SNR saved at a target BER (course plan); Goldsmith uses diversity gain for the slope and array gain for the mean-SNR rise.', k=0.95))
 
     body = ('<div class="stage"><div style="display:grid;grid-template-columns:1000px 1fr;gap:30px;align-items:center">'
             + f'<div>{fig_returns()}</div><div>'

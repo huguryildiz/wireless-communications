@@ -70,7 +70,7 @@ def fig_two_rates():
         p = Plot(120, y0 + 30, 1250, 130, (0, 1), (-45, 10), xaxis_at=-45, yt=[(-30, '−30'), (0, '0')], xt=[(0, '0'), (0.5, '0.5'), (1, '1 s')] if i == 1 else [], tsize=22)
         p.path(ch.trace(fd, 0, 1, 900), color=BLUE if i == 0 else RED, width=3.2)
         p.hline(0, color=GREY, dash='8 6', width=1.5)
-        s += p.svg() + lab(1440, y0 + 70, f'f_{{D}} = {fd} Hz', 30, 'start', BLUE if i == 0 else RED, 700) + lab(1440, y0 + 104, 'walking, 3.5 GHz' if fd == 5 else 'car, 1 GHz', 22, 'start', GREY)
+        s += p.svg() + lab(1440, y0 + 70, f'f_{{D}} = {fd} Hz', 30, 'start', BLUE if i == 0 else RED, 700) + lab(1440, y0 + 104, 'walking, 1 GHz' if fd == 5 else 'car, 1 GHz', 22, 'start', GREY)
     return svg(W, H, s, 'The same one second of fading at a Doppler shift of 5 Hz and of 50 Hz: ten times the Doppler gives ten times as many fades per second', scale=0.97)
 
 
@@ -173,8 +173,9 @@ def build():
     out[-1] = out[-1].replace('<aside>Example.</aside>', f'<aside>Example 4. values.EX4: f_D = {e["fd"]:.2f} Hz, Tc = {e["Tc"]*1e3:.1f} ms, packet/Tc = {e["ratio"]:.3f}, burst/Tc = {e["burst_Tc"]:.1f}.</aside>')
 
     body = ('<div class="stage">' + fig_slowfast()
-            + '<p class="ann f" style="margin-top:8px">A receiver estimates the channel from known <b>pilot</b> symbols. A larger Doppler spread requires more frequent pilots for channel tracking. In fast fading even one symbol sees a changing channel.</p></div>')
-    out.append(slide(EB3, 'Slow fading and fast fading', body, aside='Learns: slow fading means symbol time much shorter than Tc, fast fading means symbol time longer than Tc. Goldsmith 2005 Sec. 3.3.3 and Table of channel types.'))
+            + '<p class="ann f" style="margin-top:8px">A receiver estimates the channel from known <b>pilot</b> symbols. A larger Doppler spread requires more frequent pilots for channel tracking. In fast fading even one symbol sees a changing channel.</p>'
+            + '<p class="ann f" style="margin-top:8px">Here slow and fast compare the symbol time with T<sub>c</sub>. Chapter 1 used the same words for scale: shadowing is the slow wander, multipath fading the fast dips.</p></div>')
+    out.append(slide(EB3, 'Slow fading and fast fading', body, aside='Learns: slow fading means symbol time much shorter than Tc, fast fading means symbol time longer than Tc. The words also have a scale meaning (shadowing slow, multipath fast), used in Chapter 1 and in many course notes. Goldsmith 2005 Sec. 3.3.3 and Table of channel types.'))
 
     ch = Channel(seed=5)
     pp, _ = fig_trace(fd=25, w=1250, h=420, mark=None)
