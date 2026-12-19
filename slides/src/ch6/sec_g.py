@@ -63,8 +63,8 @@ def fig_course():
 
 def build():
     out = []
-    out.append(slide(EB6, '6G directions', stage(fig_6g(), '6G is still <b>research and vision</b>. The ITU has named six scenarios for IMT-2030. The numbers on the right are the <b>2023 vision values</b>, not results. A later ITU requirements report (M.2576, 2026) may set different values: check it.'),
-                     aside='Learns: 6G directions (Week 14). Six usage scenarios of Recommendation ITU-R M.2160 (2023): immersive communication; massive communication; hyper-reliable and low-latency communication; ubiquitous connectivity; artificial intelligence and communication; integrated sensing and communication. Capability values in M.2160 are research examples (peak data rate 50, 100 or 200 Gbit/s; latency 0.1 to 1 ms; connection density up to 10^8 per km2); these are 2023 research examples; ITU-R has since worked on requirements (report M.2576, reported as approved in November 2026; not checked against the text here). Timing is an expectation (values.IMT2030).'))
+    out.append(slide(EB6, '6G directions', stage(fig_6g(), '6G is still <b>research and vision</b>. The ITU has named six scenarios for IMT-2030. The numbers on the right are the <b>2023 vision values</b>, not results. A later ITU requirements report may set different values.'),
+                     aside='Learns: 6G directions (Week 14). Six usage scenarios of Recommendation ITU-R M.2160 (2023): immersive communication; massive communication; hyper-reliable and low-latency communication; ubiquitous connectivity; artificial intelligence and communication; integrated sensing and communication. Capability values in M.2160 are research examples (peak data rate 50, 100 or 200 Gbit/s; latency 0.1 to 1 ms; connection density up to 10^8 per km2); these are 2023 research examples; a later ITU-R requirements report may change them. Timing is an expectation (values.IMT2030).'))
 
     out.append(summary_slide(EB6, '4G, 5G and 6G', [
         ('LTE', '<p class="lead" style="font-size:32px">OFDMA, reuse 1 in every cell. Peak rate counted from the resource grid: 100.8 Mbit/s per layer.</p>'),
