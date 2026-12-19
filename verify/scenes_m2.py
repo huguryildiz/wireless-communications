@@ -167,6 +167,23 @@ def _notches_in_20mhz():
     return np.sum((g[1:-1] < g[:-2]) & (g[1:-1] < g[2:]))
 
 
+def _h3_db(f):
+    """Gain in dB of the three-path profile 0, -3, -6 dB at 0, 0.8, 2.65 us."""
+    a = np.sqrt(_P3)
+    return _db(abs(np.sum(a * np.exp(-2j * np.pi * f * _T3))) ** 2)
+
+
+def _flat_band_change():
+    f = np.linspace(4.8, 5.0, 2001)
+    g = np.array([_h3_db(x) for x in f])
+    return g.max() - g.min()
+
+
+def _three_path_min():
+    f = np.linspace(0, 8, 80001)
+    return min(_h3_db(x) for x in f[::5])
+
+
 def _ratio(b_mhz, sigma_us):
     return b_mhz / (1 / sigma_us)
 
@@ -332,4 +349,7 @@ CHECKS = [
     dict(name="m2 lab delay selective state: sigma (us)", stated=1.498029, derive=lambda: _ds_lab(3, 0.95, 10)[0], tol=1e-5),
     dict(name="m2 lab delay selective state: B over B_c", stated=14.98, derive=lambda: _ds_lab(3, 0.95, 10)[2], tol=1e-3),
     dict(name="m2 lab delay third state: sigma (us)", stated=0.097561, derive=lambda: _ds_lab(0.2, 0.8, 6)[0], tol=1e-5),
+    dict(name="m2 ex2 K=12 dB quantile x at 99 %", stated=0.346, derive=lambda: stats.ncx2.ppf(0.01, 2, 2 * 10 ** 1.2) / (2 * (10 ** 1.2 + 1)), tol=3e-3),
+    dict(name="m2 flat band 4.8-5.0 MHz: response change (dB)", stated=2.1, derive=_flat_band_change, tol=3e-2),
+    dict(name="m2 three-path response minimum (dB)", stated=-29.0, derive=_three_path_min, tol=5e-3),
 ]

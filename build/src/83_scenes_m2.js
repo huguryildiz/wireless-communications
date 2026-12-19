@@ -322,7 +322,7 @@ function figMargins(){
    Figures · 2.2 Doppler and time variation
    ====================================================================== */
 /* a curve that crosses zero is drawn shifted so the ticks of the lower axis stay clear of it */
-const shAx = (o, off) => P.Axes(Object.assign({}, o, {yr:[o.yr[0]+off, o.yr[1]+off], yticksOverride:o.yticksOverride.map(v=>v+off), ytickfmt:v => String(Math.round((v-off)*100)/100)}));
+const shAx = (o, off) => P.Axes(Object.assign({}, o, {yr:[o.yr[0]+off, o.yr[1]+off], yticksOverride:o.yticksOverride.map(v=>v+off), ytickfmt:v => o.ytickfmt ? o.ytickfmt(v-off) : String(Math.round((v-off)*100)/100)}));
 
 /* the Doppler shift of one path against its arrival angle */
 function figDopAngle(){
@@ -468,9 +468,9 @@ function figCorrF(){
 const H3 = f => { let re = 0, im = 0; PROF.forEach((r, i) => { const am = SQ(Math.pow(10, r[1]/10)); re += am*Math.cos(2*PI*f*r[0]); im -= am*Math.sin(2*PI*f*r[0]); });
   return 20*LOG(Math.hypot(re, im)); };
 function figFlatF(){
-  const a = dbAx(SZ({xr:[0,8], yr:[-12,10], xlabel:'f\\;(\\text{MHz})', ylabel:'|H|\\;(\\text{dB})', xstep:2, ystep:10, yticksOverride:[-10,0]}));
-  a.rect(1, Y(-12), 7, Y(10), {fill:C.dec.in});
-  a.rect(3.9, Y(-12), 4.1, Y(10), {fill:C.dec.in, stroke:C.in, width:2});
+  const a = dbAx(SZ({xr:[0,8], yr:[-30,10], xlabel:'f\\;(\\text{MHz})', ylabel:'|H|\\;(\\text{dB})', xstep:2, ystep:10, yticksOverride:[-20,-10,0]}));
+  a.rect(1, Y(-30), 7, Y(10), {fill:C.dec.in});
+  a.rect(4.8, Y(-30), 5.0, Y(10), {fill:C.dec.in, stroke:C.in, width:2});
   a.curve(f => Y(H3(f)), {color:C.h, width:2.4, n:900});
   a.note(0.15, Y(7.5), 'B_c\\approx1.1\\;\\text{MHz}', {tex:true, color:C.mid});
   return a.svg();
@@ -594,13 +594,13 @@ const REAL_DELAY = realGallery({ id:'m2-real-delay', nav:'Delay spread around us
       a.rect(0,Y(-10),20,Y(6),{fill:C.dec.in}); a.hline(Y(0),{color:C.muted,dash:'2 3',opacity:1});
       a.curve(f=>Y(20*LOG(Math.hypot(1+0.5*Math.cos(2*PI*f),0.5*Math.sin(2*PI*f)))),{color:C.h,width:2.2,n:900});
       return a.svg(); }, 'A $20$ MHz Wi-Fi channel in the street, with an echo of half the amplitude at $1\\;\\mu$s: $|H|^2=1+a^2+2a\\cos(2\\pi f\\tau)$. Twenty notches fall inside the band.'],
-    [()=>{ const a=shAx(EXO({xr:[0,3],yr:[-1.4,1.7],xlabel:'\\sigma_\\tau',ylabel:'B_c\\;(\\text{MHz})',xticksOverride:[0.5,1.5,2.5],xtickfmt:v=>['50 ns','1 µs','10 µs'][Math.floor(v)],yticksOverride:[-1,0,1]}),3);
+    [()=>{ const a=shAx(EXO({xr:[0,3],yr:[-1.4,1.7],xlabel:'\\sigma_\\tau',ylabel:'B_c\\;(\\text{MHz})',ytickfmt:v=>String(Math.round(Math.pow(10,v)*10)/10),xticksOverride:[0.5,1.5,2.5],xtickfmt:v=>['50 ns','1 µs','10 µs'][Math.floor(v)],yticksOverride:[-1,0,1]}),3);
       [[1.301,C.in],[0,C.mid],[-1,C.h]].forEach(([y,col],i)=>{ bar(a,i+0.15,i+0.85,1.6,y+3,col,0.85); });
       return a.svg(); }, 'Coherence bandwidth $B_c\\approx1/\\sigma_\\tau$ of an office ($20$ MHz), a street ($1$ MHz) and a rural macrocell ($0.1$ MHz).']
   ],
   notes:[
     {t:'note', kind:'def', head:'Distance becomes delay', html:'Every $300$ m of extra route is $1\\;\\mu$s. Walls add nanoseconds, hills add microseconds.'},
-    {t:'note', kind:'warn', head:'Wide signals meet notches', html:'In a place with $B_c=1$ MHz the notches are about $1$ MHz apart. A $20$ MHz channel covers about twenty of them, so the fading is frequency selective.'},
+    {t:'note', kind:'warn', head:'Wide signals meet notches', html:'An echo $1\\;\\mu$s late puts a notch every $1/\\tau=1$ MHz. A $20$ MHz channel covers twenty of them, and the coherence bandwidth is of the same order, so the fading is frequency selective.'},
     {t:'note', kind:'ok', head:'Inverse rule', html:'Ten times the delay spread means a tenth of the coherence bandwidth.'}
   ]});
 
@@ -661,9 +661,9 @@ const SC = [
       {t:'eq', label:'Wavelength at $900$ MHz', tex:'\\lambda=\\frac{c}{f_c}=\\frac{3\\times10^{8}}{9\\times10^{8}}=0.333\\;\\text{m}',
         note:'Here $c$ is the speed of light and $f_c$ the carrier frequency. A peak and the next fade are a few centimetres apart.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'A receiver at $900$ MHz moves $5$ cm.<div class="nsep"></div>What can happen to the power?',
-        ask:{key:'m2-fast', choices:['it changes by tens of dB','it changes by under 1 dB','it follows the path-loss line'], answer:0,
-          why:'A step of $5$ cm is $0.15\\lambda$. The trace changes by more than $10$ dB within such a distance.'}}]}
+      {t:'note', kind:'def', head:'Given', html:'A receiver at $900$ MHz moves $5$ cm.<div class="nsep"></div>What is the largest change the power can show?',
+        ask:{key:'m2-fast', choices:['more than 10 dB','under 1 dB, always','it follows the path-loss line'], answer:0,
+          why:'A step of $5$ cm is $0.15\\lambda$. Over some $5$ cm steps the trace changes by more than $10$ dB, because $0.15\\lambda$ can take the path from a peak into a fade.'}}]}
   ]}
 ]},
 
@@ -1057,11 +1057,11 @@ const SC = [
     {t:'fig', frame:true, grow:true, svg:figWhich,
       caption:'The model follows the dominant path, not the place. The table is a guide.'}
   ], right:[
-    {t:'note', kind:'def', head:'The test', html:'Ask whether one component is much stronger than all the others together. If not, use Rayleigh. If so, use Rician with a matching $K$.'},
+    {t:'note', kind:'def', head:'The test', html:'Ask whether the receiver gets a steady component in addition to many weak paths. If not, use Rayleigh. If so, use Rician with the $K$ of that component.'},
     {t:'reveal', at:1, items:[
       {t:'note', kind:'warn', head:'Blocked line of sight', html:'A line of sight can disappear when a vehicle or a wall blocks it. The same link then changes from Rician to Rayleigh fading.'}]},
     {t:'reveal', at:2, items:[
-      {t:'note', kind:'def', head:'Given', html:'A receiver in the street canyon of a dense city has no clear path to the base station.<div class="nsep"></div>Use',
+      {t:'note', kind:'def', head:'Given', html:'A receiver in the street canyon of a dense city has no clear path to the base station and many weak echoes.<div class="nsep"></div>Use',
         ask:{key:'m2-which', choices:['Rayleigh','Rician with $K=12$ dB','no fading'], answer:0,
           why:'No component dominates, so the envelope is Rayleigh.'}}]}
   ]}
@@ -1082,7 +1082,7 @@ const SC = [
         why:'The margins are $20.0$ and $4.6$ dB, and $20.0-4.6=15.4$ dB.'}},
     {t:'reveal', at:1, items:[
       {t:'eq', label:'Step 1 · Margins', tex:'\\begin{aligned}M_{\\text{Rayleigh}}&=20.0\\;\\text{dB}\\\\M_{K=6}&=11.5\\;\\text{dB}\\\\M_{K=12}&=4.6\\;\\text{dB}\\end{aligned}',
-        note:'Each solves $F_K(10^{-M/10})=0.01$, where $F_K$ is the Rician power distribution. The Rayleigh value is the closed form of the last section.'}]},
+        note:'Let $x=|h|^2/\\bar P$ and $F_K$ its Rician distribution. Each margin is $M=-10\\log_{10}x$ with $F_K(x)=0.01$, solved numerically. At $K=12$ dB, $x=0.346$ and $F_K(0.346)=0.01$. The Rayleigh value is the closed form of the last section.'}]},
     {t:'reveal', at:2, items:[
       {t:'eq', label:'Step 2 · Saving', tex:'20.0-4.6=15.4\\;\\text{dB}\\quad\\Rightarrow\\quad10^{1.54}=34.7',
         note:'The Rician link needs $15.4$ dB less transmit power, a factor of about $35$ in watts, for the same $99\\%$ reliability. Common error: use the Rayleigh margin on a link with a strong path, which wastes about $15$ dB.'}]}
@@ -1245,7 +1245,7 @@ REAL_FADE,
   ], right:[
     {t:'note', kind:'def', head:'Pattern in space, trace in time', html:'The fading pattern depends on position only. The receiver crosses a distance $x=vt$, so in time the pattern is scaled by the speed.'},
     {t:'reveal', at:1, items:[
-      {t:'note', kind:'warn', head:'Rate scales with f_D', html:'Ten times the Doppler shift gives ten times as many fades in each second. The depth and the shape do not change.'}]},
+      {t:'note', kind:'warn', head:'Rate scales with f_D', html:'Ten times the Doppler shift gives, on average, ten times as many fades in each second. The pattern is compressed in time, so its depth does not change.'}]},
     {t:'reveal', at:2, items:[
       {t:'note', kind:'def', head:'Given', html:'A fade lasts $20$ ms at $f_D=10$ Hz.<div class="nsep"></div>At $f_D=40$ Hz the same fade lasts',
         ask:{key:'m2-fadefast', choices:['$5$ ms','$20$ ms','$80$ ms'], answer:0,
@@ -1512,7 +1512,7 @@ REAL_DOPPLER,
     {t:'fig', frame:true, grow:true, svg:figCorrF,
       caption:'Correlation of the channel at two frequencies $\\Delta f$ apart, for an exponential profile. It has fallen well below $1$ at $\\Delta f=1/\\sigma_\\tau$.'}
   ], right:[
-    {t:'note', kind:'def', head:'Coherence bandwidth', html:'The <b>coherence bandwidth</b> $B_c$ is the frequency separation beyond which the channel gains are nearly independent. Closer frequencies fade together.'},
+    {t:'note', kind:'def', head:'Coherence bandwidth', html:'The <b>coherence bandwidth</b> $B_c$ is the frequency separation over which the channel gains stay strongly correlated. Much closer frequencies fade together, and well beyond it the correlation is small.'},
     {t:'eq', label:'Coherence bandwidth', key:true, tex:'B_c\\approx\\frac{1}{\\sigma_\\tau}',
       note:'$\\sigma_\\tau$ is the RMS delay spread. This is an approximation, not a sharp limit.'},
     {t:'reveal', at:1, items:[
@@ -1595,7 +1595,7 @@ REAL_DOPPLER,
   {t:'title', text:'Flat or Selective: Frequency View'},
   {t:'cols', ratio:'c-5-7', fill:true, left:[
     {t:'fig', frame:true, grow:true, svg:figFlatF,
-      caption:'The response of the three-path channel with a narrow band ($0.2$ MHz, dark) and a wide band ($6$ MHz, shaded) on top of it.'}
+      caption:'The response of the three-path channel with a narrow band ($0.2$ MHz, dark, response within about $2$ dB) and a wide band ($6$ MHz, shaded) on top of it.'}
   ], right:[
     {t:'note', kind:'def', head:'Two cases', html:'A signal much narrower than $B_c$ sits in one smooth part of the response: <b>flat fading</b>. A signal much wider than $B_c$ covers several notches: <b>frequency-selective fading</b>.'},
     {t:'eq', label:'Course rule', tex:'\\frac{B}{B_c}\\le0.2\\;\\Rightarrow\\;\\text{flat},\\qquad\\frac{B}{B_c}\\ge5\\;\\Rightarrow\\;\\text{selective}',

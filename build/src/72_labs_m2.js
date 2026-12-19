@@ -134,8 +134,12 @@ Object.assign(LABS, (function(){
       const fd = fdOf(st.v, st.fc);
       /* left plot: the arrows tip to tail; equal scales on both axes */
       const hA = ph ? 300 : gh(410);
-      const mk = (wA) => P.Axes({w:wA, h:hA, xr:[-1.5,1.5], yr:[-1.5,1.5], xlabel:'\\operatorname{Re}', ylabel:'\\operatorname{Im}',
-        pad, xstep:0.5, ystep:0.5, yticksOverride:[-1,-0.5,0,0.5,1,1.5], xticksOverride:[-1,-0.5,0,0.5,1,1.5]});
+      /* axis limit from every tip of the arrow chain, in steps of 0.5 */
+      let lim = 1.5, cr = 0, ci = 0;
+      for(let i=0;i<N;i++){ const ang = 2*PI*COS[i]*fd*st.t + PH0[i]; cr += AMP*Math.cos(ang); ci += AMP*Math.sin(ang); lim = Math.max(lim, Math.ceil(2*1.08*Math.max(Math.abs(cr), Math.abs(ci)))/2); }
+      const tk = []; for(let v=-Math.floor(lim); v<=lim+1e-9; v+=lim>2.5?1:0.5) tk.push(v);
+      const mk = (wA) => P.Axes({w:wA, h:hA, xr:[-lim,lim], yr:[-lim,lim], xlabel:'\\operatorname{Re}', ylabel:'\\operatorname{Im}',
+        pad, xstep:0.5, ystep:0.5, yticksOverride:tk, xticksOverride:tk});
       let a = mk(hA);
       a = mk(Math.round((a.y0 - a.y1) + a.x0 + (a.W - a.x1)));   // data width = data height
       const tips = [[0,0]]; let re = 0, im = 0;
@@ -149,7 +153,7 @@ Object.assign(LABS, (function(){
       const b = P.Axes({w:wB, h:ph?240:hA, xr:[0,1], yr:[5,52], xlabel:'t\\;(\\text{s})', ylabel:'P\\;(\\text{dB})', ytickfmt:v=>String(v-OFFD),
         pad:{l:ph?50:64, r:ph?16:20, t:20, b:40}, xstep:0.25, yticksOverride:[10,20,30,40,50].map(v=>v)});
       b.hline(OFFD, {color:P.COL.muted, dash:'6 4', opacity:1});
-      b.curve(x=>pdb(fd, x)+OFFD, {color:P.COL.out, width:2, n:Math.min(24000, Math.max(800, Math.ceil(16*fd)))});
+      b.curve(x=>pdb(fd, x)+OFFD, {color:P.COL.out, width:2, n:Math.min(24000, Math.max(800, Math.ceil(16*fd/100)*100))});
       const pnow = pdb(fd, st.t);
       b.point(st.t, pnow+OFFD, {color:P.COL.err});
       root.querySelector('.plots').innerHTML = ph

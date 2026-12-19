@@ -105,7 +105,7 @@ CONTENT.BOOK = {
   /* 2.2 · Doppler shift of a path (3.1), correlation and Doppler spectrum (3.2.1),
      block fading and the symbol against the coherence time (3.2.4), Doppler spread and coherence time (3.3.4) */
   'm2-doppler':'3.1', 'm2-doppler-b':'3.1', 'm2-doppler-size':'3.1', 'm2-ex-doppler':'3.1', 'm2-spectrum':'3.2.1',
-  'm2-spectrum-b':'3.2.1', 'm2-fadefast':'3.2.1', 'm2-autocorr':'3.2.1', 'm2-autocorr-b':'3.2.1', 'm2-coherence':'3.3.4',
+  'm2-spectrum-b':'3.2.1', 'm2-fadefast':'3.2.3', 'm2-autocorr':'3.2.1', 'm2-autocorr-b':'3.2.1', 'm2-coherence':'3.3.4',
   'm2-ex-packet':'3.3.4', 'm2-slowfast':'3.2.4', 'm2-real-doppler':'3.2.1, 3.3.4', 'm2-lab-fading':'3.2.1, 3.3.4',
 
   /* 2.3 · delay and delay spread (3.1), the wideband model and ISI (3.3), power delay profile (3.3.2),
