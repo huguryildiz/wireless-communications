@@ -55,6 +55,21 @@ CONTENT.SECTIONS = {
         'm1-ex-edge','m1-ex-power','m1-ex-power-b','m1-cover','m1-cover-b','m1-cover-c','m1-ex-cover',
         'm1-real-shadow','m1-lab-outage'] },
     { n:'1.5', title:'Summary',                                 ids:['m1-chain','m1-quick','m1-synth'] }
+  ],
+
+  M2: [
+    { n:'2.0', title:'Opening',                                 ids:['m2-open'] },
+    { n:'2.1', title:'Multipath and fading',                    ids:[
+        'm2-fast','m2-paths','m2-paths-b','m2-two','m2-phasor','m2-standing','m2-trace',
+        'm2-iq-b','m2-iq-c','m2-rayleigh','m2-rayleigh-b','m2-fade','m2-margin','m2-ex-margin','m2-ex-margin-b',
+        'm2-rician','m2-rician-b','m2-kfactor','m2-same','m2-which','m2-ex-rician','m2-real-fade','m2-lab-stat'] },
+    { n:'2.2', title:'Doppler and time variation',              ids:[
+        'm2-doppler','m2-doppler-b','m2-doppler-size','m2-ex-doppler','m2-spectrum','m2-spectrum-b','m2-fadefast',
+        'm2-autocorr','m2-autocorr-b','m2-coherence','m2-ex-packet','m2-slowfast','m2-real-doppler','m2-lab-fading'] },
+    { n:'2.3', title:'Delay spread and frequency selectivity',  ids:[
+        'm2-echo','m2-pdp','m2-pdp-b','m2-typical','m2-filter','m2-filter-b','m2-bc','m2-bc-b','m2-ex-pdp','m2-ex-pdp-b',
+        'm2-flat-f','m2-flat-t','m2-ex-systems','m2-four','m2-real-delay','m2-lab-delay'] },
+    { n:'2.4', title:'Summary',                                 ids:['m2-chain','m2-quick','m2-synth'] }
   ]
 };
 
@@ -78,7 +93,26 @@ CONTENT.BOOK = {
   'm1-scatter':'2.6', 'm1-shadow':'2.6', 'm1-shadow-b':'2.6', 'm1-combined':'2.7.1',
   'm1-outage':'2.7.2', 'm1-outage-b':'2.7.2', 'm1-margin-tab':'2.7.2', 'm1-ex-edge':'2.7.2',
   'm1-ex-power':'2.7.2', 'm1-ex-power-b':'2.7.2', 'm1-cover':'2.7.3', 'm1-cover-b':'2.7.3', 'm1-cover-c':'2.7.3',
-  'm1-ex-cover':'2.7.3', 'm1-real-shadow':'2.6, 2.7', 'm1-lab-outage':'2.7.2, 2.7.3'
+  'm1-ex-cover':'2.7.3', 'm1-real-shadow':'2.6, 2.7', 'm1-lab-outage':'2.7.2, 2.7.3',
+
+  /* 2.1 · time-varying response and delay (3.1), narrowband model and Gaussian parts (3.2),
+     correlation over a wavelength (3.2.1), envelope and power distributions (3.2.2) */
+  'm2-fast':'3.2', 'm2-paths':'3.1', 'm2-paths-b':'3.1', 'm2-two':'3.1', 'm2-phasor':'3.2',
+  'm2-trace':'3.2', 'm2-iq-b':'3.2', 'm2-iq-c':'3.2', 'm2-rayleigh':'3.2.2', 'm2-rayleigh-b':'3.2.2', 'm2-fade':'3.2.2',
+  'm2-margin':'3.2.2', 'm2-ex-margin':'3.2.2', 'm2-ex-margin-b':'3.2.2', 'm2-rician':'3.2.2', 'm2-rician-b':'3.2.2',
+  'm2-kfactor':'3.2.2', 'm2-which':'3.2.2', 'm2-ex-rician':'3.2.2', 'm2-real-fade':'3.2, 3.2.2', 'm2-lab-stat':'3.2.2',
+
+  /* 2.2 · Doppler shift of a path (3.1), correlation and Doppler spectrum (3.2.1),
+     block fading and the symbol against the coherence time (3.2.4), Doppler spread and coherence time (3.3.4) */
+  'm2-doppler':'3.1', 'm2-doppler-b':'3.1', 'm2-doppler-size':'3.1', 'm2-ex-doppler':'3.1', 'm2-spectrum':'3.2.1',
+  'm2-spectrum-b':'3.2.1', 'm2-fadefast':'3.2.1', 'm2-autocorr':'3.2.1', 'm2-autocorr-b':'3.2.1', 'm2-coherence':'3.3.4',
+  'm2-ex-packet':'3.3.4', 'm2-slowfast':'3.2.4', 'm2-real-doppler':'3.2.1, 3.3.4', 'm2-lab-fading':'3.2.1, 3.3.4',
+
+  /* 2.3 · delay and delay spread (3.1), the wideband model and ISI (3.3), power delay profile (3.3.2),
+     coherence bandwidth and flat against selective fading (3.3.3) */
+  'm2-echo':'3.1', 'm2-pdp':'3.3.2', 'm2-pdp-b':'3.3.2', 'm2-typical':'3.1', 'm2-filter':'3.3.3', 'm2-filter-b':'3.3.3',
+  'm2-bc':'3.3.3', 'm2-bc-b':'3.3.3', 'm2-ex-pdp':'3.3.2', 'm2-ex-pdp-b':'3.3.2, 3.3.3', 'm2-flat-f':'3.3.3', 'm2-flat-t':'3.3, 3.3.2',
+  'm2-ex-systems':'3.3.3', 'm2-real-delay':'3.1, 3.3.2, 3.3.3', 'm2-lab-delay':'3.3.3'
 };
 
 /* ---- derivation --------------------------------------------------------
