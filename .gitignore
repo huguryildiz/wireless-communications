@@ -20,6 +20,7 @@ slides/src/c*.body.html
 # --- Local working area ---
 .claude/*
 !.claude/settings.json
+!.claude/rules/
 .vscode/
 *.tmp
 *.log

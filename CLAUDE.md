@@ -23,6 +23,7 @@ The EE 414 · Wireless Communications course at TED University, a senior undergr
 
 - The slide look (fonts, colours, cover, footer) comes from `slides/src/*.css.html` and `slides/src/tedu.head.html`, copied from `digital-communications/slides`. Keep the two courses visually the same.
 - When a design question is not settled here, take the answer from `~/Documents/GitHub/digital-communications/slides` (its README, source and built decks). Read it only; never edit that repository from here.
+- The artifact's visual design is in `DESIGN.md`, taken unchanged from the sibling courses. Its content, figure, source and build rules are in `.claude/rules/`. Read `DESIGN.md` and the matching rule file before writing a scene or a laboratory.
 
 ## Working loop
 
