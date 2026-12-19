@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Wireless Communications</title>
+<meta name="description" content="Wireless Communications: an interactive learning artifact for a senior undergraduate course in wireless communications, from radio propagation, shadowing and fading through diversity, equalization and OFDM to spread spectrum, multiple access and cellular systems, with a laboratory for each week.">
+<meta name="author" content="Hüseyin Uğur Yıldız">
+<meta name="license" content="Course content: CC BY-NC-SA 4.0; software: MIT License">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="/*__FAVICON__*/">
+<style>/*__KATEX_CSS__*/</style>
+<style>/*__APP_CSS__*/</style>
+</head>
+<body data-mode="lecture" data-sidebar="on">
+<div id="viewport">
+
+  <header id="appheader">
+    <button id="sbtoggle" data-act="sidebar" title="Contents (S)" aria-label="Toggle contents">☰</button>
+    <!--__ICON__-->
+    <span class="brand">Wireless Communications</span>
+    <span class="spacer"></span>
+    <button data-act="search" title="Search (/)" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></svg><span>Search</span></button>
+    <button data-act="gloss" title="Notation (G)" aria-label="Notation"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 5H7l6 7-6 7h10"/></svg><span>Notation</span></button>
+    <span class="sep"></span>
+    <button id="btn-pointer" class="teach-only" data-act="pointer" title="Laser: off, the dot, the dot with ink (P) — T holds the ink until C clears it">Laser</button>
+    <label id="trail-len" class="teach-only" title="How long the ink stays before it fades"><input id="trail-sec" type="range" min="1" max="15" step="1" value="1" aria-label="Ink duration in seconds"><output for="trail-sec">1 s</output></label>
+    <button id="btn-pen" class="teach-only" data-act="slide-ink" title="Write on the slide; the writing stays with it (A)">Pen</button>
+    <button id="btn-board" class="teach-only" data-act="board" title="A blank board to write on (W)">Board</button>
+    <span class="sep teach-only"></span>
+    <button id="btn-theme" data-act="theme" title="Light / dark (D)">Light</button>
+    <span class="sep"></span>
+    <button data-act="help" title="Help (?)" aria-label="Help"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6" fill="currentColor"/></svg><span>Help</span></button>
+  </header>
+
+  <aside id="sidebar" aria-label="Contents">
+    <nav id="sidenav"></nav>
+    <div class="sfoot">
+      <button class="btn ghost" data-act="reset" title="Clear progress stored on this device">Reset progress</button>
+    </div>
+  </aside>
+
+  <div id="stagewrap">
+    <div id="stage">
+      <main id="scene-host" class="scene is-active" role="main" aria-live="polite"></main>
+    </div>
+  </div>
+
+  <footer id="chrome" aria-label="Presentation controls">
+    <div id="progress" style="width:0"></div>
+    <span class="crumb" id="crumb"></span>
+    <span class="srcref" id="srcref"></span>
+    <span class="spacer"></span>
+    <button class="navarrow" data-act="prev" title="Previous (←)" aria-label="Previous">&larr;</button>
+    <button class="navarrow" data-act="next" title="Next (→)" aria-label="Next">&rarr;</button>
+    <span id="counter"><input id="pagebox" type="text" inputmode="numeric" aria-label="Go to page" title="Type a page number and press Enter"><span id="pagetotal"></span></span>
+  </footer>
+
+  <!-- overlays sit above the whole window, not inside the scaled stage -->
+  <div class="overlay" id="ov-search" role="dialog" aria-label="Search">
+    <div class="sheet" style="position:relative;max-width:900px">
+      <button class="btn ghost close" data-act="close">Close ✕</button>
+      <p class="eyebrow"><span class="tick"></span>Search</p>
+      <input id="searchbox" placeholder="Concept, symbol, property, question id…" autocomplete="off">
+      <div class="sresults" id="sresults"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-gloss" role="dialog" aria-label="Notation">
+    <div class="sheet" style="position:relative">
+      <button class="btn ghost close" data-act="close">Close ✕</button>
+      <p class="eyebrow"><span class="tick"></span>Notation and formulas</p>
+      <h2>Every symbol, defined once</h2>
+      <div class="gloss" id="glosshost"></div>
+      <hr class="rule">
+      <p class="eyebrow"><span class="tick"></span>Conventions</p>
+      <div class="gloss" id="convhost"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-help" role="dialog" aria-label="Help">
+    <div class="sheet" style="position:relative;max-width:760px">
+      <button class="btn ghost close" data-act="close">Close ✕</button>
+      <p class="eyebrow"><span class="tick"></span>Keyboard</p>
+      <h2>Controls</h2>
+      <div class="gloss" style="grid-template-columns:1fr" id="helphost"></div>
+      <div class="licensebox">
+        <div class="eyebrow"><span class="tick"></span>Credits and licence</div>
+        <p>© 2026 <a href="https://huguryildiz.com/">Hüseyin Uğur Yıldız</a> · <a href="https://huguryildiz.com/">huguryildiz.com</a></p>
+        <p>Course content: <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a> · Software: <a href="https://opensource.org/license/mit">MIT License</a></p>
+        <p>Equations are rendered with KaTeX 0.16.11, under its own MIT License. See <a href="https://github.com/huguryildiz/wireless-communications/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="ov-map" role="dialog" aria-label="Contents">
+    <div class="sheet" style="position:relative">
+      <button class="btn ghost close" data-act="close">Close ✕</button>
+      <p class="eyebrow"><span class="tick"></span>Contents</p>
+      <h2>Every scene, in order</h2>
+      <div class="mapgrid" id="mapgrid"></div>
+    </div>
+  </div>
+</div>

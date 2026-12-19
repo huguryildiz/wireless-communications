@@ -25,3 +25,7 @@ slides/src/c*.body.html
 *.log
 slides/src/ch*/part*.body.html
 slides/src/ch*/tex_all.json
+
+# --- Interactive artifact: local renders and working notes ---
+shots/
+TODO.md

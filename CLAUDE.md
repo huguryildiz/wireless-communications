@@ -4,7 +4,7 @@ This file is authoritative for routine work. `AGENTS.md` links to it so Codex an
 
 ## What this repository is
 
-The EE 414 · Wireless Communications course at TED University, a senior undergraduate elective. The first deliverable is six Claude Slides decks, one per chapter, built from `slides/`. An interactive artifact like the one in `~/Documents/GitHub/digital-communications` may come later; it is not started.
+The EE 414 · Wireless Communications course at TED University, a senior undergraduate elective. It has two deliverables: six Claude Slides decks, one per chapter, built from `slides/`, and an interactive artifact, `dist/Wireless_Communications.html`, built from `build/`. The artifact's scope, modules and laboratories are in `docs/artifact-plan.md`.
 
 ## Facts
 
@@ -28,4 +28,7 @@ The EE 414 · Wireless Communications course at TED University, a senior undergr
 
 - For a slide change: rebuild the chapter, render it with `prev.sh` and `sheet.sh`, and inspect the contact sheets before reporting.
 - Run `git status` before committing. Stage only task-owned paths. No pull requests and no AI attribution in commits.
-- `source/`, `slides/out/`, `slides/pdf/` and generated `slides/src/c*.body.html` are never committed.
+- For an artifact change: `cd build && node build.js`, then `node pw.js shot.js <scene-id>` and look at the image in `shots/`. Run `node pw.js qa.js` before reporting.
+- `source/`, `slides/out/`, `slides/pdf/`, generated `slides/src/c*.body.html` and `shots/` are never committed.
+- `dist/Wireless_Communications.html` is committed together with the sources that produced it. The build is byte-reproducible: a rebuild from unchanged sources must leave it unchanged.
+- The artifact engine comes from the sibling course repositories (`communication-systems`, `digital-communications`). Read them only; never edit them from here. A fix to shared engine code found here is reported to the owner.

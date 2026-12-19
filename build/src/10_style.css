@@ -1,0 +1,2112 @@
+/* ==========================================================================
+   Wireless Communications · Interactive Learning Artifact
+   Visual system: "Scientific Editorial". Warm ivory canvas, restrained
+   terracotta/slate accents, editorial serif display, precise engineering
+   graphics. Original identity — no card-heavy dashboard chrome.
+   ========================================================================== */
+
+:root{
+  /* ---- surface ---- */
+  --paper:        #FAF8F4;   /* primary canvas, cool ivory */
+  --paper-2:      #FFFFFF;   /* raised panel */
+  --paper-3:      #F2EFE8;   /* sunken well / grid tint */
+  --fig-halo:     #FFFFFF;   /* label halo inside figures */
+  --navy:         #12314E;   /* high-contrast scenes & dividers */
+  --navy-2:       #1B4066;
+
+  /* ---- ink ---- */
+  --ink:          #232B33;
+  --graphite:     #3B4650;
+  --muted:        #616B76;
+  --faint:        #939BA4;
+  --rule:         #DCD7CC;
+  --rule-strong:  #C2BCB0;
+
+  /* ---- accents ---- */
+  --coral:        #A0451C;   /* major editorial emphasis */
+  --terracotta:   #7F3512;
+  --slate:        #28567E;   /* eyebrow labels, metadata, structure */
+  --slate-deep:   #1D4265;
+
+  /* ---- signal semantics (harmonised, colour-blind safe pairs) ---- */
+  --sig-in:       #14707F;   /* input / continuous-time signal   (cyan)   */
+  --sig-h:        #C08422;   /* impulse response / system        (amber)  */
+  --sig-out:      #4A7A46;   /* output                           (green)  */
+  --sig-mid:      #6A5A92;   /* intermediate transformation      (violet) */
+  --sig-err:      #A63B2A;   /* error / misconception / aliasing (red)    */
+  --sig-in-soft:  rgba(20,112,127,.14);
+  --sig-h-soft:   rgba(192,132,34,.16);
+  --sig-out-soft: rgba(74,122,70,.14);
+  --sig-err-soft: rgba(166,59,42,.13);
+
+  /* ---- two things this course draws and no colour above covers ----
+     Noise takes no colour of its own. A sixth hue would make the palette
+     unreadable, and noise is almost always drawn behind something else, so it
+     is the hairline tone at low opacity and the symbol points inside a noise
+     cloud keep their own colour.
+     A decision region is a low-opacity fill of the colour of the symbol it
+     decides for, so the region and the symbol read as one statement. */
+  --sig-noise:      #B8B2A6;
+  --sig-noise-soft: rgba(184,178,166,.28);
+  --dec-in:         rgba(20,112,127,.10);
+  --dec-h:          rgba(192,132,34,.11);
+  --dec-out:        rgba(74,122,70,.10);
+  --dec-mid:        rgba(106,90,146,.11);
+  --dec-err:        rgba(166,59,42,.10);
+
+  /* ---- type ---- */
+  --serif: "Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",
+           "Hoefler Text",Georgia,"Times New Roman",serif;
+  --sans:  "Inter","SF Pro Text",-apple-system,BlinkMacSystemFont,"Segoe UI",
+           Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:  ui-monospace,"SF Mono","JetBrains Mono","IBM Plex Mono",Menlo,
+           Consolas,"Liberation Mono",monospace;
+
+  /* ---- spacing scale (8 px base on the 1920×1080 stage) ---- */
+  --s1: 8px;  --s2: 16px; --s3: 24px; --s4: 32px; --s5: 48px;
+  --s6: 44px; --s7: 80px; --s8: 104px;
+  --flow: 18px;     /* gap between consecutive blocks in a scene flow */
+
+  --ts: 1;          /* type scale: 1 = the page size, raised in places that set it */
+  --radius: 3px;
+  --dur: 260ms;
+  --ease: cubic-bezier(.22,.61,.36,1);
+}
+
+/* ==========================================================================
+   Dark theme — a real palette swap, not a filter. Every token is redefined,
+   so figures, callouts and quizzes stay legible and keep their meaning.
+   ========================================================================== */
+body[data-theme=dark]{
+  --paper:        #0E1621;
+  --paper-2:      #1A2634;
+  --paper-3:      #0A111A;
+  --fig-halo:     #1A2634;
+  --navy:         #080F18;
+  --navy-2:       #15202E;
+
+  --ink:          #E6E2D9;
+  --graphite:     #C8C3B9;
+  --muted:        #A29D94;
+  --faint:        #7E848C;
+  --rule:         #27333F;
+  --rule-strong:  #3A4754;
+
+  --coral:        #E09A6A;
+  --terracotta:   #EBB289;
+  --slate:        #8FB8DC;
+  --slate-deep:   #A9CBE8;
+
+  --sig-in:       #4FBECE;
+  --sig-h:        #E5B255;
+  --sig-out:      #82C27B;
+  --sig-mid:      #AC99DC;
+  --sig-err:      #E8785F;
+  --sig-in-soft:  rgba(79,190,206,.16);
+  --sig-h-soft:   rgba(229,178,85,.16);
+  --sig-out-soft: rgba(130,194,123,.15);
+  --sig-err-soft: rgba(232,120,95,.16);
+
+  --sig-noise:      #44515F;
+  --sig-noise-soft: rgba(68,81,95,.34);
+  --dec-in:         rgba(79,190,206,.12);
+  --dec-h:          rgba(229,178,85,.12);
+  --dec-out:        rgba(130,194,123,.12);
+  --dec-mid:        rgba(172,153,220,.13);
+  --dec-err:        rgba(232,120,95,.12);
+}
+/* dark scrollbars: thumb and track from the theme tokens (inherited by every scroller) */
+body[data-theme=dark]{ scrollbar-color:var(--rule-strong) var(--paper-3); }
+body[data-theme=dark] #stage::after{ opacity:.25;
+  background-image:radial-gradient(rgba(214,230,255,.045) 1px, transparent 1px); }
+body[data-theme=dark] .eq{ background:rgba(255,255,255,.035); }
+body[data-theme=dark] .eq.key{ background:linear-gradient(0deg,rgba(224,154,106,.08),rgba(224,154,106,.08)),rgba(255,255,255,.035); }
+body[data-theme=dark] .ctrls,
+body[data-theme=dark] .readout div,
+body[data-theme=dark] .fig-frame,
+body[data-theme=dark] .box{ background:var(--paper-2); }
+body[data-theme=dark] .sheet{ background:var(--paper-2); }
+body[data-theme=dark] .overlay{ background:rgba(0,0,0,.66); }
+
+/* the laser pointer. The canvas is created by the core the
+   first time the laser is turned on; it never takes a click. The system
+   arrow is hidden only while the laser is the pointer, and only where there
+   is a real mouse to hide it from — on a touch screen there is nothing to
+   replace it with. The core sizes it to the whole page and, where it can, lifts it into the top layer as a manual popover;
+   the popover's own box, border and backdrop are taken off here, and the
+   backdrop must never catch a touch meant for the page. */
+#laser{
+  position:fixed; inset:auto; left:0; top:0; display:none;
+  margin:0; padding:0; border:0; background:transparent; overflow:visible;
+  pointer-events:none; z-index:2147483647; transform:translateZ(0);
+}
+#laser::backdrop{ display:none; pointer-events:none; background:transparent; }
+@media (pointer:fine){
+  body[data-pointer=laser],
+  body[data-pointer=laser] *{ cursor:none; }
+}
+/* drawing with the button held would otherwise sweep a text selection across
+   the scene; the fields the reader types into keep theirs */
+body[data-pointer=laser]{ user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; }
+body[data-pointer=laser] input,
+body[data-pointer=laser] textarea{ user-select:text; -webkit-user-select:text; }
+
+/* the board: a page over the whole window, built by the core the first time
+   it is opened and lifted into the top layer as a manual popover. The paper is
+   blank, squared or ruled in a faint tint of the theme's hairline colour,
+   so the lines guide the hand without competing with the writing. Its canvas takes
+   every touch, so a pen writes and the page under it never scrolls; under the
+   laser tool the laser's dot is the only cursor. The tools sit in a row at its
+   top right and wrap on a narrow screen. */
+#board{
+  position:fixed; inset:0; width:auto; height:auto; display:none;
+  margin:0; padding:0; border:0; overflow:hidden; background:var(--paper);
+  --bd-line:color-mix(in srgb, var(--rule) 45%, var(--paper));
+  z-index:2147483646; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+#board[data-paper=grid]{
+  background-image:linear-gradient(var(--bd-line) 1px, transparent 1px), linear-gradient(90deg, var(--bd-line) 1px, transparent 1px);
+  background-size:calc(32px*var(--z,1)) calc(32px*var(--z,1));
+}
+#board[data-paper=lined]{
+  background-image:linear-gradient(transparent calc(39px*var(--z,1)), var(--bd-line) calc(39px*var(--z,1)));
+  background-size:100% calc(40px*var(--z,1));
+}
+#board::backdrop{ display:none; background:transparent; }
+#board canvas{ position:absolute; left:0; top:0; touch-action:none; cursor:crosshair !important; }
+#board[data-tool=laser] canvas, #board[data-tool=erase] canvas{ cursor:none !important; }
+#board .bd-ring{ position:absolute; left:0; top:0; display:none; box-sizing:border-box; border:1.5px solid var(--graphite); border-radius:50%; background:color-mix(in srgb, var(--graphite) 8%, transparent); pointer-events:none; }
+#board .bd-tools{
+  position:absolute; top:12px; right:12px; max-width:calc(100% - 24px);
+  display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:4px;
+  padding:6px; border:1px solid var(--rule); border-radius:8px; background:var(--paper-2);
+}
+#board .bd-tools button, #board .bd-menu button{
+  display:inline-flex; align-items:center; justify-content:center;
+  font:500 13px/1 var(--sans); color:var(--graphite); background:transparent;
+  border:1px solid transparent; border-radius:5px; padding:0 11px; min-width:38px; min-height:38px; cursor:pointer !important;
+}
+#board .bd-tools button[aria-pressed=true]{ border-color:var(--slate); color:var(--ink); background:var(--paper-3); }
+#board .bd-tools i{ display:block; width:18px; height:18px; border-radius:50%; }
+#board .bd-tools u{ display:block; border:1.5px solid currentColor; border-radius:50%; box-sizing:border-box; }
+#board .bd-tools b{ display:block; width:18px; border-radius:4px; background:currentColor; }
+#board .bd-tools svg{ display:block; width:18px; height:18px; }
+#board .bd-sep{ width:1px; height:22px; margin:0 4px; background:var(--rule); }
+/* the select tool's buttons beside the selection; the cursor over it says it can be dragged */
+#board .bd-menu{
+  position:absolute; left:0; top:0; display:none; gap:4px; padding:6px;
+  border:1px solid var(--rule); border-radius:8px; background:var(--paper-2);
+}
+#board[data-over] canvas{ cursor:move !important; }
+/* the same glass over the slide: clear, with no paper to choose, and arrows to
+   move the slides. Closed, the writing is drawn in the stage and takes no clicks;
+   a phone has no stage to write on, and a printed page carries none of it */
+#board[data-glass]{ background:transparent !important; background-image:none !important; }
+#board[data-glass] [data-paper], #board[data-glass] .bd-paper,
+#board:not([data-glass]) [data-bd=prev], #board:not([data-glass]) [data-bd=next], #board:not([data-glass]) .bd-nav{ display:none; }
+#slide-ink{ position:absolute; left:0; top:0; display:none; pointer-events:none; z-index:30; }
+body[data-layout=phone] #slide-ink{ display:none !important; }
+@media print{ #slide-ink{ display:none !important; } }
+
+/* the teaching tools: the laser, its ink and the board. They need a mouse or a
+   pen and a screen the class can see, so a phone drops them altogether. */
+#appheader .teach-only{ display:block; }
+#appheader button.teach-only{ display:inline-flex; }
+#appheader #trail-len{ display:inline-flex; align-items:center; gap:6px; }
+body[data-layout=phone] .teach-only{ display:none !important; }
+#trail-len input{ width:72px; accent-color:var(--coral); cursor:pointer; }
+#trail-len input:disabled{ opacity:.4; cursor:default; }
+#trail-len output{ min-width:3.2em; font-size:11.5px; letter-spacing:.08em; }
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html,body{
+  margin:0; padding:0; height:100%;
+  background:var(--paper-3);
+  color:var(--ink);
+  font-family:var(--sans);
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+  /* a mobile browser otherwise enlarges the text of any wide block on its own
+     judgement, block by block, and the type scale stops being one scale */
+  -webkit-text-size-adjust:100%; text-size-adjust:100%;
+  overflow:hidden;
+}
+
+/* ==========================================================================
+   Stage — fixed 1920×1080 design basis, scaled to fit any viewport.
+   Guarantees exact alignment on desktop, tablet, projector and in PDF.
+   ========================================================================== */
+#viewport{
+  position:fixed; inset:0; display:grid;
+  grid-template-columns:var(--sbw) 1fr;
+  grid-template-rows:46px 1fr 38px;
+  grid-template-areas:"hd hd" "sb main" "ft ft";
+  background:var(--paper-3);
+}
+body[data-sidebar=off] #viewport{ --sbw:0px; }
+:root{ --sbw:268px; }
+
+/* --- brand mark ------------------------------------------------------- */
+#appheader .eelogo{ width:22px; height:22px; flex:none; display:block;
+  animation:eelogo-glow 2.6s ease-in-out infinite; }
+/* The pulse is applied to the two wave paths and not to the frame, so the
+   rounded square stays still while the signal inside it beats. */
+#appheader .eelogo path{ transform-box:view-box; transform-origin:24px 24px;
+  animation:eelogo-beat 2.6s ease-in-out infinite; }
+@keyframes eelogo-beat{ 0%{transform:scale(1)} 7%{transform:scale(1.07)} 15%{transform:scale(1)}
+  22%{transform:scale(1.035)} 30%{transform:scale(1)} 100%{transform:scale(1)} }
+@keyframes eelogo-glow{ 0%{filter:none}
+  7%{filter:drop-shadow(0 0 3.5px rgba(91,140,255,.75))}
+  15%{filter:drop-shadow(0 0 1.5px rgba(91,140,255,.35))}
+  30%{filter:none} 100%{filter:none} }
+@media (prefers-reduced-motion:reduce){
+  #appheader .eelogo, #appheader .eelogo path{ animation:none; filter:none; } }
+
+/* --- top bar --------------------------------------------------------- */
+#appheader{
+  grid-area:hd; display:flex; align-items:center; gap:8px; padding:0 14px 0 8px;
+  background:var(--paper-2); border-bottom:1px solid var(--rule);
+  font-family:var(--mono); font-size:12px; color:var(--muted);
+}
+#appheader .brand{ letter-spacing:.14em; text-transform:uppercase; color:var(--slate);
+  font-size:11.5px; padding-left:4px; }
+#appheader .spacer{ flex:1; }
+#appheader .sep{ width:1px; height:18px; background:var(--rule); margin:0 4px; }
+#appheader button{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  background:transparent; border:0; color:var(--muted); cursor:pointer;
+  padding:6px 9px; border-radius:var(--radius);
+}
+#appheader button:hover{ color:var(--ink); background:var(--paper-3); }
+#appheader button[aria-pressed=true]{ color:var(--coral); }
+#appheader button:disabled{ opacity:.4; cursor:default; }
+#appheader button:disabled:hover{ color:var(--muted); background:transparent; }
+#appheader button:has(svg){ display:inline-flex; align-items:center; gap:6px; }
+#appheader button svg{ display:block; width:16px; height:16px; flex:none; }
+/* the laser, the pen and the board add three tools to the bar; below this width their words would wrap */
+@media (max-width:1340px){ #appheader button:has(svg) span{ display:none; } }
+#sbtoggle{ font-size:15px !important; line-height:1; padding:5px 9px !important; }
+
+/* --- left contents rail ---------------------------------------------- */
+#sidebar{
+  grid-area:sb; overflow:hidden auto; background:var(--paper-3);
+  border-right:1px solid var(--rule); display:flex; flex-direction:column;
+}
+body[data-sidebar=off] #sidebar{ display:none; }
+#sidenav{ flex:1; padding:14px 10px 6px 14px; }
+#sidenav .sgroup{ margin-bottom:16px; }
+#sidenav .sgh{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.13em; text-transform:uppercase;
+  color:var(--slate); padding:0 0 6px; border-bottom:1px solid var(--rule);
+  margin-bottom:6px; display:flex; gap:8px; align-items:baseline;
+}
+#sidenav .sgh .sid{ color:var(--coral); }
+#sidenav ol{ list-style:none; margin:0; padding:0; }
+#sidenav li{ margin:0; }
+#sidenav a{
+  display:block; font-size:13px; line-height:1.34; color:var(--graphite);
+  padding:5px 8px 5px 10px; border-left:2px solid transparent; cursor:pointer;
+  text-decoration:none; border-radius:0 2px 2px 0;
+}
+#sidenav a:hover{ background:var(--paper-2); color:var(--ink); }
+#sidenav a.seen{ color:var(--muted); }
+#sidenav a.on{
+  background:var(--paper-2); border-left-color:var(--coral);
+  color:var(--ink); font-weight:600;
+}
+/* A contents entry is two columns: the address and the title. The address
+   column is fixed so the titles line up down the rail. The textbook anchor is
+   not here — it lives on the scene, in the eyebrow band. */
+#sidenav a{ display:grid; grid-template-columns:44px 1fr; gap:8px; align-items:baseline; }
+/* A section heading is a control: it opens and closes the scenes under it, so
+   a chapter can be scanned at section level and drilled into one at a time. */
+#sidenav .csec{ margin:9px 0 1px; }
+#sidenav .csec:first-child{ margin-top:2px; }
+#sidenav .csec button{
+  display:grid; grid-template-columns:44px 1fr 12px; gap:8px; align-items:baseline;
+  width:100%; text-align:left; background:none; border:0; cursor:pointer;
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); padding:4px 8px 4px 10px; border-radius:2px;
+}
+#sidenav .csec button:hover{ background:var(--paper-2); color:var(--ink); }
+#sidenav .csec button.open{ color:var(--ink); }
+.ccaret{ justify-self:end; align-self:center; width:0; height:0;
+  border-left:3.5px solid transparent; border-right:3.5px solid transparent;
+  border-top:4px solid currentColor; opacity:.6;
+  transition:transform var(--dur) var(--ease); transform:rotate(-90deg); }
+#sidenav .csec button.open .ccaret{ transform:rotate(0deg); }
+/* An open section draws a rule down the left of the scenes it holds, so the
+   run is visibly one group and its end is visible without counting. The rule
+   is the entry's own left border, so it is continuous between rows and turns
+   coral on the scene the reader is standing in. */
+#sidenav li.insec{ margin-left:7px; }
+#sidenav li.insec a{ border-left-color:var(--rule-strong); }
+#sidenav li.insec a.on{ border-left-color:var(--coral); }
+/* An open section is drawn as one panel: its heading is the panel's top band
+   and its scenes sit inside the same frame, so where the section starts and
+   ends reads at a glance. The panel closes at the next heading or at the end
+   of the chapter. */
+#sidenav li.csec:has(> button.open){
+  margin-top:10px; background:var(--paper-2);
+  border:1px solid var(--rule); border-bottom:0; border-radius:5px 5px 0 0;
+}
+#sidenav li.csec:has(> button.open) button{
+  color:var(--ink); font-weight:600; padding-top:7px; padding-bottom:6px;
+  border-bottom:1px solid var(--rule); border-radius:5px 5px 0 0;
+}
+#sidenav li.csec:has(> button.open) button:hover{ background:var(--paper-3); }
+#sidenav li.csec:has(> button.open) .cnum{ color:var(--coral); }
+#sidenav li.insec{
+  margin-left:0; padding:0 6px 0 8px; background:var(--paper-2);
+  border-left:1px solid var(--rule); border-right:1px solid var(--rule);
+}
+#sidenav li.csec + li.insec{ padding-top:4px; }
+#sidenav li.insec:has(+ li.csec), #sidenav li.insec:has(+ li.cdrill), #sidenav li.insec:last-child{
+  border-bottom:1px solid var(--rule); border-radius:0 0 5px 5px;
+  padding-bottom:5px; margin-bottom:10px;
+}
+#sidenav li.insec a:hover, #sidenav li.insec a.on{ background:var(--paper-3); }
+/* The practice questions close the chapter at section level, so the row is set
+   like a section heading, without a caret: it opens a scene, not a group. */
+#sidenav li.cdrill{ margin-top:9px; }
+#sidenav li.cdrill a{
+  font-family:var(--mono); font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+  padding:4px 8px 4px 10px; border-radius:2px;
+}
+#sidenav li.cdrill a:not(.on){ color:var(--muted); }
+.cnum{ font-family:var(--mono); font-size:10.5px; letter-spacing:.04em; color:var(--slate); }
+#sidenav a.on .cnum{ color:var(--coral); }
+/* The label frame is uppercase mono with wide tracking, and both properties
+   are inherited. A typeset title must not be rewritten by either (R8). */
+.cnum .katex, .cbook .katex, #sidenav .csec .katex{ text-transform:none; letter-spacing:normal; }
+#sidebar .sfoot{ padding:10px 14px 14px; border-top:1px solid var(--rule); }
+#sidebar .sfoot .btn{ font-size:12px; padding:6px 10px; width:100%; }
+
+/* --- stage: fixed 1920x1080 design basis, scaled into the main area --- */
+#stagewrap{ grid-area:main; overflow:hidden; position:relative; background:var(--paper); }
+#stage{
+  width:1920px; height:1080px; position:absolute; top:0; left:0;
+  transform-origin:top left;            /* explicit placement — never rely on
+                                           alignment of an oversized grid item */
+  background:var(--paper);
+  overflow:hidden;
+}
+#stage::after{  /* paper grain: extremely subtle, never over equations */
+  content:""; position:absolute; inset:0; pointer-events:none; opacity:.5;
+  background-image:radial-gradient(rgba(120,105,80,.055) 1px, transparent 1px);
+  background-size:4px 4px;
+}
+
+/* ==========================================================================
+   Scene skeleton
+   ========================================================================== */
+.scene{
+  position:absolute; inset:0;
+  padding:54px var(--s8) 74px;
+  display:block;
+  opacity:0; visibility:hidden;
+  transition:opacity var(--dur) var(--ease);
+}
+.scene.is-active{ opacity:1; visibility:visible; }
+.scene-inner{ display:flex; flex-direction:column; height:100%; width:100%;
+  transform-origin:top left; }
+.scene.dark{
+  /* a complete token override, so every element inherits correct contrast */
+  --ink:#E6E2D9; --graphite:#C9C4BA; --muted:#A9B0B8; --faint:#838C96;
+  --rule:rgba(233,236,242,.20); --rule-strong:rgba(233,236,242,.32);
+  --paper:var(--navy); --paper-2:rgba(255,255,255,.05); --paper-3:rgba(255,255,255,.09);
+  --fig-halo:var(--navy);
+  --slate:#8FB8DC; --slate-deep:#A9CBE8; --coral:#E09A6A; --terracotta:#EBB289;
+  background:var(--navy); color:var(--ink);
+}
+.scene.dark .katex{ color:var(--ink); }
+.scene.dark .lede{ color:#C3CCD6; }
+
+/* eyebrow / metadata */
+.eyebrow{
+  font-family:var(--mono); font-size:calc(15px * var(--ts) * var(--hk,1)); letter-spacing:.16em;
+  text-transform:uppercase; color:var(--slate); font-weight:500;
+  display:flex; align-items:center; gap:calc(12px * var(--hk,1)); margin:0 0 calc(18px * var(--hk,1));
+}
+.eyebrow .tick{ width:calc(26px * var(--hk,1)); height:1px; background:currentColor; opacity:.55; }
+.eyebrow .ebnum{ color:var(--coral); letter-spacing:.1em; }
+.eyebrow .ebnum::before{ content:'·'; color:var(--faint); margin-right:8px; }
+/* The anchor is a chip, not another word in the eyebrow. It points outside the
+   course — into the textbook — and the frame says so at a glance, without the
+   reader having to parse the string first. Every token it uses is overridden by
+   `.scene.dark`, so it follows the navy pages by itself. */
+.eyebrow .ebbook{
+  display:inline-flex; align-items:center; gap:.4em;
+  color:var(--faint); letter-spacing:.06em; text-transform:none;
+  white-space:nowrap; border:1px solid var(--rule); background:var(--paper-2);
+  border-radius:3px; padding:.15em .55em; font-size:.82em; line-height:1.5;
+}
+.eyebrow .ebicon{ flex:none; opacity:.85; }
+.eyebrow .src{ color:var(--faint); letter-spacing:.1em; text-transform:none;
+  font-size:13px; margin-left:auto; }
+
+/* titles */
+h1.display{
+  font-family:var(--serif); font-weight:400; font-size:calc(74px * var(--ts) * var(--hk,1)); line-height:1.04;
+  letter-spacing:-.012em; margin:0 0 calc(20px * var(--hk,1)); color:var(--ink);
+}
+h2.title{
+  font-family:var(--serif); font-weight:400; font-size:calc(45px * var(--ts) * var(--hk,1)); line-height:1.10;
+  letter-spacing:-.008em; margin:0 0 calc(14px * var(--hk,1)); color:var(--ink);
+}
+h3.sub{
+  font-family:var(--sans); font-weight:600; font-size:calc(20px * var(--ts)); line-height:1.3;
+  letter-spacing:.005em; margin:0 0 10px; color:var(--graphite);
+}
+.lede{
+  font-family:var(--serif); font-style:italic; font-size:calc(23.5px * var(--ts)); line-height:1.42;
+  color:var(--muted); margin:0 0 var(--s4); max-width:1200px;
+}
+.body{ font-size:calc(19px * var(--ts)); line-height:1.55; color:var(--graphite); max-width:900px; }
+.body p{ margin:0 0 11px; }
+.body strong{ font-weight:650; color:var(--ink); }
+.small{ font-size:calc(15.5px * var(--ts)); line-height:1.5; color:var(--muted); }
+
+.rule{ height:1px; background:var(--rule); border:0; margin:var(--s3) 0; }
+.rule.short{ width:120px; background:var(--coral); height:2px; }
+
+/* two-column editorial grid */
+.cols{ display:grid; gap:var(--s6); flex:1; min-height:0; }
+.cols.c-6-6{ grid-template-columns:1fr 1fr; }
+.cols.c-5-7{ grid-template-columns:5fr 7fr; }
+.cols.c-5-7-exception{ grid-template-columns:5fr 7fr; }
+.cols.c-7-5{ grid-template-columns:7fr 5fr; }
+.cols.c-4-8{ grid-template-columns:4fr 8fr; }
+.cols.c-8-4{ grid-template-columns:8fr 4fr; }
+.scene.slide .cols.c-5-7{ grid-template-columns:1fr 1fr; }
+.col{ min-width:0; display:flex; flex-direction:column; }
+.col.center{ justify-content:center; }
+.stack{ display:flex; flex-direction:column; gap:16px; }
+.grow{ flex:1; min-height:0; }
+
+/* card: a raised panel for a scene that is a set of short independent notes
+   rather than one running argument. A hairline rule under the heading, no
+   shadow and no tinted chrome, so it reads as paper and not as a dashboard. */
+.card{
+  --flow:11px;
+  background:var(--paper-2); border:1px solid var(--rule);
+  border-radius:var(--radius); padding:20px 22px 19px;
+  height:100%; box-sizing:border-box;
+}
+.card-h{
+  font-family:var(--sans); font-weight:600; font-size:calc(17.5px * var(--ts));
+  line-height:1.3; color:var(--ink); margin:0 0 13px;
+  padding-bottom:10px; border-bottom:1px solid var(--rule);
+}
+.card .body{ font-size:calc(17px * var(--ts)); line-height:1.5; }
+
+/* recall deck: a module summary as prompts. A closed card shows the question
+   in the lede's italic; an open card shows the answer in body type and takes a
+   coral edge. Both faces sit in one grid cell, so a card is as tall as its
+   longer face and opening it never moves anything else on the slide. */
+.recall-bar{
+  display:flex; align-items:center; justify-content:space-between; gap:16px;
+  font-family:var(--mono); font-size:calc(14px * var(--ts)); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--slate); margin-bottom:14px;
+}
+.recall-count b{ color:var(--coral); font-weight:600; }
+.recall-all{
+  font:inherit; letter-spacing:inherit; text-transform:inherit; color:var(--slate-deep);
+  background:transparent; border:1px solid var(--rule-strong); border-radius:var(--radius);
+  padding:6px 10px; cursor:pointer;
+  transition:background 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease);
+}
+.recall-all:hover,.recall-all:focus-visible{ background:var(--coral); border-color:var(--coral); color:var(--paper); outline:none; }
+.recall-list{
+  list-style:none; margin:0; padding:0;
+  display:grid; grid-template-columns:repeat(var(--rc-cols),minmax(0,1fr)); gap:12px 14px;
+}
+.recall-list > li{ display:flex; }
+.recall-card{
+  flex:1; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:18px;
+  width:100%; margin:0; padding:20px 22px 20px 18px; text-align:left; cursor:pointer;
+  font:inherit; color:var(--ink);
+  background:var(--paper-2); border:1px solid var(--rule); border-left:3px solid var(--rule-strong);
+  border-radius:var(--radius);
+  transition:border-color 220ms var(--ease),background 220ms var(--ease);
+}
+.recall-card:hover{ background:var(--paper-3); border-left-color:var(--slate); }
+.recall-card:focus-visible{ outline:2px solid var(--slate); outline-offset:2px; }
+.recall-card.is-open{ border-left-color:var(--coral); }
+.rc-num{
+  font-family:var(--mono); font-size:calc(26px * var(--ts)); line-height:1; color:var(--slate);
+  min-width:1.2em; text-align:center; transition:color 220ms var(--ease);
+}
+.recall-card.is-open .rc-num{ color:var(--coral); }
+.rc-faces{ display:grid; perspective:900px; }
+.rc-face{
+  grid-area:1/1; align-self:center; backface-visibility:hidden;
+  transition:transform 380ms var(--ease),opacity 260ms var(--ease),visibility 0s linear 0s;
+}
+.rc-q{
+  font-family:var(--serif); font-style:italic; font-size:calc(25px * var(--ts)); line-height:1.3; color:var(--ink);
+}
+.rc-a{
+  font-family:var(--sans); font-size:calc(20px * var(--ts)); line-height:1.45; color:var(--graphite);
+  opacity:0; visibility:hidden; transform:rotateX(-80deg); transform-origin:50% 0;
+  transition:transform 380ms var(--ease),opacity 260ms var(--ease),visibility 0s linear 380ms;
+}
+.rc-a b{ color:var(--ink); }
+.recall-card.is-open .rc-q{
+  opacity:0; visibility:hidden; transform:rotateX(80deg); transform-origin:50% 100%;
+  transition:transform 380ms var(--ease),opacity 200ms var(--ease),visibility 0s linear 380ms;
+}
+.recall-card.is-open .rc-a{
+  opacity:1; visibility:visible; transform:none;
+  transition:transform 380ms var(--ease),opacity 260ms var(--ease) 60ms,visibility 0s;
+}
+.rc-tag{
+  display:inline-block; margin-right:12px; vertical-align:middle; line-height:1.3;
+  font-family:var(--mono); font-style:normal; font-size:calc(11.5px * var(--ts)); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--slate-deep);
+  border:1px solid var(--rule-strong); border-radius:var(--radius); padding:2px 6px;
+}
+.rc-glyph{ display:block; width:124px; opacity:.92; }
+.rc-glyph svg{ display:block; width:100%; height:auto; overflow:visible; }
+/* project deck: the recall card look for the list; the chosen card takes the
+   coral edge and its brief shows on the right. All briefs share one grid cell,
+   so choosing another project moves nothing. */
+.proj{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:40px; align-items:start; }
+.proj-right{ display:grid; }
+.proj-brief{ grid-area:1/1; display:flex; flex-direction:column; gap:12px; opacity:0; visibility:hidden; transition:opacity 220ms var(--ease),visibility 0s linear 220ms; }
+.proj-brief.is-on{ opacity:1; visibility:visible; transition:opacity 220ms var(--ease),visibility 0s; }
+.proj-h{
+  font-family:var(--mono); font-size:calc(14px * var(--ts)); letter-spacing:.12em; text-transform:uppercase;
+  color:var(--slate); margin:0 0 6px;
+}
+/* each block of a brief sits in its own card, the recall card's surface;
+   the aim takes the coral edge of the chosen project. */
+.proj-sec{ background:var(--paper-2); border:1px solid var(--rule); border-left:3px solid var(--rule-strong);
+  border-radius:var(--radius); padding:16px 22px 18px 18px; }
+.proj-sec-aim{ border-left-color:var(--coral); }
+.proj-aim{ font-family:var(--serif); font-style:italic; font-size:calc(24px * var(--ts)); line-height:1.35; color:var(--ink); margin:0; }
+.proj-learn,.proj-steps,.proj-look{ font-family:var(--sans); font-size:calc(18px * var(--ts)); line-height:1.45; color:var(--graphite); margin:0; }
+.proj-learn,.proj-steps{ padding-left:1.3em; }
+.proj-steps{ padding-left:1.8em; }
+.proj-learn li+li,.proj-steps li+li{ margin-top:4px; }
+.proj-steps li::marker{ font-family:var(--mono); color:var(--coral); }
+/* heading icons: a small mono heading over a block of a panel (a project
+   brief, a reflection) carries a drawn coral icon for its role, in place of
+   the tick. One stroke set, 24-unit grid, as a mask so it takes the ink. */
+.hi{ display:flex; align-items:center; gap:.6em; }
+.hi::before{ content:""; flex:none; width:1.4em; height:1.4em; background:var(--coral);
+  -webkit-mask:var(--hi) center/contain no-repeat; mask:var(--hi) center/contain no-repeat; }
+.hi-aim{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='8.5'/%3E%3Ccircle cx='12' cy='12' r='4.5'/%3E%3Ccircle cx='12' cy='12' r='.8'/%3E%3C/svg%3E"); }
+.hi-practise{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3.5 6.5l1.6 1.6 3-3M3.5 13.5l1.6 1.6 3-3M11.5 7h9M11.5 14h9M11.5 20h9'/%3E%3C/svg%3E"); }
+.hi-steps{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 20h5v-5h5v-5h5V5h3'/%3E%3C/svg%3E"); }
+.hi-look{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.hi-reflect{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16v10.5h-9l-4.5 4v-4H4z'/%3E%3Cpath d='M8 9h8M8 12h5'/%3E%3C/svg%3E"); }
+.hi-next{ --hi:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h15M14 7l5 5-5 5'/%3E%3C/svg%3E"); }
+.proj-card .rc-q, .proj-card.is-open .rc-q{ font-size:calc(23px * var(--ts)); opacity:1; visibility:visible; transform:none; }
+/* on the stage the deck reads at a raised type scale and fills it: the list
+   stretches to the height of the briefs and its cards share it */
+body:not([data-layout=phone]) .proj{ --ts:1.32; align-items:stretch; }
+body:not([data-layout=phone]) .proj-card .rc-glyph{ width:156px; }
+body:not([data-layout=phone]) .proj-left{ display:flex; flex-direction:column; }
+body:not([data-layout=phone]) .proj-left .recall-list{ flex:1; grid-auto-rows:1fr; }
+@media (prefers-reduced-motion:reduce){ .proj-brief{ transition:none; } }
+@media (prefers-reduced-motion:reduce){ .rc-face{ transition:none; transform:none; } }
+
+/* vertical rhythm: two blocks in the same flow never touch. Headings, the lede
+   and rules carry their own bottom margin, so nothing is added after them. */
+:where(.scene-inner, .col, .reveal, .gcell, .card)
+  > :not(.eyebrow, h1, h2, h3, .lede, hr) + *{ margin-top:var(--flow); }
+
+/* ==========================================================================
+   Equations — first-class visual elements
+   ========================================================================== */
+/* The type inside an equation box is set larger than the running text, because
+   an equation is what the scene is for and it is read from across a room. The
+   box gives that height back at its edges rather than taking it from the scene:
+   the padding and the margin below are what the larger type grew into, so a
+   scene of equations is no taller than it was before. */
+.eq{
+  position:relative; margin:7px 0; padding:10px 22px 10px 26px;
+  background:var(--paper-2);
+  border:1px solid var(--rule);
+  border-left:3px solid var(--coral);
+  border-radius:var(--radius);
+}
+.eq.plain{ background:transparent; border:0; border-left:0; padding:8px 0; }
+.eq.key{ background:linear-gradient(0deg,rgba(190,85,57,.045),rgba(190,85,57,.045)),var(--paper-2); }
+.eq .katex-display{ margin:0; }
+.eq .katex{ font-size:1.42em; }
+.eq.lg .katex{ font-size:1.66em; }
+.eq.sm .katex{ font-size:1.18em; }
+/* On a slide every equation is set at one size and given more room
+   (DESIGN.md, Equation). `:where` keeps the box rule at the weight of `.eq`,
+   so `.eq.plain` and the slide's own equation forms still override it. */
+:where(.scene.slide) .eq{ margin:10px 0; padding:14px 22px 14px 26px; font-size:calc(19px * var(--ts)); }
+:where(.scene.slide) .eq.plain{ padding:10px 0; }
+.scene.slide .eq .katex{ font-size:1.30em; }
+.eq-label{
+  font-family:var(--mono); font-size:calc(12px * var(--ts)); letter-spacing:.12em;
+  text-transform:uppercase; color:var(--slate); margin-bottom:5px;
+}
+.eq-note{ font-size:calc(15px * var(--ts)); color:var(--muted); margin-top:8px; line-height:1.45; }
+.scene.dark .eq{ background:rgba(255,255,255,.045); border-color:rgba(239,231,216,.18); }
+
+/* inline math sizing */
+.katex{ font-size:1.06em; }
+
+/* Typeset mathematics inherits nothing from the label frame it sits in. Every
+   label class — eyebrow, eq-label, note-h, wex-k — is uppercase mono with wide
+   tracking, and both properties rewrite the formula: text-transform turns
+   a_k into A_K, and letter-spacing pulls the glyphs of an expression apart. */
+.katex{ text-transform:none; letter-spacing:normal; }
+/* A label column is narrow, and a formula in it breaks at its relation sign
+   otherwise: `T_0 =` on one line and `1` on the next. A label is short by
+   definition, so it wraps around its mathematics instead of inside it. */
+.eyebrow .katex, .eq-label .katex, .note-h .katex, .wex-k .katex{ white-space:nowrap; }
+
+/* symbol chips linking to the glossary */
+.sym{
+  border-bottom:1px dotted var(--slate); cursor:help; color:inherit;
+}
+
+/* ==========================================================================
+   Callouts: definition / interpretation / warning / misconception
+   ========================================================================== */
+.note{
+  border-left:2px solid var(--rule-strong); padding:2px 0 2px 17px;
+  font-size:calc(17.5px * var(--ts)); line-height:1.5; color:var(--graphite);
+}
+.note.def{ border-left-color:var(--slate); }
+.note.warn{ border-left-color:var(--sig-h); }
+.note.err{ border-left-color:var(--sig-err); background:var(--sig-err-soft);
+  padding:14px 18px 14px 20px; border-radius:0 var(--radius) var(--radius) 0; }
+.note.ok{ border-left-color:var(--sig-out); }
+.note-h{
+  font-family:var(--mono); font-size:calc(12.5px * var(--ts)); letter-spacing:.14em;
+  text-transform:uppercase; color:var(--slate); margin-bottom:8px; display:block;
+}
+.note.err .note-h{ color:var(--sig-err); }
+.note.warn .note-h{ color:#8A5E12; }
+.note.ok .note-h{ color:var(--sig-out); }
+
+/* worked-example ladder */
+.wex{ display:flex; flex-direction:column; gap:9px; }
+.wex-row{ display:grid; grid-template-columns:calc(136px * var(--ts)) 1fr;
+  gap:calc(20px * var(--ts)); align-items:start; }
+/* The key is uppercase mono with wide tracking, so a single long word — DIFFERENTIATION,
+   MULTIPLICATION — is wider than it looks. The column is cut to hold one, and the break
+   is allowed only at a space, so a key never splits mid-word. */
+.wex-k{
+  font-family:var(--mono); font-size:calc(12.5px * var(--ts)); letter-spacing:.1em;
+  overflow-wrap:normal; word-break:normal; hyphens:none;
+  text-transform:uppercase; color:var(--slate); padding-top:6px;
+  border-top:1px solid var(--rule);
+}
+.wex-v{ font-size:calc(17.5px * var(--ts)); line-height:1.48; color:var(--graphite);
+  border-top:1px solid var(--rule); padding-top:6px; }
+.wex-v .eq{ margin:8px 0; }
+
+/* legend */
+.legend{ display:flex; flex-wrap:wrap; gap:18px 30px; font-size:calc(19px * var(--ts)); color:var(--muted); }
+.legend i{ display:inline-flex; align-items:center; gap:8px; font-style:normal; }
+.legend i[hidden]{ display:none; }
+.legend i::before{ content:""; width:26px; height:3px; border-radius:2px; background:currentColor; }
+/* In a plot the legend is a small card over the data area, in a corner the
+   traces leave free; the figure is its positioning box. */
+figure.fig, .plot-wrap{ position:relative; }
+.legend.in-plot{ position:absolute; top:10px; right:14px; z-index:1;
+  flex-direction:column; gap:5px; padding:8px 13px 9px;
+  background:var(--paper-2); border:1px solid var(--rule); border-radius:var(--radius);
+  box-shadow:0 1px 3px rgba(0,0,0,.08); pointer-events:none; }
+.legend.in-plot.lg-at-tl{ right:auto; left:72px; top:calc(44px * var(--ts)); }
+.fig-frame > .legend.in-plot{ top:24px; right:34px; }
+.fig-frame > .legend.in-plot.lg-at-tl{ right:auto; left:92px; top:calc(58px * var(--ts)); }
+/* when the vertical axis is the plot's left edge, the card sits in the data
+   area to its right; the axis pad scales with the figure, so the offset does too */
+.fig-frame > .legend.in-plot.lg-at-tl-axis{ right:auto; left:calc(16px + 14%); top:74px; }
+/* the same, for an axis name long enough to reach over the card: the card
+   drops with the type scale, so in projector size it stays below the name */
+.fig-frame > .legend.in-plot.lg-at-tl-axis-low{ right:auto; left:calc(16px + 14%); top:calc(74px * var(--ts)); }
+/* centred over the data area, for a trace that fills both top corners */
+.fig-frame > .legend.in-plot.lg-at-tc, .fig-frame > .legend.in-plot.lg-at-tc-row{ right:auto; left:54%; transform:translateX(-50%); }
+/* the same, set in one row, when the plot leaves a strip above the traces */
+.fig-frame > .legend.in-plot.lg-at-tc-row{ flex-direction:row; flex-wrap:nowrap; white-space:nowrap; gap:4px 20px; padding:5px 13px 6px; }
+/* a laboratory panel redraws its traces anywhere in the data area, so its
+   legend sits in one row in the strip above it, beside the axis name */
+.plot-wrap > .legend.in-plot{ flex-direction:row; gap:4px 18px; top:2px; right:14px; padding:3px 10px 4px; }
+body[data-theme=dark] .legend.in-plot{ background:color-mix(in srgb, var(--paper-2) 90%, #fff); border-color:var(--rule-strong, var(--rule)); box-shadow:0 1px 4px rgba(0,0,0,.25); }
+.lg-in{ color:var(--sig-in); --lg-c:var(--sig-in); } .lg-h{ color:var(--sig-h); --lg-c:var(--sig-h); }
+.lg-out{ color:var(--sig-out); --lg-c:var(--sig-out); } .lg-mid{ color:var(--sig-mid); --lg-c:var(--sig-mid); }
+.lg-err{ color:var(--sig-err); --lg-c:var(--sig-err); } .lg-slate{ color:var(--slate); --lg-c:var(--slate); }
+/* on the light page a coloured label is thin on paper: the swatch carries the
+   colour and the label is set in graphite */
+body:not([data-theme=dark]) .legend i{ color:var(--graphite); }
+body:not([data-theme=dark]) .legend i::before{ background:var(--lg-c, currentColor); }
+/* a dashed trace gets a dashed swatch */
+body .legend i.lg-dash::before{ background:repeating-linear-gradient(90deg, var(--lg-c, currentColor) 0 7px, transparent 7px 11px); }
+/* a dotted and a dash-dot trace, for curves of one colour told apart by dash alone */
+body .legend i.lg-dots::before{ background:repeating-linear-gradient(90deg, var(--lg-c, currentColor) 0 3px, transparent 3px 7px); }
+body .legend i.lg-dashdot::before{ background:repeating-linear-gradient(90deg, var(--lg-c, currentColor) 0 10px, transparent 10px 13px, var(--lg-c, currentColor) 13px 16px, transparent 16px 19px); }
+/* a set of plotted points gets a dot, centred in the swatch width */
+.legend i.lg-dot::before{ width:10px; height:10px; border-radius:50%; margin:0 8px; }
+
+/* ==========================================================================
+   Figures
+   ========================================================================== */
+figure.fig{ margin:0; display:flex; flex-direction:column; gap:7px; min-height:0; }
+figure.fig svg{ display:block; width:100%; height:auto; }
+/* a photograph or a book cover, embedded as a data URI from 77_images.js */
+figure.fig > img.photo{ display:block; width:100%; height:auto; aspect-ratio:3/2; object-fit:cover; border-radius:2px; }
+figure.fig > img.cover{ display:block; height:540px; width:auto; max-width:100%; margin:0 auto 6px;
+  object-fit:contain; outline:1px solid var(--rule); box-shadow:0 6px 18px rgba(0,0,0,.18); }
+figure.fig:has(> img.cover) figcaption{ text-align:center; max-width:460px; margin:0 auto; }
+#scene-host svg{ display:block; width:100%; height:auto; }
+/* An axis name is typeset mathematics inside the figure, and the two rules above
+   would stretch the small svg pieces a formula uses for roots and for stretched
+   brackets to the width of the column. Those pieces are given back exactly the
+   geometry KaTeX sets for them — absolutely positioned, full width of their own
+   container, height inherited from it — rather than a size of our choosing:
+   KaTeX draws a tall square root as a surd whose tail is one of these svgs, and
+   any other geometry collapses the surd onto the expression under it. The rule
+   is restated here rather than left to KaTeX only because `#scene-host svg`
+   carries an id and would otherwise win. */
+figure.fig .katex svg, #scene-host .katex svg{
+  display:block; position:absolute; width:100%; height:inherit;
+}
+/* The rule above makes every svg in a scene a full-width figure. The book icon
+   in the eyebrow is not a figure and has to opt out by the same id, or it fills
+   the column. */
+#scene-host .eyebrow .ebicon{ display:inline-block; width:12.5px; height:12.5px; }
+figcaption{ font-size:calc(14px * var(--ts)); color:var(--muted); line-height:1.42; }
+figcaption b{ color:var(--graphite); font-weight:600; }
+.course-map-svg{ overflow:visible; max-height:770px; }
+.course-orbit{ fill:none; stroke:var(--rule); stroke-width:1.2; stroke-dasharray:2 7; }
+.course-core{ fill:var(--paper-2); stroke:var(--rule-strong); stroke-width:1.2; }
+.course-core-k,.course-node-id,.course-map-kicker{ font-family:var(--mono); letter-spacing:.14em; }
+.course-core-k{ fill:var(--slate); font-size:16px; }
+.course-core-t,.course-node-title{ fill:var(--ink); font-family:var(--serif); }
+.course-core-t{ font-size:27px; }
+.course-spoke{ stroke:var(--rule-strong); stroke-width:1; stroke-dasharray:1 5; opacity:.3; animation:course-spoke-in .36s var(--ease) calc(.16s + var(--i) * .11s) both; }
+.course-node{ opacity:.34; transform-box:fill-box; transform-origin:center; animation:course-node-in .46s var(--ease) calc(.28s + var(--i) * .11s) both; }
+.course-node{ cursor:pointer; outline:none; }
+.course-node-disc{ fill:var(--paper); stroke:var(--slate); stroke-width:1.35; transition:fill 180ms var(--ease),stroke 180ms var(--ease),stroke-width 180ms var(--ease); }
+.course-node-title{ font-size:19px; }
+.course-node-id{ fill:var(--muted); font-size:13px; }
+.course-node:hover .course-node-disc,.course-node:focus .course-node-disc,.course-node.is-active .course-node-disc{ fill:color-mix(in srgb,var(--coral) 8%,var(--paper)); stroke:var(--coral); stroke-width:2.4; }
+.course-node.is-active .course-node-disc{ animation:course-node-pulse 4.8s var(--ease) 2.1s infinite; }
+.course-node:hover .course-node-title,.course-node:focus .course-node-title,.course-node.is-active .course-node-title{ fill:var(--coral); }
+.course-map-panel{ border-left:2px solid var(--coral); padding:5px 0 4px 22px; }
+
+/* ---- lecture slides (DECIDED 2026-09-21) ------------------------------------
+   Everything here is scoped to a scene that carries `slide:true`. A scene that
+   has not opted in renders exactly as it did before. A filled column spreads its
+   children over the stage instead of stacking them at the top. */
+.scene.slide .cols.fill{ align-items:stretch; }
+.scene.slide .cols.fill > .col{ justify-content:space-between; }
+/* A card that has not been revealed yet starts 6 px below its place. On a scene
+   that leaves room under it that offset is invisible, but a slide fills the
+   stage, so the offset hangs 6 px past the bottom of the column and the browser
+   counts it as scrollable overflow: `qa.js` then reads a full slide as
+   overflowing at every step before its last. The motion is kept and turned the
+   other way, because overflow above the top of a scroll box adds no height.
+   The rule names the hidden state: written on `.reveal` alone it out-specifies
+   `.reveal.shown{ transform:none }` and a revealed card stays 6 px too high. */
+.scene.slide .reveal:not(.shown){ transform:translateY(-6px); }
+
+/* The slide's tokens. The ink of a tab is white on the light page; in the dark
+   theme every colour token is a light tint, so the ink is the page. White on
+   the amber token is about 3:1, so the light amber tab takes a darker fill.
+   A tab is one line of label type and 8 px of padding tall, and the room kept
+   above a card follows it: 30 px in normal display, more in lecture mode, where
+   a fixed 30 px would be shorter than the tab it has to hold. */
+.scene.slide, .dr-sol{
+  --tab-ink:#FFFFFF;
+  --tab-amber:#8A5E12;
+  --card-plum:#8B3A62;      /* two card tones that are not signal colours, */
+  --card-graphite:#5E5850;  /* for a second or third neutral card on a slide */
+  --tab-room:calc(22px * var(--ts) + 8px);
+  --card-gap:14px;   /* clear space between a card and the tab of the next */
+}
+body[data-theme=dark] :is(.scene.slide, .dr-sol){ --tab-ink:var(--paper); --tab-amber:var(--sig-h);
+  --card-plum:#D98CB3; --card-graphite:#C4BDB2; }
+
+/* the title: a full-width hairline under it, a short coral segment at its left */
+.scene.slide .scene-inner > h2.title{ position:relative; margin:0 0 calc(26px * var(--hk,1)); padding-bottom:calc(16px * var(--hk,1)); }
+.scene.slide .scene-inner > h2.title::after{
+  content:""; position:absolute; left:0; right:0; bottom:0; height:1px; background:var(--rule);
+}
+.scene.slide .scene-inner > h2.title::before{
+  content:""; position:absolute; left:0; bottom:0; z-index:1;
+  width:calc(150px * var(--hk,1)); height:calc(2px * var(--hk,1)); background:var(--coral);
+}
+
+/* The information card: the `note` block. The body is a raised panel tinted
+   with the colour of its kind; the head becomes a filled tab on the top-left
+   edge, outside the reading column. The base rules for `.note.err` and for the
+   head colour of each kind are out-specified here, not restated. */
+:is(.scene.slide, .dr-sol) .note{
+  --nc:var(--slate); --ntab:var(--slate); --ntint:4%;
+  position:relative;
+  background:color-mix(in srgb, var(--nc) var(--ntint), var(--paper-2));
+  border:1px solid var(--rule); border-left:3px solid var(--nc);
+  border-radius:var(--radius);
+  padding:17px 22px 16px;
+  font-size:calc(24px * var(--ts)); line-height:1.52; color:var(--graphite);
+}
+:is(.scene.slide, .dr-sol) .note.ok  { --nc:var(--sig-out); --ntab:var(--sig-out); }
+:is(.scene.slide, .dr-sol) .note.warn{ --nc:var(--sig-h);   --ntab:var(--tab-amber); }
+:is(.scene.slide, .dr-sol) .note.err { --nc:var(--sig-err); --ntab:var(--sig-err); --ntint:8%; }
+:is(.scene.slide, .dr-sol) .note b, :is(.scene.slide, .dr-sol) .note strong{ color:var(--ink); font-weight:650; }
+/* a hairline inside a card, between the given data and the question */
+:is(.scene.slide, .dr-sol) .note .nsep{ height:1px; background:var(--rule); margin:13px 0 12px; }
+
+/* The tab of a card and the tab of a labelled equation are one rule. It also
+   sets the size of a tab in lecture mode, so a slide's tab is
+   13.5 px times the type scale and is set once. */
+:is(.scene.slide, .dr-sol) .note > .note-h,
+.scene.slide .eq:not(.plain) > .eq-label{
+  position:absolute; bottom:calc(100% - 1px); left:-3px;
+  display:inline-flex; align-items:center; gap:.46em;
+  margin:0; padding:4px 12px 4px 10px;
+  background:var(--ntab); color:var(--tab-ink);
+  border-radius:var(--radius) var(--radius) 0 0;
+  font-family:var(--mono); font-size:calc(13.5px * var(--ts)); letter-spacing:.12em;
+  text-transform:uppercase; font-weight:600; line-height:1.35;
+  white-space:nowrap;
+}
+.scene.slide .eq:not(.plain) > .eq-label{ --ntab:var(--coral); padding:4px 12px; }
+/* a tab is a label frame, and a label frame never rewrites its mathematics */
+:is(.scene.slide, .dr-sol) .note > .note-h .katex,
+.scene.slide .eq > .eq-label .katex{ text-transform:none; letter-spacing:normal; }
+
+/* the tab's icon: one drawn set, 1.6 px stroke, masked so it takes the tab ink
+   and sized in em so it follows the tab in lecture mode */
+:is(.scene.slide, .dr-sol) .note > .note-h::before{
+  content:""; flex:none; width:1.11em; height:1.11em;
+  background:currentColor;
+  -webkit-mask-position:center; mask-position:center;
+  -webkit-mask-size:contain;    mask-size:contain;
+  -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat;
+}
+:is(.scene.slide, .dr-sol) .note.def > .note-h::before{                     /* bookmark */
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6.5 3.5h11v17l-5.5-4.2-5.5 4.2z'/%3E%3C/svg%3E");
+}
+:is(.scene.slide, .dr-sol) .note.ok > .note-h::before{                      /* check */
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.6l5.1 5.1L19.7 6.6'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.6l5.1 5.1L19.7 6.6'/%3E%3C/svg%3E");
+}
+:is(.scene.slide, .dr-sol) .note.warn > .note-h::before{                    /* lightbulb */
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 1.9v.4h4.8v-.4c0-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z'/%3E%3Cpath d='M9.8 19h4.4M10.6 21.4h2.8'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a6 6 0 0 0-3.4 10.9c.6.5 1 1.2 1 1.9v.4h4.8v-.4c0-.7.4-1.4 1-1.9A6 6 0 0 0 12 3z'/%3E%3Cpath d='M9.8 19h4.4M10.6 21.4h2.8'/%3E%3C/svg%3E");
+}
+:is(.scene.slide, .dr-sol) .note.err > .note-h::before{                     /* warning triangle */
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6 21.2 20H2.8z'/%3E%3Cpath d='M12 9.6v4.6M12 17.4v.1'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3.6 21.2 20H2.8z'/%3E%3Cpath d='M12 9.6v4.6M12 17.4v.1'/%3E%3C/svg%3E");
+}
+
+/* An equation takes the card's padding. One with a label is the same card with
+   a coral tab; one without keeps the look it has outside a slide. Every
+   equation block sets its mathematics at one size, on a slide or off it. */
+.scene.slide .eq:not(.plain){ padding:16px 22px 16px 24px; }
+.scene.slide .eq-note{ font-size:calc(21.5px * var(--ts)); line-height:1.52; }
+
+/* Room for the tab. Only a card with a head and an equation with a label have
+   a tab, so only they take the room; the corner under the tab is squared so the
+   tab and the left edge meet in one line. A reveal that opens with such a block
+   gives up its own flow gap, or the block would stand off twice. The first
+   block of a column takes the same room whatever it is, so a figure at the top
+   of one column starts level with the card body at the top of the other. */
+.scene.slide :is(.scene-inner, .col, .reveal, .gcell) > .note:has(> .note-h),
+.scene.slide :is(.scene-inner, .col, .reveal, .gcell) > .eq:not(.plain):has(> .eq-label){
+  margin:calc(var(--tab-room) + var(--card-gap)) 0 0; border-top-left-radius:0;
+}
+.scene.slide .reveal:has(> .note:first-child > .note-h, > .eq:not(.plain):first-child > .eq-label){ margin-top:0; }
+/* a laboratory builds its cards inside its own containers, so they take the
+   tab room there */
+.scene.slide .lab :is(.derive, .aper, .work) > .note:has(> .note-h),
+.scene.slide .lab :is(.derive, .work) > .eq:not(.plain):has(> .eq-label){
+  margin-top:calc(var(--tab-room) + var(--card-gap)); border-top-left-radius:0;
+}
+/* the control panel has no tab, so a laboratory column starts at the top */
+.scene.slide .lab > .cols > .col > :first-child:not(.reveal){ margin-top:0; }
+.scene.slide .lab .col > :is(.derive, .aper, .work){ margin-top:0; }
+.scene.slide .lab :is(.derive, .work) > .eq{ margin-bottom:0; }
+.scene.slide .cols > .col > :first-child:not(.reveal),
+.scene.slide .cols > .col > .reveal:first-child > :first-child{ margin-top:var(--tab-room); }
+/* `figure.fig{ margin:0 }` out-specifies the flow rule, so a figure has no gap
+   above it, and a figure that grows takes every pixel the column has left. It
+   keeps the same distance from the block above it as a card does. */
+.scene.slide :is(.scene-inner, .col, .reveal, .gcell) > * + figure.fig{ margin-top:var(--tab-room); }
+
+/* the figure frame keeps the card's rhythm; the caption reads from the back */
+.scene.slide figcaption{ font-size:calc(21.5px * var(--ts)); line-height:1.45; }
+
+/* a slide the owner asked to read larger: the columns take a raised type
+   scale; the eyebrow and title stay at their one size */
+.scene.slide.type-lg .cols{ --ts:1.12; }
+
+/* a grid of cards on a slide: a card fills its cell, so a row of cards reads as
+   one band and the rows share the height of the stage */
+.scene.slide .gcell{ display:flex; flex-direction:column; }
+.scene.slide .gcell > .note:only-child{ flex:1; }
+.scene.slide .fig-frame{ padding:14px 16px; }
+.course-map-kicker{ margin:0 0 13px; color:var(--slate); font-size:14px; font-weight:650; }
+.course-map-kicker span{ float:right; color:var(--coral); }
+.course-map-panel h3{ margin:0; color:var(--ink); font-family:var(--serif); font-size:clamp(32px,2.6vw,44px); font-weight:500; line-height:1.05; }
+.course-map-topic{ margin:6px 0 22px; color:var(--slate); font-family:var(--mono); font-size:14px; letter-spacing:.09em; }
+.course-map-copy{ display:grid; gap:14px; color:var(--graphite); font-size:calc(19px * var(--ts)); line-height:1.44; }
+.course-map-copy p{ margin:0; }
+.course-map-copy b{ color:var(--ink); }
+.course-map-controls{ display:flex; gap:5px; margin-top:24px; }
+.course-path-btn{ min-width:42px; padding:9px 6px; border:1px solid var(--rule-strong); border-radius:2px; background:transparent; color:var(--slate-deep); cursor:pointer; font:600 13px/1 var(--mono); letter-spacing:.04em; transition:background 160ms var(--ease),color 160ms var(--ease),border-color 160ms var(--ease); }
+.course-path-btn:hover,.course-path-btn:focus-visible,.course-path-btn.is-active{ background:var(--coral); border-color:var(--coral); color:#FCF9F3; outline:none; }
+.course-map-hint{ margin:14px 0 0; color:var(--muted); font-size:14px; line-height:1.35; }
+@keyframes course-spoke-in{ from{ opacity:.3; } to{ opacity:1; } }
+@keyframes course-node-in{ from{ opacity:.34; transform:scale(.92); } to{ opacity:1; transform:scale(1); } }
+@keyframes course-node-pulse{ 0%,76%,100%{ filter:drop-shadow(0 0 0 transparent); } 84%{ filter:drop-shadow(0 0 7px color-mix(in srgb,var(--coral) 38%,transparent)); } }
+@media (prefers-reduced-motion:reduce){ .course-spoke,.course-node,.course-node.is-active .course-node-disc{ animation:none; opacity:1; } }
+.fig-frame{
+  background:var(--paper-2); border:1px solid var(--rule);
+  border-radius:var(--radius); padding:12px 15px;
+}
+
+/* --- the interpolation figure: a roll call of sincs. One term is lifted at a
+       time — by the idle cycle in the module script or by the reader's
+       pointer — and while it is lifted its zeros at the other sampling
+       instants are drawn, because those zeros are why the sum passes through
+       every sample. The base state, with no `on` and no `pick`, is exactly
+       the printed figure. --- */
+svg.sincpick .st path{ transition:opacity .3s var(--ease), stroke-width .3s var(--ease); }
+svg.sincpick.pick .st path{ opacity:.14; }
+svg.sincpick .st.on path{ opacity:1; stroke-width:2; stroke-dasharray:none; }
+svg.sincpick .st-z{ opacity:0; transition:opacity .3s var(--ease); }
+svg.sincpick .st.on .st-z{ opacity:.85; }
+svg.sincpick .st-dot{ cursor:pointer; }
+svg.sincpick .st-dot circle{ transition:opacity .3s var(--ease); }
+svg.sincpick.pick .st-dot:not(.on) circle:first-child{ opacity:.35; }
+/* the lifted term's own expression replaces the resting caption; display, not
+   opacity, so the eight hidden lines have no geometry for textclash to see */
+svg.sincpick .st-eq{ display:none; }
+svg.sincpick .st-eq.on{ display:inline; }
+svg.sincpick.pick .sp-note{ display:none; }
+
+/* --- title motif: the figure draws itself once, then one highlight per cycle
+       follows the signal through the system. Every animation ends on the
+       finished figure, so the still state is exactly the printed one. --- */
+.mtf-h{
+  height:34px; display:flex; align-items:center; justify-content:center;
+  font-size:17px; line-height:1;
+}
+.mtf-h .katex{ font-size:1.06em; }
+.mtf-trace{ animation:mtf-draw 1.5s var(--ease) both; }
+@keyframes mtf-draw{
+  from{ stroke-dasharray:var(--len) var(--len); stroke-dashoffset:var(--len); }
+  to  { stroke-dasharray:var(--len) var(--len); stroke-dashoffset:0; }
+}
+.mtf-fade{ animation:mtf-fade .9s var(--ease) .45s both; }
+@keyframes mtf-fade{ from{ opacity:0 } to{ opacity:1 } }
+.mtf-stem{
+  transform-box:view-box;
+  animation:mtf-rise .55s var(--ease) calc(1.15s + var(--i) * .085s) both;
+}
+@keyframes mtf-rise{ from{ transform:scaleY(0); opacity:0 } to{ transform:scaleY(1); opacity:1 } }
+
+/* the travelling highlight — one 7 s cycle, shared by every moving part. On the
+   scope it reads as the beam: a bright head with a fading tail behind it. Head
+   and tail are one dash each on the same path, offset so that the leading edge
+   of the tail sits on the head for the whole sweep. */
+.mtf-beam{
+  stroke-dasharray:30 6000; stroke-dashoffset:30;
+  animation:mtf-beam 7s cubic-bezier(.4,0,.5,1) 2.1s infinite;
+}
+@keyframes mtf-beam{
+  0%      { stroke-dashoffset:30 }
+  26%,100%{ stroke-dashoffset:var(--len-neg) }
+}
+.mtf-beam-tail{
+  stroke-dasharray:170 6000; stroke-dashoffset:170;
+  animation:mtf-beamtail 7s cubic-bezier(.4,0,.5,1) 2.1s infinite;
+}
+@keyframes mtf-beamtail{
+  0%      { stroke-dashoffset:170 }
+  26%,100%{ stroke-dashoffset:var(--tail-e) }
+}
+.mtf-sparkwrap{ opacity:0; animation:mtf-sparkfade 7s linear 2.1s infinite; }
+@keyframes mtf-sparkfade{ 0%{ opacity:0 } 4%,20%{ opacity:1 } 26%,100%{ opacity:0 } }
+/* each wire carries the colour of the signal on it for as long as that signal
+   is passing: cyan going in, green coming out */
+.mtf-wire-in { animation:mtf-wire-in  7s var(--ease) 2.1s infinite; }
+.mtf-wire-out{ animation:mtf-wire-out 7s var(--ease) 2.1s infinite; }
+@keyframes mtf-wire-in{
+  0%,23%  { stroke:var(--mtf-ink); fill:var(--mtf-ink); stroke-width:1.4 }
+  27%,33% { stroke:var(--mtf-in);  fill:var(--mtf-in);  stroke-width:2.4 }
+  40%,100%{ stroke:var(--mtf-ink); fill:var(--mtf-ink); stroke-width:1.4 }
+}
+@keyframes mtf-wire-out{
+  0%,40%  { stroke:var(--mtf-ink); fill:var(--mtf-ink); stroke-width:1.4 }
+  44%,50% { stroke:var(--mtf-out); fill:var(--mtf-out); stroke-width:2.4 }
+  57%,100%{ stroke:var(--mtf-ink); fill:var(--mtf-ink); stroke-width:1.4 }
+}
+.mtf-box{ animation:mtf-glow 7s var(--ease) 2.1s infinite; }
+@keyframes mtf-glow{
+  0%,31%  { stroke:var(--mtf-ink); stroke-width:1.6 }
+  37%     { stroke:var(--mtf-h);   stroke-width:2.6 }
+  45%     { stroke:var(--mtf-h);   stroke-width:2.2 }
+  54%,100%{ stroke:var(--mtf-ink); stroke-width:1.6 }
+}
+.mtf-stem-dot{
+  transform-box:fill-box; transform-origin:center;
+  animation:mtf-tip 7s var(--ease) calc(2.1s + var(--i) * .1s) infinite;
+}
+
+/* module openings: the same motion for figures drawn through curve() and stem()
+   with opts.anim. The traces carry pathLength="1", so the sweep is measured in
+   fractions of the trace and needs no drawn length. The tip pop scales the dot
+   instead of setting its radius, so it works for any stem size. */
+.mtf-sweep{
+  stroke-dasharray:.06 3; stroke-dashoffset:.06;
+  animation:mtf-sweep 7s cubic-bezier(.4,0,.5,1) 2.1s infinite;
+}
+@keyframes mtf-sweep{
+  0%      { stroke-dashoffset:.06 }
+  26%,100%{ stroke-dashoffset:-1 }
+}
+.mtf-tip{
+  transform-box:fill-box; transform-origin:center;
+  animation:mtf-tip 7s var(--ease) 2.1s infinite;
+}
+@keyframes mtf-tip{ 0%,50%{ transform:scale(1) } 56%{ transform:scale(1.6) } 66%,100%{ transform:scale(1) } }
+
+/* the highlight is the one purely visual motion here: it stops entirely when
+   motion is reduced, and never appears on paper */
+@media (prefers-reduced-motion:reduce){ .mtf-sparkwrap{ display:none; } }
+/* module opening: playOpener() in 90_app.js tags the figure's pieces with a
+   delay that follows their left edge; strokes draw, marks pop, labels fade,
+   then the cards fade in. Each ends on the printed state. */
+.op-draw{ stroke-dasharray:1 1; animation:op-draw .7s var(--ease) var(--op-d,0s) both; }
+@keyframes op-draw{ from{ stroke-dashoffset:1 } to{ stroke-dashoffset:0 } }
+.op-pop{ transform-box:fill-box; transform-origin:center;
+  animation:op-pop .45s var(--ease) var(--op-d,0s) both; }
+@keyframes op-pop{ from{ opacity:0; transform:scale(.4) } to{ opacity:1; transform:scale(1) } }
+.op-fade{ animation:mtf-fade .5s var(--ease) var(--op-d,0s) both; }
+.op-rise{ animation:op-rise .6s var(--ease) var(--op-d,0s) both; }
+@keyframes op-rise{ from{ opacity:0 } to{ opacity:1 } }
+@media (prefers-reduced-motion:reduce){ .op-draw,.op-pop,.op-fade,.op-rise{ animation:none; } }
+/* title chain: each wire's stream slides right by one period per cycle */
+.tsig-flow{ animation:tsig-flow 4s linear infinite; }
+@keyframes tsig-flow{ from{ transform:translateX(0) } to{ transform:translateX(240px) } }
+@media (prefers-reduced-motion:reduce){ .tsig-flow{ animation:none; } }
+/* difference of steps: each pair u[n], -u[n-1] collapses onto the axis, the
+   sample at n=0 is left and marked. Start and end equal the still figure. */
+.dc-pair{ transform-box:view-box; animation:dc-cancel 9s var(--ease) 1s infinite; }
+@keyframes dc-cancel{
+  0%,22%  { transform:scaleY(1); opacity:1 }
+  40%,80% { transform:scaleY(0); opacity:0 }
+  94%,100%{ transform:scaleY(1); opacity:1 }
+}
+.dc-zero{ opacity:0; animation:dc-show 9s var(--ease) 1s infinite; }
+.dc-keep{ opacity:0; animation:dc-show 9s var(--ease) 1.8s infinite; }
+@keyframes dc-show{ 0%,36%{ opacity:0 } 44%,78%{ opacity:1 } 88%,100%{ opacity:0 } }
+.dc-lbl{ animation:dc-hide 9s var(--ease) 1s infinite; }
+@keyframes dc-hide{ 0%,24%{ opacity:1 } 36%,82%{ opacity:.25 } 94%,100%{ opacity:1 } }
+@media (prefers-reduced-motion:reduce){ .dc-pair,.dc-zero,.dc-keep,.dc-lbl{ animation:none; } }
+
+/* ==========================================================================
+   Reveal sequence
+   ========================================================================== */
+.reveal{ opacity:0; transform:translateY(6px);
+  transition:opacity var(--dur) var(--ease), transform var(--dur) var(--ease); }
+.reveal.shown{ opacity:1; transform:none; }
+.reveal.hidden-hard{ display:none; }
+
+/* ==========================================================================
+   Controls & laboratories
+   ========================================================================== */
+.lab{ display:flex; flex-direction:column; gap:var(--s3); flex:1; min-height:0; }
+/* The laboratory type floor (DESIGN.md, "A laboratory on a slide"). It holds
+   for a laboratory whose scene is a slide, which every laboratory of a
+   converted module is; one not yet converted keeps the sizes it was fitted at. */
+.scene.slide .lab .ctrl label,
+.scene.slide .lab .readout dt,
+.scene.slide .lab .note-h{ font-size:calc(16px * var(--ts)); }
+.scene.slide .lab .seg button{ font-size:calc(17px * var(--ts)); }
+.scene.slide .lab .ctrl label .val{ font-size:calc(20px * var(--ts)); }
+.scene.slide .lab .small{ font-size:calc(18px * var(--ts)); }
+.scene.slide .lab .note{ font-size:calc(19px * var(--ts)); }
+.scene.slide .lab figcaption{ font-size:calc(18px * var(--ts)); }
+.scene.slide .lab .readout dd{ font-size:calc(21px * var(--ts)); line-height:1.35; }
+.scene.slide .lab .lab-eq{ font-size:calc(22px * var(--ts)); }
+/* Every laboratory, converted or not, is as tall as the stage leaves it, so its
+   plots can grow into the figure column (growLabs in 90_app.js). */
+.lab > .cols{ height:100%; align-items:stretch; }
+.scene.slide .lab > .cols > .col.stack{ justify-content:space-between; }
+.ctrls{
+  display:grid; gap:18px 28px; grid-template-columns:repeat(2,minmax(0,1fr));
+  background:var(--paper-2); border:1px solid var(--rule);
+  border-radius:var(--radius); padding:20px 24px;
+}
+.ctrls.one{ grid-template-columns:1fr; }
+.ctrl{ display:flex; flex-direction:column; gap:7px; }
+.ctrl label{
+  font-family:var(--mono); font-size:calc(12.5px * var(--ts)); letter-spacing:.1em;
+  text-transform:uppercase; color:var(--slate);
+  display:flex; justify-content:space-between; align-items:baseline; gap:10px;
+}
+.ctrl label .val{ font-size:15px; color:var(--coral); letter-spacing:0;
+  text-transform:none; font-weight:600; }
+input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:22px;
+  background:transparent; cursor:pointer; margin:0;
+}
+input[type=range]::-webkit-slider-runnable-track{
+  height:3px; background:var(--rule-strong); border-radius:2px;
+}
+input[type=range]::-moz-range-track{ height:3px; background:var(--rule-strong); border-radius:2px; }
+input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:17px; height:17px; border-radius:50%;
+  background:var(--paper-2); border:2px solid var(--coral); margin-top:-7px;
+  transition:transform 120ms var(--ease);
+}
+input[type=range]::-moz-range-thumb{
+  width:15px; height:15px; border-radius:50%; background:var(--paper-2);
+  border:2px solid var(--coral);
+}
+input[type=range]:hover::-webkit-slider-thumb{ transform:scale(1.12); }
+input[type=range]:focus-visible::-webkit-slider-thumb{ box-shadow:0 0 0 4px rgba(74,101,127,.28); }
+
+.seg{ display:inline-flex; border:1px solid var(--rule-strong); border-radius:var(--radius); overflow:hidden; }
+.seg button{
+  font-family:var(--mono); font-size:calc(13px * var(--ts)); letter-spacing:.06em; padding:8px 14px;
+  background:transparent; border:0; border-right:1px solid var(--rule-strong);
+  color:var(--muted); cursor:pointer; transition:background 140ms var(--ease),color 140ms var(--ease);
+}
+.seg button:last-child{ border-right:0; }
+.seg button[aria-pressed=true]{ background:var(--coral); color:#FCF9F3; }
+.seg button:hover:not([aria-pressed=true]){ background:var(--paper-3); color:var(--ink); }
+
+/* `flex-direction` is stated because `.ctrl`, the block a runbar sits in, is a
+   column flexbox — left implicit the three buttons stack and the row triples
+   in height, which is what put laboratory H under qa.js's dense threshold. */
+.runbar{ display:flex; flex-direction:row; gap:8px; }
+/* The axis slider and its transport on one line. A laboratory whose control
+   column is already full gains two rows from a time axis — the slider and the
+   buttons — and two rows is what pushed one of them under qa.js's 0.90 scale
+   factor. Side by side they cost one. */
+.ctrl-run{ display:flex; gap:12px; align-items:center; }
+.ctrl-run input[type=range]{ flex:1 1 auto; min-width:60px; margin:0; }
+.ctrl-run .runbar{ flex:0 0 auto; }
+.runbar button{ flex:0 0 auto; white-space:nowrap; }
+.runbar button{
+  font-family:var(--mono); font-size:calc(13px * var(--ts)); letter-spacing:.06em; padding:8px 14px;
+  background:transparent; border:1px solid var(--rule-strong); border-radius:var(--radius);
+  color:var(--muted); cursor:pointer; transition:background 140ms var(--ease),color 140ms var(--ease);
+}
+.runbar button:hover:not(:disabled){ background:var(--paper-3); color:var(--ink); }
+.runbar button[aria-pressed=true]{ background:var(--coral); color:#FCF9F3; border-color:var(--coral); }
+.runbar button:disabled{ opacity:.4; cursor:default; }
+
+.btn{
+  font-family:var(--sans); font-size:calc(15px * var(--ts)); font-weight:550; padding:10px 18px;
+  background:transparent; color:var(--slate-deep);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  cursor:pointer; transition:all 140ms var(--ease);
+}
+.btn:hover{ background:var(--paper-3); border-color:var(--slate); color:var(--ink); }
+.btn.primary{ background:var(--coral); border-color:var(--coral); color:#FCF9F3; }
+.btn.primary:hover{ background:var(--terracotta); border-color:var(--terracotta); }
+.btn:disabled{ opacity:.42; cursor:not-allowed; }
+.btn.ghost{ border-color:transparent; }
+
+/* Lettered choices inside a laboratory on a slide: the ringed coral letter. */
+.scene.slide .lab .opts{ display:grid; gap:10px; }
+.scene.slide .lab .opt{
+  display:flex; align-items:center; gap:16px; width:100%; min-height:68px;
+  padding:12px 18px; text-align:left;
+  font-family:var(--sans); font-size:calc(18px * var(--ts)); line-height:1.4;
+  color:var(--ink); background:var(--paper-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  cursor:pointer; transition:background 140ms var(--ease),border-color 140ms var(--ease);
+}
+.scene.slide .lab .opt .k{
+  flex:none; display:grid; place-items:center; width:1.45em; height:1.45em; border-radius:50%;
+  font-family:var(--mono); font-size:.78em; font-weight:600;
+  color:var(--coral); border:1px solid color-mix(in srgb, var(--coral) 55%, transparent);
+}
+.scene.slide .lab .opt:hover:not(:disabled){ background:var(--paper-3); border-color:var(--coral); }
+.scene.slide .lab .opt:hover:not(:disabled) .k{ background:var(--coral); color:var(--paper); }
+.scene.slide .lab .opt:disabled{ cursor:default; opacity:1; }
+.scene.slide .lab .opt.correct{ background:var(--sig-out-soft); border-color:var(--sig-out); }
+.scene.slide .lab .opt.correct .k{ color:var(--sig-out); border-color:var(--sig-out); }
+.scene.slide .lab .opt.wrong{ background:var(--sig-err-soft); border-color:var(--sig-err); }
+.scene.slide .lab .opt.wrong .k{ color:var(--sig-err); border-color:var(--sig-err); }
+.scene.slide .lab .fb{
+  padding:14px 18px; font-size:calc(17.5px * var(--ts)); line-height:1.5;
+  color:var(--graphite); background:var(--paper-2);
+  border-left:3px solid var(--sig-out); border-radius:var(--radius);
+}
+.scene.slide .lab .fb.bad{ border-left-color:var(--sig-err); }
+
+.readout{
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:2px;
+  background:var(--rule); border:1px solid var(--rule); border-radius:var(--radius);
+  overflow:hidden;
+}
+.readout div{ background:var(--paper-2); padding:12px 16px; }
+.readout dt{ font-family:var(--mono); font-size:11.5px; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--slate); margin:0 0 5px; }
+.readout dd{ margin:0; font-size:calc(19px * var(--ts)); color:var(--ink); font-weight:600; }
+.readout dd.warnv{ color:var(--sig-err); }
+.readout dd.okv{ color:var(--sig-out); }
+
+/* ==========================================================================
+   Quizzes
+   ========================================================================== */
+.quiz{ display:flex; flex-direction:column; gap:var(--s2); max-width:1180px; }
+.qid{ font-family:var(--mono); font-size:12.5px; letter-spacing:.12em; color:var(--faint); }
+.qstem{ font-size:calc(21px * var(--ts)); line-height:1.55; color:var(--ink); }
+/* The question bank has no answer options or hint ladder. Laboratory 1.2's
+   classification choices and feedback are styled above, within the lab. */
+
+/* instructor-only material */
+.instr{ display:none; }
+body[data-edition=instructor] .instr{ display:block; }
+.instr-inline{ display:none; }
+body[data-edition=instructor] .instr-inline{ display:inline; }
+.instr-panel{
+  border:1px dashed var(--slate); border-radius:var(--radius);
+  padding:16px 20px; background:rgba(74,101,127,.06);
+}
+.instr-panel .note-h{ color:var(--slate-deep); }
+
+/* ==========================================================================
+   Chrome: progress, nav, overlays
+   ========================================================================== */
+#chrome{ grid-area:ft; position:relative;
+  display:flex; align-items:center; gap:16px; padding:0 16px;
+  border-top:1px solid var(--rule); background:var(--paper-2);
+  font-family:var(--mono); font-size:11.5px; color:var(--muted); }
+#chrome .srcref{ color:var(--faint); }
+#progress{ position:absolute; top:-1px; left:0; height:2px; background:var(--coral);
+  transition:width var(--dur) var(--ease); }
+#chrome .crumb{ letter-spacing:.1em; text-transform:uppercase; color:var(--slate); }
+#chrome .spacer{ flex:1; }
+#chrome .byline{ color:var(--faint); letter-spacing:.06em;
+  margin-right:10px; white-space:nowrap; }
+#chrome .byline a{ color:inherit; text-decoration:none; }
+#chrome .byline a:hover{ color:var(--slate); text-decoration:underline; }
+#chrome button{
+  font-family:var(--mono); font-size:11.5px; letter-spacing:.08em; text-transform:uppercase;
+  background:transparent; border:0; color:var(--muted); cursor:pointer; padding:6px 8px;
+  border-radius:var(--radius);
+}
+#chrome button:hover{ color:var(--ink); background:var(--paper-3); }
+#chrome button[aria-pressed=true]{ color:var(--coral); }
+#chrome .navarrow{ font-size:16px; line-height:1; padding:4px 10px; letter-spacing:0; }
+#pagebox{ font:inherit; color:var(--ink); text-align:center; min-width:3ch; box-sizing:content-box;
+  background:transparent; border:1px solid var(--rule); border-radius:var(--radius);
+  padding:3px 8px; }
+#pagebox:hover{ border-color:var(--muted); }
+#pagebox:focus{ outline:none; border-color:var(--coral); background:var(--paper-3); }
+
+.overlay{
+  position:fixed; inset:0; background:rgba(20,18,15,.55);
+  backdrop-filter:blur(3px); display:none; z-index:40;
+  align-items:center; justify-content:center; padding:60px;
+}
+.overlay.open{ display:flex; }
+.sheet{
+  background:var(--paper); width:100%; max-width:1560px; max-height:100%;
+  border-radius:var(--radius); padding:44px 52px; overflow:auto;
+  box-shadow:0 30px 90px rgba(0,0,0,.4);
+}
+.sheet h2{ font-family:var(--serif); font-weight:400; font-size:40px; margin:0 0 6px; }
+.sheet .close{ position:absolute; top:26px; right:34px; }
+.mapgrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:22px; margin-top:26px; }
+.mapmod{ border-top:2px solid var(--rule-strong); padding-top:14px; }
+.mapmod h4{ font-family:var(--mono); font-size:12.5px; letter-spacing:.12em;
+  text-transform:uppercase; color:var(--slate); margin:0 0 4px; }
+.mapmod .mt{ font-family:var(--serif); font-size:23px; margin:0 0 12px; color:var(--ink); }
+.mapmod ol{ margin:0; padding:0; list-style:none; display:flex; flex-direction:column; gap:5px; }
+.mapmod a{ font-size:15.5px; color:var(--graphite); text-decoration:none;
+  border-bottom:1px solid transparent; cursor:pointer; line-height:1.35; }
+.mapmod a:hover{ color:var(--coral); border-bottom-color:var(--coral); }
+.mapmod a.done::after{ content:" ✓"; color:var(--sig-out); }
+/* The map lists the same two columns as the rail, at the map's larger size,
+   and shows every section open: it is the whole-course view. The chapter
+   number replaces the module badge in the heading. */
+.mapmod a{ display:grid; grid-template-columns:46px 1fr; gap:8px; align-items:baseline; }
+.mapmod .csec{
+  display:grid; grid-template-columns:46px 1fr; gap:8px; align-items:baseline;
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--muted); margin-top:9px;
+}
+.mapmod .csec:first-child{ margin-top:0; }
+.mapmod .cnum{ font-size:11.5px; }
+.mapmod .cbook{ font-size:10px; }
+
+#searchbox{ width:100%; font-size:24px; font-family:var(--serif); padding:14px 4px;
+  border:0; border-bottom:2px solid var(--rule-strong); background:transparent;
+  color:var(--ink); outline:none; }
+#searchbox:focus{ border-bottom-color:var(--coral); }
+.sresults{ margin-top:22px; display:flex; flex-direction:column; gap:4px; max-height:660px; overflow:auto; }
+.sres{ padding:12px 14px; border-radius:var(--radius); cursor:pointer; border:1px solid transparent; }
+.sres:hover,.sres.on{ background:var(--paper-2); border-color:var(--rule); }
+.sres .t{ font-size:18px; color:var(--ink); }
+.sres .m{ font-family:var(--mono); font-size:12px; color:var(--faint); letter-spacing:.08em; }
+
+.gloss{ display:grid; grid-template-columns:repeat(3,1fr); gap:10px 34px; margin-top:24px; }
+.gitem{ display:grid; grid-template-columns:96px 1fr; gap:14px; align-items:baseline;
+  padding:9px 0; border-bottom:1px solid var(--rule); }
+.gitem .gs{ text-align:right; }
+.gitem .gd{ font-size:15.5px; color:var(--graphite); line-height:1.4; }
+.licensebox{ margin-top:30px; padding-top:18px; border-top:1px solid var(--rule); color:var(--muted); font-size:14px; line-height:1.5; }
+.licensebox .eyebrow{ margin-bottom:8px; }
+.licensebox p{ margin:4px 0; }
+.licensebox a{ color:var(--slate); }
+.gitem .gd a{ color:var(--slate); cursor:pointer; text-decoration:none;
+  border-bottom:1px dotted var(--slate); }
+
+/* The pager. One question is on screen at a time, so the reader always knows
+   which of the twenty they are on and never has to hunt for the next one. */
+.dr-pager{ display:flex; align-items:center; gap:16px; margin-bottom:18px;
+  padding-bottom:14px; border-bottom:1px solid var(--rule); }
+.dr-count{ font-family:var(--mono); font-size:calc(16px * var(--ts)); letter-spacing:.08em;
+  color:var(--muted); padding:8px 18px; border-radius:999px;
+  background:var(--paper-2); border:1px solid var(--rule-strong); white-space:nowrap; }
+.dr-count .dr-n{ color:var(--coral); font-weight:600; font-size:1.2em; margin:0 2px; }
+/* the number is a field the reader can type a question number into */
+.dr-count input.dr-n{ font-family:inherit; letter-spacing:inherit; box-sizing:content-box;
+  width:calc(2ch + .24em); padding:1px 5px;
+  text-align:center; background:var(--paper); border:1px solid var(--rule-strong); border-radius:6px;
+  -moz-appearance:textfield; appearance:textfield; cursor:text; }
+.dr-count input.dr-n::-webkit-inner-spin-button,
+.dr-count input.dr-n::-webkit-outer-spin-button{ -webkit-appearance:none; margin:0; }
+.dr-count input.dr-n:hover{ border-color:var(--coral); }
+.dr-count input.dr-n:focus{ outline:none; border-color:var(--coral);
+  box-shadow:0 0 0 2px color-mix(in srgb, var(--coral) 30%, transparent); }
+.dr-count .dr-of{ color:var(--faint); }
+.dr-seen{ margin-left:auto; font-size:calc(16px * var(--ts)); color:var(--sig-out); }
+/* the question's own number, set as a coral pill above its statement */
+.drill .qid{ display:block; width:fit-content; font-size:calc(15px * var(--ts)); font-weight:600;
+  color:var(--coral); padding:5px 14px; border-radius:999px; margin-bottom:6px;
+  background:color-mix(in srgb, var(--coral) 12%, transparent);
+  border:1px solid color-mix(in srgb, var(--coral) 45%, transparent); }
+.dr-pager .btn[disabled]{ opacity:.38; cursor:default; }
+/* The question itself is a single column that scrolls. It is never laid out in
+   columns: CSS multicolumn inside a height-constrained box overflows sideways,
+   which puts the overflow out of reach rather than below the fold. */
+/* the page runs to the foot of the stage; the footer strip is outside it */
+.scene:has(.dr-page){ padding-bottom:20px; }
+.dr-page{ flex:1; min-height:0; overflow-y:auto; overflow-x:hidden; padding-right:22px; }
+.dr-page::-webkit-scrollbar{ width:9px; }
+.dr-page::-webkit-scrollbar-thumb{ background:var(--rule-strong); border-radius:6px; }
+.dr-page .quiz{ max-width:1560px; }
+/* the question sits on a card, the same raised panel as .card, so the
+   statement, its parts and the solution read as one unit apart from the pager */
+.dr-page .quiz.drill{ max-width:none; background:var(--paper-2); border:1px solid var(--rule);
+  border-radius:var(--radius); padding:24px 28px 26px; box-sizing:border-box; }
+/* Examination parts are lettered a), b), c) — not numbered, because the numbers
+   would read as steps of one method rather than as separate questions. */
+.drill .dr-parts{ margin:0; padding-left:30px; list-style:none; counter-reset:drpart;
+  display:flex; flex-direction:column; gap:11px;
+  font-size:calc(22px * var(--ts)); line-height:1.5; color:var(--graphite); }
+.drill .qstem{ font-size:calc(25px * var(--ts)); }
+.drill .dr-parts li{ counter-increment:drpart; position:relative; }
+.drill .dr-parts li::before{
+  content:counter(drpart,lower-alpha) ")"; position:absolute; left:-30px; top:1px;
+  font-family:var(--mono); font-size:.78em; color:var(--slate); }
+.drill .note.ok figure.fig{ margin-top:14px; }
+/* The worked solution is a column of the slide cards: Given with Find under a
+   hairline, Method, one green card per solved part, Check, the common error.
+   The card rules above are shared with .scene.slide; the tab room is set here. */
+.dr-sol{ display:flex; flex-direction:column; }
+.dr-sol > .note:has(> .note-h){ margin-top:calc(var(--tab-room) + var(--card-gap)); border-top-left-radius:0; }
+/* two figures a question shows together — the input and the impulse response,
+   or an input-output pair. Each keeps its own column and scales inside it. */
+.dr-pair{ display:flex; gap:16px; align-items:flex-start; }
+  .dr-pair > div{ flex:1 1 0; min-width:0; }
+/* the distractor analysis a bank question was written with, kept for the
+   instructor edition */
+.dr-wrongs{ margin:8px 0 0; padding-left:20px; display:flex; flex-direction:column; gap:6px; }
+
+kbd{ font-family:var(--mono); font-size:12px; background:var(--paper-3);
+  border:1px solid var(--rule-strong); border-bottom-width:2px;
+  border-radius:3px; padding:2px 6px; color:var(--graphite); }
+
+/* focus states — visible, calm, consistent */
+:focus-visible{ outline:2px solid var(--slate); outline-offset:3px; border-radius:2px; }
+
+/* reduced motion */
+@media (prefers-reduced-motion:reduce){
+  *{ transition-duration:1ms !important; animation-duration:1ms !important; }
+}
+
+/* ==========================================================================
+   Portrait phone — the fixed stage is dropped, not shrunk
+   --------------------------------------------------------------------------
+   Everything above is written against a 1920×1080 page that is scaled to fit
+   the room it is given. On a phone held upright that factor is about a fifth,
+   and a fifth of an 19 px paragraph is four pixels. So below 760 px of width
+   the page stops being a scaled drawing and becomes what a phone is good at:
+   one column of real pixels, top to bottom, that scrolls. The contents rail
+   becomes a drawer over the scene, the header keeps the three controls a thumb
+   reaches for, and the foot of the page carries two large targets and nothing
+   else. `data-layout` is set by the engine from one media query, so the
+   stylesheet and the code that lays the scene out never disagree about which
+   of the two layouts is in force.
+   ========================================================================== */
+body[data-layout=phone]{
+  /* the spacing scale was measured on the 1920-wide stage; a phone reads the
+     same rhythm at about a fifth of the page margin */
+  --s5:30px; --s6:22px; --s7:34px; --s8:18px;
+  --flow:13px;
+}
+
+/* --- the frame: one column, and a foot that sizes to its buttons --------- */
+body[data-layout=phone] #viewport{
+  inset:0 0 auto 0; height:100dvh;
+  /* `1fr` alone is `minmax(auto,1fr)`, and the automatic minimum of a grid item
+     is the width its content refuses to go below. One long formula in one scene
+     would widen that track, and with it the header, the foot and every line of
+     text on the page. The track is pinned to the screen instead, and each of
+     the three areas is allowed to be narrower than what is inside it. */
+  grid-template-columns:minmax(0,1fr);
+  grid-template-rows:auto 1fr auto;
+  grid-template-areas:"hd" "main" "ft";
+}
+body[data-layout=phone] #appheader,
+body[data-layout=phone] #stagewrap,
+body[data-layout=phone] #chrome{ min-width:0; }
+body[data-layout=phone] #stage{ max-width:100%; }
+
+/* --- top bar ------------------------------------------------------------ */
+body[data-layout=phone] #appheader{
+  gap:2px; padding:0 4px 0 2px;
+  padding-top:env(safe-area-inset-top);
+  min-height:calc(50px + env(safe-area-inset-top));
+}
+body[data-layout=phone] #appheader .sep{ display:none; }
+body[data-layout=phone] #appheader button{ padding:12px 10px; font-size:11px; min-height:42px; }
+body[data-layout=phone] #sbtoggle{ font-size:20px !important; padding:9px 12px !important; }
+/* the mark and the name shrink before any control does, and the name is cut
+   with an ellipsis rather than pushing a button off the bar */
+body[data-layout=phone] #appheader .brand{
+  font-size:10px; letter-spacing:.1em; padding-left:2px;
+  flex:0 1 auto; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+/* --- the contents, as a drawer over the scene --------------------------- */
+body[data-layout=phone] #sidebar{
+  position:fixed; z-index:60; left:0;
+  top:calc(50px + env(safe-area-inset-top)); bottom:0;
+  width:min(86vw,340px);
+  border-right:1px solid var(--rule-strong);
+  box-shadow:0 0 60px rgba(0,0,0,.30);
+  animation:drawer-in 200ms var(--ease);
+  padding-bottom:env(safe-area-inset-bottom);
+}
+@keyframes drawer-in{ from{ transform:translateX(-100%) } to{ transform:none } }
+/* the sheet the drawer lies on. It belongs to the scene box, so a tap on it is
+   a tap on the scene — which is what the engine listens for to close the
+   drawer again. */
+body[data-layout=phone][data-sidebar=on] #stagewrap::before{
+  content:""; position:fixed; z-index:55;
+  top:calc(50px + env(safe-area-inset-top)); right:0; bottom:0; left:0;
+  background:rgba(20,18,15,.46);
+}
+/* a contents entry is touched, not clicked at */
+body[data-layout=phone] #sidenav{ padding:12px 8px 8px 10px; }
+body[data-layout=phone] #sidenav a{ padding:11px 10px 11px 12px; font-size:15px; }
+body[data-layout=phone] #sidenav .csec button{ padding:11px 8px 11px 10px; font-size:11px; }
+body[data-layout=phone] #sidenav .sgh{ font-size:11px; }
+/* The foot of the drawer holds the settings the header handed over. It is
+   pinned rather than pushed to the end of the contents: a reader looking for
+   the dark theme should not have to scroll past a hundred and twenty scene
+   titles to find it. The contents scroll inside the drawer instead of the
+   drawer scrolling as a whole. */
+body[data-layout=phone] #sidebar{ overflow:hidden; }
+body[data-layout=phone] #sidenav{ flex:1 1 auto; min-height:0; overflow:hidden auto; }
+body[data-layout=phone] #sidebar .sfoot{
+  flex:none; max-height:44vh; overflow:auto;
+  display:flex; flex-wrap:wrap; gap:6px; align-items:center;
+  padding:10px 10px calc(12px + env(safe-area-inset-bottom));
+}
+/* clearing the progress stored on this device is a rare and destructive
+   thing, and is set as the quietest line in the drawer rather than the
+   loudest — it is not what the reader came here for */
+body[data-layout=phone] #sidebar .sfoot .btn[data-act=reset]{
+  width:auto; flex:1 1 100%; padding:4px 2px 0; font-size:11.5px; font-weight:400;
+  text-align:left; color:var(--faint); border:0;
+}
+body[data-layout=phone] .hmoved{
+  font-family:var(--mono); font-size:10.5px; letter-spacing:.06em; text-transform:uppercase;
+  background:transparent; border:1px solid var(--rule); border-radius:var(--radius);
+  color:var(--muted); padding:9px 10px; cursor:pointer; flex:0 1 auto; text-align:center;
+  min-height:42px; min-width:42px;      /* a control is hit with a thumb */
+}
+body[data-layout=phone] .hmoved[aria-pressed=true]{ color:var(--coral); border-color:var(--coral); }
+body[data-layout=phone] .hmoved:disabled{ opacity:.4; }
+/* the byline is a line of text among buttons, and is set as one */
+/* the byline is a line of text among buttons, and keeps the quiet link it has
+   in the foot of the wide page rather than falling back to a browser default */
+body[data-layout=phone] .byline.hmoved{
+  border:0; flex:1 1 100%; text-align:left; padding:8px 2px 0; min-height:0;
+  text-transform:none; letter-spacing:.04em; color:var(--faint); font-size:10.5px;
+}
+body[data-layout=phone] .byline.hmoved a{ color:inherit; text-decoration:none; }
+
+/* --- the scene: a fluid column that scrolls ----------------------------- */
+body[data-layout=phone] #stagewrap{
+  overflow:hidden auto; -webkit-overflow-scrolling:touch; overscroll-behavior:contain;
+}
+body[data-layout=phone] #stage{
+  position:relative; width:100%; height:auto; min-height:100%;
+  transform:none !important;
+}
+body[data-layout=phone] .scene{
+  position:relative; inset:auto; min-height:100%;
+  padding:16px var(--s8) 30px;
+  opacity:1; visibility:visible; display:none;
+}
+body[data-layout=phone] .scene.is-active{ display:block; }
+/* the fit-to-page factor is not applied here, and neither is the full-height
+   column it needs; both are cleared in code as well, and stated again so that
+   a scene rendered before the layout changed cannot keep them */
+body[data-layout=phone] .scene-inner{
+  display:block; height:auto !important; width:auto !important; transform:none !important;
+  /* On a phone the column is the screen. On a tablet held upright, or a phone
+     on its side, the screen is wide enough that a line of prose run edge to
+     edge would be too long to read, so the column stops growing and centres. */
+  max-width:680px; margin-inline:auto;
+}
+
+/* --- type: the display sizes fall further than the reading sizes -------- */
+body[data-layout=phone] h1.display{ font-size:calc(34px * var(--ts)); line-height:1.1; margin-bottom:13px; }
+body[data-layout=phone] h2.title{ font-size:calc(25px * var(--ts)); line-height:1.16; margin-bottom:10px; }
+body[data-layout=phone] h3.sub{ font-size:calc(17px * var(--ts)); }
+body[data-layout=phone] .lede{ font-size:calc(17.5px * var(--ts)); line-height:1.4; margin-bottom:var(--s3); }
+body[data-layout=phone] .body{ font-size:calc(16.5px * var(--ts)); line-height:1.5; }
+body[data-layout=phone] .small{ font-size:calc(14px * var(--ts)); }
+body[data-layout=phone] .note{ font-size:calc(16px * var(--ts)); padding-left:13px; }
+body[data-layout=phone] .note.err{ padding:12px 13px 12px 15px; }
+body[data-layout=phone] .note-h{ font-size:calc(11.5px * var(--ts)); letter-spacing:.1em; }
+body[data-layout=phone] .eyebrow{
+  font-size:calc(11.5px * var(--ts)); letter-spacing:.1em; gap:7px; margin-bottom:12px; flex-wrap:wrap;
+}
+body[data-layout=phone] .eyebrow .tick{ width:14px; }
+body[data-layout=phone] .eyebrow .src{ display:none; }
+body[data-layout=phone] figcaption{ font-size:calc(12.5px * var(--ts)); }
+body[data-layout=phone] .legend{ font-size:calc(13.5px * var(--ts)); gap:7px 16px; }
+body[data-layout=phone] .card{ padding:15px 15px 14px; }
+body[data-layout=phone] .card-h{ font-size:calc(16px * var(--ts)); margin-bottom:10px; padding-bottom:8px; }
+body[data-layout=phone] .qstem{ font-size:calc(17.5px * var(--ts)); }
+body[data-layout=phone] .btn{ font-size:calc(15px * var(--ts)); padding:12px 16px; }
+
+/* --- every grid of columns becomes one column --------------------------- */
+/* `.gblk` writes its column count inline, so the rule that overrides it has to
+   carry weight; the rest are stylesheet declarations and do not. */
+/* `minmax(0,1fr)` and not `1fr`: a bare `1fr` lets the track grow to whatever
+   is inside it, and one wide figure would push the single column past the edge
+   of the screen. */
+body[data-layout=phone] .cols{ grid-template-columns:minmax(0,1fr); gap:var(--s3); }
+body[data-layout=phone] .gblk{ grid-template-columns:minmax(0,1fr) !important; gap:18px !important; }
+/* A code page sets the program beside what it does: seven columns of code, five
+   of prose. On a phone the two panels do not fit side by side at a size either
+   one can be read at, so the code comes first and the description follows it,
+   each at the full width of the column. */
+body[data-layout=phone] .cp-body{ grid-template-columns:minmax(0,1fr); gap:20px; }
+body[data-layout=phone] .ctrls{ grid-template-columns:minmax(0,1fr); gap:14px; padding:14px 15px; }
+body[data-layout=phone] .dr-types{ grid-template-columns:minmax(0,1fr); gap:20px; }
+body[data-layout=phone] .dr-pair{ flex-direction:column; gap:10px; }
+body[data-layout=phone] .dr-pair > div{ width:100%; }
+/* A slide is laid out for the wide stage: a figure beside its cards, the
+   cards spread down the height of the stage. On a phone the figure comes
+   first and the cards follow it at their own height. The slide rules name the
+   split, so these carry the slide class to outweigh them. */
+body[data-layout=phone] .scene.slide .cols{ grid-template-columns:minmax(0,1fr); gap:var(--s4); }
+/* A long card-tab title can outrun the narrowest column; there it wraps
+   rather than push the card past the edge of the screen. */
+body[data-layout=phone] .scene.slide .note > .note-h,
+body[data-layout=phone] .scene.slide .eq > .eq-label{ white-space:normal; max-width:calc(100% + 6px); text-align:left; }
+body[data-layout=phone] .scene.slide .cols.fill > .col{ justify-content:flex-start; }
+body[data-layout=phone] .lab > .cols{ height:auto; }
+body[data-layout=phone] .scene.slide .lab > .cols > .col.stack{ justify-content:flex-start; }
+body[data-layout=phone] .scene.slide .cmp{ grid-template-columns:minmax(0,1fr); }
+body[data-layout=phone] .scene.slide .eq.side{ grid-template-columns:minmax(0,1fr); }
+/* The recall deck writes its column count inline as a custom property; one
+   card a row on a phone, with the sketch kept small beside the question. */
+body[data-layout=phone] .recall-list{ --rc-cols:1 !important; }
+body[data-layout=phone] .proj{ grid-template-columns:minmax(0,1fr); gap:var(--s3); }
+body[data-layout=phone] .proj-right{ grid-template-columns:minmax(0,1fr); }
+body[data-layout=phone] .recall-card{ gap:12px; padding:14px 14px 14px 12px; }
+body[data-layout=phone] .rc-glyph{ width:72px; }
+/* the worked-example ladder puts its key above the step rather than beside it:
+   a 136 px label column and a 200 px value column is not a table, it is two
+   words a line */
+body[data-layout=phone] .wex-row{ grid-template-columns:minmax(0,1fr); gap:2px; }
+/* A step of a worked example can be one long line of mathematics set in the
+   run of the prose, and inline mathematics does not break. On the narrowest
+   screens the step is given a scroll of its own so that the line is reachable
+   rather than cut off at the margin. */
+body[data-layout=phone] .wex-v{
+  border-top:0; padding-top:0; font-size:calc(16px * var(--ts));
+  min-width:0; overflow-x:auto;
+}
+
+/* --- mathematics: a formula pans rather than being cut ------------------ */
+/* a formula box never clips: a slide card's tab sits above the box, and a
+   scroll box or a mask on it cuts the tab off. A formula that pans scrolls
+   inside its own line instead (see .eq.pans below) */
+body[data-layout=phone] .eq{ padding:11px 13px 11px 15px; }
+body[data-layout=phone] .eq.plain{ padding:9px 0; }
+body[data-layout=phone] .eq .katex{ font-size:1.22em; }
+body[data-layout=phone] .eq.lg .katex{ font-size:1.38em; }
+body[data-layout=phone] .eq.sm .katex{ font-size:1.08em; }
+/* a formula that fits clips nothing: overflow on one axis turns the other
+   from `visible` into `auto`. phoneMath() measures the typeset pieces, not a
+   scrolled width, so where the scrolling happens does not change the answer */
+body[data-layout=phone] .katex-display{ overflow:visible; }
+/* the one formula in a hundred that is still wider than the column at the
+   smallest size it may be set scrolls inside its own line, with its right edge
+   faded, so that the reader can see there is more of it and push it across */
+body[data-layout=phone] .eq.pans .katex-display,
+body[data-layout=phone] .katex-display.pans{
+  overflow-x:auto; overflow-y:hidden;
+  -webkit-mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.28) 100%);
+          mask-image:linear-gradient(90deg,#000 90%,rgba(0,0,0,.28) 100%);
+}
+/* prose can hold a long symbol or a file name; it breaks rather than pushing
+   the column out from the inside */
+body[data-layout=phone] .body,
+body[data-layout=phone] .note,
+body[data-layout=phone] .wex-v,
+body[data-layout=phone] .qstem{ overflow-wrap:break-word; }
+
+/* --- figures ------------------------------------------------------------ */
+/* Most drawings fill the column. The few too wide to stay legible in it are
+   printed at the width their labels need and panned; `.pans` is set by the
+   renderer on exactly those, and marks the edge so the reader can see that
+   there is more of the figure to the right. */
+body[data-layout=phone] figure.fig{ overflow-x:auto; overflow-y:hidden; }
+body[data-layout=phone] figure.fig.pans{
+  -webkit-mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35) 100%);
+          mask-image:linear-gradient(90deg,#000 88%,rgba(0,0,0,.35) 100%);
+}
+body[data-layout=phone] .fig-frame{ padding:10px 11px; }
+/* A slide sets its captions, cards and slider labels at the size the wide
+   stage needs to be read from the back of a lecture room, and those rules name
+   the slide, so they outweigh the phone reading sizes above. A phone is read in
+   the hand; these name the slide too and give the column its own sizes back. */
+body[data-layout=phone] .scene.slide figcaption{ font-size:calc(13.5px * var(--ts)); line-height:1.42; }
+body[data-layout=phone] :is(.scene.slide, .dr-sol) .note{ font-size:calc(16px * var(--ts)); padding:13px 15px 12px; }
+body[data-layout=phone] .scene.slide .eq-note{ font-size:calc(16px * var(--ts)); }
+body[data-layout=phone] .scene.slide .eq:not(.plain){ padding:11px 13px 11px 15px; }
+body[data-layout=phone] .ask-why{ font-size:calc(15px * var(--ts)); }
+body[data-layout=phone] .live-k{ font-size:calc(17px * var(--ts)); }
+body[data-layout=phone] .live-v{ font-size:calc(17px * var(--ts)); }
+/* a figure that opens its column needs no room for a tab it does not have */
+body[data-layout=phone] .scene.slide .cols > .col > figure.fig:first-child{ margin-top:0; }
+/* On the wide stage the legend is a card over a corner of the data. A phone
+   column is too narrow to have a free corner, and the card lands on a trace or
+   an axis name, so there the legend is one row above the drawing. */
+body[data-layout=phone] figure.fig > .legend.in-plot{
+  position:static; order:-1; flex-direction:row; justify-content:flex-end;
+  gap:4px 16px; padding:0 4px; background:none; border:0; box-shadow:none;
+}
+
+/* --- laboratories ------------------------------------------------------- */
+/* A slider is dragged with a finger, so its track and its handle are drawn at
+   the size a finger can land on. */
+body[data-layout=phone] input[type=range]{ height:34px; }
+body[data-layout=phone] input[type=range]::-webkit-slider-thumb{ width:24px; height:24px; margin-top:-10.5px; }
+body[data-layout=phone] input[type=range]::-moz-range-thumb{ width:22px; height:22px; }
+/* Any finger-driven screen, a tablet included, gets a handle a finger can land
+   on and a slider that keeps the gesture instead of scrolling the page. On the
+   scaled stage, --ik (1/scale, set by fit()) keeps the handle about 26 screen
+   pixels wide and the touch band about 40 tall; negative margins hold the
+   slider's place in the layout at its usual 22px. */
+@media (pointer: coarse){
+  input[type=range]{ touch-action:none; }
+  body:not([data-layout=phone]) input[type=range]{
+    height:calc(40px * var(--ik, 1)); margin:calc((22px - 40px * var(--ik, 1)) / 2) 0; }
+  body:not([data-layout=phone]) input[type=range]::-webkit-slider-thumb{
+    width:calc(26px * var(--ik, 1)); height:calc(26px * var(--ik, 1));
+    margin-top:calc((3px - 26px * var(--ik, 1)) / 2); }
+  body:not([data-layout=phone]) input[type=range]::-moz-range-thumb{
+    width:calc(24px * var(--ik, 1)); height:calc(24px * var(--ik, 1)); }
+  body[data-layout=phone] input[type=range]::-webkit-slider-thumb{ width:26px; height:26px; margin-top:-11.5px; }
+}
+body[data-layout=phone] .seg button,
+body[data-layout=phone] .runbar button{
+  padding:11px 13px; font-size:calc(12.5px * var(--ts)); min-height:44px;
+}
+/* A segmented control is written inside its own label, and on the wide page
+   the name and the three choices share one line. A phone cannot hold both, so
+   the label wraps and the control takes the width under its name, with the
+   choices sharing it equally — a choice half cut off by the edge of the panel
+   is a choice the reader cannot read. */
+body[data-layout=phone] .ctrl label{ flex-wrap:wrap; }
+body[data-layout=phone] .ctrl label .seg{ display:flex; flex:1 1 100%; margin-top:2px; }
+body[data-layout=phone] .ctrl label .seg button{ flex:1 1 0; min-width:0; padding:11px 6px; }
+body[data-layout=phone] .ctrl-run{ flex-wrap:wrap; }
+body[data-layout=phone] .ctrl-run input[type=range]{ flex:1 1 100%; }
+/* a run label is pinned `flex:0 0 auto` inline for the wide stage; on a 320 px
+   screen its one line is wider than the column, so here it may shrink and wrap */
+body[data-layout=phone] .ctrl-run > label{ flex-shrink:1 !important; min-width:0; }
+body[data-layout=phone] .readout div{ padding:10px 12px; }
+body[data-layout=phone] .readout dd{ font-size:calc(17px * var(--ts)); }
+
+/* --- practice questions ------------------------------------------------- */
+/* On the wide page a question scrolls inside the fixed stage. Here the page
+   itself scrolls, so the inner scroller is taken out — two nested scrollers on
+   a touch screen fight each other. */
+body[data-layout=phone] .dr-page{ overflow:visible; flex:none; padding-right:0; }
+body[data-layout=phone] .dr-pager{ flex-wrap:wrap; gap:10px; }
+body[data-layout=phone] .dr-pager .btn{ flex:1 1 auto; }
+body[data-layout=phone] .dr-count{ order:-1; flex:1 1 100%; font-size:12px; }
+body[data-layout=phone] .dr-seen{ flex:1 1 100%; margin-left:0; font-size:13px; }
+body[data-layout=phone] .drill .dr-parts{ padding-left:24px; font-size:calc(16.5px * var(--ts)); }
+body[data-layout=phone] .drill .dr-parts li::before{ left:-24px; }
+body[data-layout=phone] .dr-type-h{ font-size:calc(18px * var(--ts)); }
+body[data-layout=phone] .dr-type-asks{ font-size:calc(15px * var(--ts)); }
+body[data-layout=phone] .dr-type-m{ font-size:calc(14px * var(--ts)); }
+
+/* --- overlays fill the screen ------------------------------------------- */
+body[data-layout=phone] .overlay{ padding:0; align-items:stretch; }
+body[data-layout=phone] .sheet{
+  max-width:none; max-height:none; min-height:100%; border-radius:0;
+  padding:calc(20px + env(safe-area-inset-top)) 16px calc(30px + env(safe-area-inset-bottom));
+}
+body[data-layout=phone] .sheet h2{ font-size:26px; }
+/* The way out of a full-screen sheet is the first thing in it and stays in
+   reach while the sheet is scrolled. It is a block of its own rather than a
+   corner overlay, so it can never come to rest on top of the heading. */
+body[data-layout=phone] .sheet .close{
+  position:sticky; top:0; z-index:3;
+  display:block; width:fit-content; margin:0 0 10px auto; padding:11px 13px;
+  background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius);
+}
+body[data-layout=phone] #searchbox{ font-size:19px; padding:12px 2px; }
+body[data-layout=phone] .sresults{ max-height:none; }
+body[data-layout=phone] .sres{ padding:14px 12px; }
+body[data-layout=phone] .mapgrid{ grid-template-columns:1fr; gap:18px; }
+body[data-layout=phone] .gloss{ grid-template-columns:1fr !important; gap:2px; }
+body[data-layout=phone] .gitem{ grid-template-columns:74px 1fr; gap:12px; padding:11px 0; }
+body[data-layout=phone] .gitem .gd{ font-size:14.5px; }
+
+/* --- the foot: two targets, and where the reader is --------------------- */
+body[data-layout=phone] #chrome{
+  gap:8px; padding:7px 10px calc(7px + env(safe-area-inset-bottom));
+}
+/* The address and the title of the scene are the first line of the scene
+   itself, two centimetres above this bar, so repeating them here buys nothing
+   and costs the room the two targets need. */
+body[data-layout=phone] #chrome .srcref,
+body[data-layout=phone] #chrome .crumb{ display:none; }
+body[data-layout=phone] #chrome button{
+  padding:12px 14px; font-size:12px; min-width:76px; min-height:44px;
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+}
+body[data-layout=phone] #counter{ font-size:10px; white-space:nowrap; }
+
+/* print / PDF: one scene per landscape page */
+@media print{
+  html,body{ background:#fff; overflow:visible; }
+  #viewport{ position:static; display:block; }
+  #stagewrap{ overflow:visible; display:block; }
+  #stage{ transform:none !important; box-shadow:none; width:1920px; height:1080px; }
+  #chrome,#appheader,#sidebar,.overlay{ display:none !important; }
+  .scene{ position:relative; opacity:1 !important; visibility:visible !important;
+    page-break-after:always; break-after:page; }
+  .reveal{ opacity:1 !important; transform:none !important; }
+  .mtf-sparkwrap{ display:none !important; }
+  .mtf-trace,.mtf-fade,.mtf-stem,.mtf-box,.mtf-stem-dot,.mtf-tip,
+  .mtf-wire-in,.mtf-wire-out,.tsig-flow,.op-draw,.op-pop,.op-fade,.op-rise{ animation:none !important; opacity:1 !important; }
+}
+
+/* ==========================================================================
+   Interaction on a slide: a prediction inside a card (`note.ask`), sliders
+   under a figure (`fig.live`) and sounds under a figure (`fig.listen`).
+   Sizes follow the laboratory type floor and scale with --ts.
+   ========================================================================== */
+.ask-q{ margin-top:10px; }
+.ask-q:empty{ display:none; }
+.ask-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:10px; }
+.ask-opt{
+  display:inline-flex; align-items:center; gap:.5em;
+  font-family:var(--sans); font-size:calc(18px * var(--ts)); line-height:1.3;
+  padding:8px 16px; min-height:calc(44px * var(--ts));
+  color:var(--ink); background:var(--paper-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius);
+  cursor:pointer; transition:background 140ms var(--ease),border-color 140ms var(--ease);
+}
+.ask-opt:hover:not([aria-disabled]){ border-color:var(--slate); background:var(--paper-3); }
+.ask-opt:focus-visible{ outline:2px solid var(--slate); outline-offset:2px; }
+.ask-opt[aria-disabled]{ cursor:default; }
+.ask-opt.is-right{ border-color:var(--sig-out); background:var(--sig-out-soft); font-weight:600; }
+.ask-opt.is-wrong{ border-color:var(--sig-err); background:var(--sig-err-soft); }
+.ask-opt.is-dim{ color:var(--muted); }
+.ask-opt.is-right::before, .ask-opt.is-wrong::before{
+  content:""; width:1em; height:1em; flex:none; background:currentColor;
+  -webkit-mask:var(--ask-icon) center/contain no-repeat; mask:var(--ask-icon) center/contain no-repeat;
+}
+.ask-opt.is-right{ --ask-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.6l5.1 5.1L19.7 6.6'/%3E%3C/svg%3E"); }
+.ask-opt.is-wrong{ --ask-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+.ask-why{ margin-top:12px; font-size:calc(18px * var(--ts)); line-height:1.45; color:var(--graphite); }
+.ask-why[aria-hidden]{ visibility:hidden; }
+
+/* A prediction card on a slide has its own form: a coral edge and tab with a
+   question mark, a dashed frame that reads as "your turn", the question in the
+   lede's serif italic, and lettered choices. The letter gives way to the check
+   or the cross once the card is answered, in the same width. */
+.scene.slide .note.ask{
+  --nc:var(--coral); --ntab:var(--coral); --ntint:5%;
+  border-style:dashed; border-color:var(--rule-strong); border-left:3px solid var(--nc);
+}
+.scene.slide .note.ask > .note-h::before{
+  -webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 4'/%3E%3Cpath d='M12 17.2v.1'/%3E%3C/svg%3E");
+          mask-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M9.4 9.3a2.7 2.7 0 0 1 5.2.9c0 1.8-2.6 2.3-2.6 4'/%3E%3Cpath d='M12 17.2v.1'/%3E%3C/svg%3E");
+}
+/* No two cards on a slide share a colour. A card keeps the colour of its kind
+   unless an earlier card on the slide already holds it; then draw() gives it
+   the first free neutral tone (slate, plum, graphite). A labelled equation
+   counts as a card. Green and red are never
+   handed out this way, because they mean a solution and an error. These rules
+   follow the kind and prediction rules so they out-rank them. */
+.scene.slide :is(.note,.eq)[data-tone=slate]   { --nc:var(--slate);         --ntab:var(--slate);         --ntint:4%; }
+.scene.slide :is(.note,.eq)[data-tone=plum]    { --nc:var(--card-plum);     --ntab:var(--card-plum);     --ntint:4%; }
+.scene.slide :is(.note,.eq)[data-tone=graphite]{ --nc:var(--card-graphite); --ntab:var(--card-graphite); --ntint:4%; }
+.scene.slide :is(.note,.eq)[data-tone=amber]   { --nc:var(--sig-h);         --ntab:var(--tab-amber);     --ntint:4%; }
+.scene.slide :is(.note,.eq)[data-tone=coral]   { --nc:var(--coral);         --ntab:var(--coral);         --ntint:4%; }
+.scene.slide .eq[data-tone]{ border-left-color:var(--nc); }
+.scene.slide .eq.result[data-tone]{ border-color:var(--nc); }
+.scene.slide .eq[data-tone] > .eq-label{ --ntab:inherit; }
+.note.ask .ask-prompt{
+  margin-top:14px; padding-top:12px; border-top:1px solid var(--rule);
+  font-family:var(--serif); font-style:italic; color:var(--ink);
+  font-size:1.08em; line-height:1.4;
+}
+.note.ask .ask-prompt .katex{ font-style:normal; }
+.ask-k{
+  display:inline-grid; place-items:center; flex:none;
+  width:1.45em; height:1.45em; border-radius:50%;
+  font-family:var(--mono); font-size:.78em; font-weight:600; font-style:normal;
+  color:var(--coral); border:1px solid color-mix(in srgb, var(--coral) 55%, transparent);
+}
+.ask-opt:hover:not([aria-disabled]) .ask-k{ background:var(--coral); color:var(--paper); }
+.ask-opt:hover:not([aria-disabled]){ border-color:var(--coral); }
+.ask-opt:focus-visible{ outline-color:var(--coral); }
+.ask-opt.is-right .ask-k, .ask-opt.is-wrong .ask-k{ display:none; }
+.ask-opt.is-dim .ask-k{ color:var(--muted); border-color:var(--rule-strong); }
+.ask-opt.is-right::before, .ask-opt.is-wrong::before{ width:1.13em; height:1.13em; }
+.ask-why b{ color:var(--ink); }
+
+.fxbar{ display:flex; flex-wrap:wrap; align-items:center; gap:10px 14px; margin-top:10px; }
+.live-ctrl{ flex:1 1 280px; display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:14px; }
+/* beside Previous/Next the slider takes its own row, so a longer frame label never moves it */
+.frame-v ~ .live-ctrl{ flex-basis:100%; }
+.live-k{ font-size:calc(19px * var(--ts)); color:var(--ink); }
+.live-v{ font-size:calc(20px * var(--ts)); color:var(--coral); text-align:right; font-weight:600; }
+
+.listen-btn{
+  display:inline-flex; align-items:center; gap:.55em;
+  font-family:var(--sans); font-size:calc(17px * var(--ts)); line-height:1.3;
+  padding:8px 16px 8px 12px; min-height:calc(42px * var(--ts));
+  color:var(--slate-deep); background:var(--paper-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius); cursor:pointer;
+  transition:background 140ms var(--ease),border-color 140ms var(--ease);
+}
+.listen-btn::before{
+  content:""; flex:none; width:0; height:0;
+  border-left:.62em solid currentColor; border-top:.38em solid transparent; border-bottom:.38em solid transparent;
+}
+.listen-btn:hover{ border-color:var(--slate); background:var(--paper-3); }
+.listen-btn:focus-visible{ outline:2px solid var(--slate); outline-offset:2px; }
+.listen-btn.is-playing{ border-color:var(--coral); color:var(--coral); }
+.listen-btn.is-playing::before{ width:.62em; height:.62em; border:0; background:currentColor; }
+body[data-theme=dark] .listen-btn{ color:var(--slate); }
+.frame-btn{ padding:8px 16px; }
+.frame-btn::before{ display:none; }
+.frame-btn:disabled{ opacity:.45; cursor:default; }
+/* the frame counter reads like the eyebrow: mono numerals, coral progress */
+.frame-v{ display:inline-flex; align-items:center; gap:14px; margin-left:6px; padding-left:18px;
+  border-left:1px solid var(--rule-strong); min-height:calc(42px * var(--ts)); }
+.frame-n{ font-family:var(--mono); font-size:calc(14px * var(--ts)); letter-spacing:.12em;
+  color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+.frame-n b{ color:var(--coral); font-weight:600; }
+.frame-pips{ display:inline-flex; gap:5px; }
+.frame-pips i{ width:18px; height:3px; border-radius:2px; background:var(--rule-strong);
+  transition:background 220ms var(--ease); }
+.frame-pips i.on{ background:var(--coral); }
+.frame-l{ font-size:calc(19px * var(--ts)); color:var(--ink); }
+@media print{ .fxbar, .ask-row, .ask-why{ display:none !important; } }
+
+.fig.sketch > svg{ cursor:crosshair; touch-action:none; }
+.fig.sketch .sk-key{ transition:opacity 200ms var(--ease); }
+.fig.sketch:not(.sk-shown) .sk-key{ opacity:0; }
+.sk-ink{ fill:none; stroke:var(--coral); stroke-width:3.4; stroke-linecap:round; stroke-linejoin:round; opacity:.85; pointer-events:none; }
+.sk-hint{ flex:1 1 auto; }
+.sk-btn{
+  font-family:var(--sans); font-size:calc(17px * var(--ts)); line-height:1.3;
+  padding:8px 16px; min-height:calc(42px * var(--ts));
+  color:var(--slate-deep); background:var(--paper-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius); cursor:pointer;
+  transition:background 140ms var(--ease),border-color 140ms var(--ease);
+}
+.sk-btn:hover{ border-color:var(--slate); background:var(--paper-3); }
+.sk-btn:focus-visible{ outline:2px solid var(--slate); outline-offset:2px; }
+.sk-btn[aria-pressed=true]{ border-color:var(--coral); color:var(--coral); }
+body[data-theme=dark] .sk-btn:not([aria-pressed=true]){ color:var(--slate); }
+@media print{ .fig.sketch .sk-key{ opacity:1 !important; } .sk-ink{ display:none; } }
+
+/* ---------- card language additions (DESIGN.md, "Inside a card") ----------
+   Classes used inside a card's html or on an equation block. None is a block
+   of its own, so the slide budget counts them as the card they sit in. */
+
+/* comparison panel: two halves of one card, a hairline between them */
+.scene.slide .cmp{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+.scene.slide .cmp > div{ padding-right:20px; }
+.scene.slide .cmp > div + div{ padding:0 0 0 20px; border-left:1px solid var(--rule); }
+.scene.slide .cmp-h{ display:block; margin-bottom:6px;
+  font-family:var(--mono); font-size:calc(13.5px * var(--ts)); letter-spacing:.12em;
+  text-transform:uppercase; font-weight:600; color:var(--slate-deep); }
+body[data-theme=dark] .scene.slide .cmp-h{ color:var(--slate); }
+
+/* property chips: a verdict on a named property, never colour alone */
+.scene.slide .chips{ display:inline-flex; flex-wrap:wrap; gap:8px 10px; margin-left:12px; vertical-align:.1em; }
+.scene.slide .chip{ display:inline-flex; align-items:center; gap:.45em;
+  padding:3px 12px 3px 9px; border:1px solid currentColor; border-radius:var(--radius);
+  font-family:var(--mono); font-size:calc(14.5px * var(--ts)); letter-spacing:.06em;
+  text-transform:uppercase; font-weight:600; line-height:1.5; }
+.scene.slide .chip::before{ content:""; width:1.05em; height:1.05em; background:currentColor;
+  -webkit-mask:var(--chip-i) center/contain no-repeat; mask:var(--chip-i) center/contain no-repeat; }
+.scene.slide .chip.yes{ color:var(--sig-out); background:var(--sig-out-soft);
+  --chip-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.6l5.1 5.1L19.7 6.6'/%3E%3C/svg%3E"); }
+.scene.slide .chip.no{ color:var(--sig-err); background:var(--sig-err-soft);
+  --chip-i:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round'%3E%3Cpath d='M6 6l12 12M18 6L6 18'/%3E%3C/svg%3E"); }
+
+/* step strip: a numbered procedure, one line a step */
+.scene.slide ol.steps{ list-style:none; counter-reset:st; margin:12px 0 0; padding:0; }
+.scene.slide ol.steps > li{ counter-increment:st; position:relative; padding:0 0 10px 46px; }
+.scene.slide ol.steps > li:last-child{ padding-bottom:0; }
+.scene.slide ol.steps > li::before{ content:counter(st); position:absolute; left:0; top:.1em;
+  width:1.5em; height:1.5em; display:grid; place-items:center;
+  border:1.5px solid var(--coral); border-radius:50%; color:var(--coral);
+  font-family:var(--mono); font-size:calc(15px * var(--ts)); font-weight:600; }
+
+/* key result: the one result a module carries forward; a coral frame all round */
+.scene.slide .eq.result{ border-color:var(--coral);
+  background:linear-gradient(0deg,rgba(190,85,57,.075),rgba(190,85,57,.075)),var(--paper-2); }
+body[data-theme=dark] .scene.slide .eq.result{
+  background:linear-gradient(0deg,rgba(224,154,106,.11),rgba(224,154,106,.11)),rgba(255,255,255,.035); }
+
+/* margin note: the reason for a step, beside the equation instead of under it */
+.scene.slide .eq.side{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,.9fr);
+  align-items:center; column-gap:24px; }
+.scene.slide .eq.side > .eq-note{ margin:0; padding-left:20px; border-left:1px solid var(--rule);
+  font-family:var(--serif); font-style:italic; font-size:calc(19.5px * var(--ts)); line-height:1.42; color:var(--muted); }
+
+/* value chip: a result read off as one number and what it is */
+.scene.slide .val{ display:inline-flex; align-items:baseline; gap:14px; margin-left:10px;
+  padding:2px 14px; vertical-align:baseline; background:var(--paper); border:1px solid var(--rule); border-radius:var(--radius); }
+.scene.slide .val > b .katex{ font-size:1.35em; color:var(--ink); }
+.scene.slide .val > small{ font-family:var(--mono); font-size:calc(13.5px * var(--ts));
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+
+/* ---------- title icons ----------
+   A laboratory, a code page, a gallery, the practice questions and the quick
+   check carry a drawn icon at the left of the title: a coral stroke in a
+   tinted square of the one radius. The id selector is needed because every
+   svg in a scene is otherwise a full-width figure. */
+#scene-host h2.title .t-icon{ display:inline-grid; place-items:center; vertical-align:-.08em;
+  width:1.04em; height:1.04em; margin:-.06em .34em -.06em 0; border:1.5px solid var(--coral); border-radius:var(--radius);
+  background:rgba(160,69,28,.07); color:var(--coral); }
+body[data-theme=dark] #scene-host h2.title .t-icon, #scene-host .scene.dark h2.title .t-icon{ background:rgba(224,154,106,.1); }
+#scene-host h2.title .t-icon svg{ display:block; width:.7em; height:.7em; fill:none; stroke:currentColor;
+  stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+
+/* ---------- code: programs in MATLAB and Python ----------
+   Each section closes with a code page. The page is a scene: numbered
+   program tabs, the code on the left, and what it does, a task and the output on the right.
+   Highlighting uses the ink ramp, slate and terracotta only: the signal
+   colours keep their figure meanings. */
+
+/* code grows less than prose in projector mode: a program is 15 to 21 lines and must fit the stage */
+.cpage{ display:flex; flex-direction:column; gap:22px; --code-fs:calc(12px + 5px * var(--ts)); }
+body[data-theme=dark] .cpage{ color-scheme:dark; }
+.cp-nav{ display:flex; flex-wrap:wrap; gap:10px; }
+.cp-ex{ display:inline-flex; align-items:center; gap:.6em; cursor:pointer;
+  font-family:var(--sans); font-size:calc(17px * var(--ts)); line-height:1.3; color:var(--graphite);
+  padding:8px 16px 8px 10px; background:var(--paper-2);
+  border:1px solid var(--rule-strong); border-radius:var(--radius); }
+.cp-n{ width:1.55em; height:1.55em; display:grid; place-items:center; flex:none;
+  border:1.5px solid var(--coral); border-radius:50%; color:var(--coral);
+  font-family:var(--mono); font-size:.82em; font-weight:600; }
+.cp-ex:hover{ border-color:var(--slate); }
+.cp-ex[aria-selected=true]{ border-color:var(--coral); color:var(--ink); box-shadow:inset 0 -2px 0 var(--coral); }
+.cp-ex[aria-selected=true] .cp-n{ background:var(--coral); color:var(--paper); }
+.cp-ex:focus-visible{ outline:2px solid var(--slate); outline-offset:2px; }
+.cp-body{ display:grid; grid-template-columns:minmax(0,7fr) minmax(0,5fr); gap:40px; align-items:start; }
+.cp-code{ display:flex; flex-direction:column; gap:14px; min-width:0; }
+.cp-side{ display:flex; flex-direction:column; gap:30px; min-width:0; }
+.cp-side > .note{ margin-top:12px; }   /* room for the tab above the card */
+.cp-what{ margin:0; font-size:calc(21.5px * var(--ts)); line-height:1.5; color:var(--graphite); }
+
+.code-bar{ display:flex; align-items:flex-end; justify-content:space-between; gap:16px;
+  border-bottom:1px solid var(--rule); }
+.code-tabs{ display:flex; gap:4px; }
+.code-tab{ font-family:var(--mono); font-size:calc(14.5px * var(--ts)); font-weight:600;
+  letter-spacing:.12em; text-transform:uppercase; color:var(--muted); background:none;
+  border:0; border-bottom:2px solid transparent; margin-bottom:-1px; padding:10px 16px 9px; cursor:pointer; }
+.code-tab:hover{ color:var(--ink); }
+.code-tab[aria-selected=true]{ color:var(--ink); border-bottom-color:var(--coral); }
+.code-tab:focus-visible{ outline:2px solid var(--slate); outline-offset:-2px; }
+.code-acts{ display:flex; gap:8px; margin-bottom:8px; }
+.code-acts .btn{ padding:7px 16px; font-size:calc(16px * var(--ts)); }
+.code-copy{ min-width:6.5em; }
+.code-runbtn::before{ content:""; display:inline-block; margin-right:.5em; vertical-align:-.05em;
+  border-left:.6em solid currentColor; border-top:.36em solid transparent; border-bottom:.36em solid transparent; }
+
+.cpage pre.code{ margin:0; padding:18px 20px 18px 0; overflow:auto;
+  background:var(--paper-3); border:1px solid var(--rule); border-radius:var(--radius);
+  font-family:var(--mono); font-size:var(--code-fs); line-height:1.6; color:var(--ink);
+  counter-reset:ln; tab-size:4; }
+pre.code .cl{ counter-increment:ln; }
+pre.code .cl::before{ content:counter(ln); display:inline-block; width:3.2em; padding-right:1.1em;
+  margin-right:.2em; text-align:right; color:var(--faint); user-select:none; -webkit-user-select:none; }
+pre.code .tk-c{ color:var(--muted); font-style:italic; }
+pre.code .tk-k{ color:var(--slate-deep); font-weight:600; }
+pre.code .tk-s{ color:var(--terracotta); }
+pre.code .tk-n{ color:var(--graphite); }
+body[data-theme=dark] pre.code .tk-k{ color:var(--slate); }
+
+/* The editable Python: a textarea over the highlighted text with the same
+   metrics; only its caret and selection show. */
+.code-edit{ position:relative; }
+.code-edit > pre.code{ overflow:hidden; }
+.code-edit > textarea{ position:absolute; inset:0; width:100%; height:100%; box-sizing:border-box; margin:0;
+  resize:none; overflow:auto; white-space:pre; border:1px solid transparent; border-radius:var(--radius);
+  background:transparent; color:transparent; caret-color:var(--ink);
+  font-family:var(--mono); font-size:var(--code-fs); line-height:1.6; tab-size:4;
+  padding:18px 20px 18px 3.4em; }   /* 3.4em is the line-number gutter: its 3.2em is border-box and holds its padding */
+.code-edit > textarea::selection{ background:rgba(40,86,126,.22); }
+.code-edit > textarea:focus{ outline:none; border-color:var(--slate); }
+
+/* with Run, the output keeps its height, so a run moves nothing on the page */
+.cp-out.is-run{ min-height:calc(480px - 70px * var(--ts)); }
+.cp-out{ border:1px solid var(--rule); border-left:3px solid var(--sig-out);
+  border-radius:var(--radius); background:var(--paper-2); padding:12px 18px 16px;
+  display:flex; flex-direction:column; gap:10px; }
+.run-status{ display:flex; justify-content:space-between; font-family:var(--mono); font-size:calc(13.5px * var(--ts));
+  font-weight:600; letter-spacing:.12em; text-transform:uppercase; color:var(--sig-out); }
+.run-status span{ color:var(--muted); font-weight:400; }
+.run-text{ margin:0; font-family:var(--mono); font-size:calc(17px * var(--ts)); line-height:1.55; color:var(--ink);
+  white-space:pre-wrap; }
+.run-err{ color:var(--sig-err); }
+.run-idle{ margin:0; font-size:calc(17px * var(--ts)); line-height:1.5; color:var(--muted); }
+.run-idle code{ font-family:var(--mono); font-size:.92em; color:var(--graphite); }
+.run-fig{ display:block; width:100%; max-height:calc(420px - 120px * var(--ts)); object-fit:contain;
+  background:#fff; border:1px solid var(--rule); border-radius:var(--radius); }
+@media print{ .code-acts, .code-edit > textarea{ display:none !important; } }

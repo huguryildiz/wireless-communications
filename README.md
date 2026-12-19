@@ -1,6 +1,6 @@
 # EE 414 · Wireless Communications
 
-Lecture slides for EE 414 Wireless Communications, a senior undergraduate elective in electrical engineering at TED University.
+Lecture slides and an interactive learning artifact for EE 414 Wireless Communications, a senior undergraduate elective in electrical engineering at TED University.
 
 The course covers radio propagation, fading, diversity, equalization, OFDM, spread spectrum, multiple access, cellular systems, trunking and next-generation networks. It is taught with many figures and few formulas.
 
@@ -21,12 +21,15 @@ The weekly plan, with the formulas and the visual for each week, is in [`docs/co
 
 ```text
 slides/    slide sources, build scripts and the converter to Claude Slides
+build/     the interactive artifact: sources in build/src/, the build script and the browser checks
+dist/      the built artifact; never edited by hand
+assets/    the course icon
 demos/     short Python demos run in class (numpy, scipy, matplotlib)
-docs/      the course plan
+docs/      the course plan and the artifact design record
 source/    private reference material; not tracked and never redistributed
 ```
 
-How to write and build a deck is in [`slides/README.md`](slides/README.md).
+How to write and build a deck is in [`slides/README.md`](slides/README.md). The artifact is built with `cd build && node build.js`, which needs only Node.js; its design is in [`docs/artifact-plan.md`](docs/artifact-plan.md).
 
 ## Requirements
 

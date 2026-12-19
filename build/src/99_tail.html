@@ -1,0 +1,70 @@
+<script>
+/* ---------- assemble the scene list from the content modules ---------- */
+(function(){
+  /* Each module closes with the questions themselves, worked after the module
+     has been taught. That scene carries the module id of the module it belongs
+     to, so the contents rail and the module list need no separate entry.
+
+     A scene array that is not named here never appears, whatever else is true
+     of it. */
+  const SCENES = [].concat(
+    window.SCENES_M0||[],
+    window.SCENES_M1||[], window.SCENES_M2||[], window.SCENES_M3||[],
+    window.SCENES_M4||[], window.SCENES_M5||[], window.SCENES_M6||[],
+    window.SCENES_END||[]
+  );
+
+  /* glossary + conventions + help panels */
+  const gh = document.getElementById('glosshost');
+  gh.innerHTML = Object.entries(CONTENT.GLOSS).map(([k,v])=>
+    `<div class="gitem" id="g-${k}"><div class="gs">${RENDER.tex(v.s, false)}</div>
+      <div class="gd">${RENDER.md(v.d)}${v.go?` <a data-act="goto" data-id="${v.go}">go to definition →</a>`:''}</div></div>`).join('');
+  /* The conventions fixed for the whole course, in the order a reader meets
+     them. Each one is a sentence. */
+  const cv = CONTENT.META.conventions;
+  document.getElementById('convhost').innerHTML = [
+    ['dB', RENDER.md(cv.db)],
+    ['link budget', RENDER.md(cv.budget)],
+    ['noise', RENDER.md(cv.noise)],
+    ['SNR', RENDER.md(cv.snr)]
+  ].map(([n,t])=>`<div class="gitem"><div class="gs"><span class="eq-label">${n}</span></div>
+      <div class="gd">${t}</div></div>`).join('');
+  document.getElementById('helphost').innerHTML = [
+    ['→ / space','Advance one reveal state, then one scene'],
+    ['←','Step back one reveal state, then one scene'],
+    ['↑ / ↓','Previous / next scene, ignoring reveal states'],
+    ['Home / End','First / last scene'],
+    ['M','Contents overlay'],['/ or F','Full-text search'],['G','Notation glossary'],
+    ['S','Show or hide the contents rail'],
+    ['P','Laser: off, the red dot, the dot that leaves ink behind it'],
+    ['T','While the ink is on: let it fade on its own, or hold it until it is cleared'],
+    ['C','Clear the ink now; a change of scene clears it too'],
+    ['W','A board over the whole screen to write on, on blank, squared or ruled paper, with a laser of its own; there C clears it, Z undoes, Select circles strokes to cut, copy, paste or move them, W or Esc closes it'],
+    ['A','Write on the slide itself; the writing stays with that scene until it is cleared or the page reloads. The arrow keys still move the slides, C clears the scene\'s writing, Z undoes, A or Esc closes it'],
+    ['D','Light ⇄ dark'],
+    ['Esc','Close any overlay']
+  ].map(([k,d])=>`<div class="gitem"><div class="gs"><kbd>${k}</kbd></div><div class="gd">${d}</div></div>`).join('');
+
+  /* Addresses and textbook anchors are derived from the single declaration in
+     `89_sections.js` and hung on the scene objects here, before anything reads
+     them. The chapter view it returns is what the contents surfaces render. */
+  const CHAPTERS = window.applyNumbering(SCENES);
+
+  /* Next and Previous walk the scene array, so the array takes the order the
+     contents rail shows. A scene file may keep its laboratories and code pages
+     together at the end; each listed scene moves into its section's place, and
+     a scene no section lists (the questions) keeps its own slot. */
+  const rank = {};
+  CHAPTERS.forEach(ch=>ch.sections.forEach(sec=>sec.scenes.forEach(s=>{ rank[s.id] = Object.keys(rank).length; })));
+  const slots = [], listed = [];
+  SCENES.forEach((s,i)=>{ if(s.id in rank){ slots.push(i); listed.push(s); } });
+  listed.sort((a,b)=>rank[a.id]-rank[b.id]);
+  slots.forEach((i,k)=>{ SCENES[i] = listed[k]; });
+
+  APP.init({ scenes:SCENES, modules:CONTENT.MODULES, chapters:CHAPTERS, render:RENDER.draw });
+  APP.wireSearch();
+  RENDER.draw();
+})();
+</script>
+</body>
+</html>
