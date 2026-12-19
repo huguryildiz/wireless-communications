@@ -86,6 +86,20 @@ CONTENT.SECTIONS = {
         'm3-three', 'm3-which-comb', 'm3-mrc-ber', 'm3-mrc-ber-b', 'm3-gain', 'm3-dim', 'm3-compare',
         'm3-ex-far', 'm3-ex-far-b', 'm3-real-div', 'm3-lab-div'] },
     { n:'3.3', title:'Summary',                                 ids:['m3-chain', 'm3-quick', 'm3-synth'] }
+  ],
+
+  M4: [
+    { n:'4.0', title:'Opening',                                 ids:['m4-open'] },
+    { n:'4.1', title:'ISI and equalization',                    ids:[
+        'm4-echo','m4-model','m4-sum','m4-floor','m4-rule','m4-ex-links','m4-ex-links-b','m4-eye','m4-eye-b',
+        'm4-idea','m4-inverse','m4-zf','m4-zf-b','m4-nenh','m4-mmse','m4-mmse-b','m4-eye-after','m4-ber','m4-ber-b',
+        'm4-ex-snr','m4-ex-snr-b','m4-train','m4-ex-span','m4-real-eq','m4-lab-eq'] },
+    { n:'4.2', title:'OFDM',                                    ids:[
+        'm4-split','m4-split-b','m4-orth','m4-orth-b','m4-spacing','m4-ex-wifi','m4-ex-wifi-b','m4-chain','m4-dft','m4-fft',
+        'm4-echo-ofdm','m4-cp','m4-cp-b','m4-cp-c','m4-onetap','m4-prefix-len','m4-ex-cp','m4-ex-cp-b','m4-pilots',
+        'm4-papr','m4-papr-b','m4-cfo','m4-cfo-b','m4-lte-grid','m4-lte-num','m4-ex-lte','m4-nr','m4-nr-b','m4-ex-nr','m4-ex-nr-b',
+        'm4-real-ofdm','m4-lab-of'] },
+    { n:'4.3', title:'Summary',                                 ids:['m4-wrap','m4-quick','m4-synth'] }
   ]
 };
 
@@ -147,7 +161,24 @@ CONTENT.BOOK = {
   'm3-struct':'7.2.1', 'm3-sc':'7.2.2', 'm3-sc-b':'7.2.2', 'm3-mrc':'7.2.5', 'm3-mrc-b':'7.2.5', 'm3-mrc-gain':'7.2.5',
   'm3-egc':'7.2.4', 'm3-egc-b':'7.2.4', 'm3-three':'7.2', 'm3-which-comb':'7.2', 'm3-mrc-ber':'7.2.5', 'm3-mrc-ber-b':'6.2, 7.4.1',
   'm3-gain':'7.1, 7.2.1', 'm3-dim':'7.2.2, 7.2.5', 'm3-compare':'7.2', 'm3-ex-far':'7.2.5', 'm3-ex-far-b':'2.5.1, 7.2.5',
-  'm3-real-div':'7.1, 7.2', 'm3-lab-div':'7.2'
+  'm3-real-div':'7.1, 7.2', 'm3-lab-div':'7.2',
+
+  /* 4.1 · ISI and the error floor (6.5), the sampled model (11.3, eq 11.4), noise enhancement (11.1),
+     linear equalizers (11.4), zero-forcing (11.4.1), MMSE (11.4.2), training and tracking (11.8).
+     The eye diagram, the GSM burst and the LTE and NR numbers are not in the draft and carry no anchor. */
+  'm4-echo':'6.5', 'm4-model':'11.3', 'm4-sum':'11.3', 'm4-floor':'6.5', 'm4-rule':'11, 12.1', 'm4-ex-links':'11', 'm4-ex-links-b':'11',
+  'm4-idea':'11.4', 'm4-inverse':'11.1', 'm4-zf':'11.4.1', 'm4-zf-b':'11.4.1', 'm4-nenh':'11.1, 11.4.1', 'm4-mmse':'11.4.2',
+  'm4-mmse-b':'11.4.2', 'm4-ber':'11.4', 'm4-ber-b':'11.4', 'm4-ex-snr':'11.4', 'm4-ex-snr-b':'11.4', 'm4-train':'11.8',
+  'm4-ex-span':'11', 'm4-real-eq':'11.1, 11.4', 'm4-lab-eq':'11.4.1, 11.4.2',
+
+  /* 4.2 · multiple carriers (12.1), overlapping subchannels (12.2), frequency equalization (12.3.2), pilots (12.3.1),
+     the DFT (12.4.1), the cyclic prefix (12.4.2), OFDM (12.4.3), peak-to-average power ratio (12.5.1),
+     frequency offset (12.5.2), Wi-Fi (12.6) */
+  'm4-split':'12.1', 'm4-split-b':'12.1', 'm4-orth':'12.2', 'm4-orth-b':'12.2', 'm4-spacing':'12.2',
+  'm4-ex-wifi':'12.6', 'm4-ex-wifi-b':'12.6', 'm4-chain':'12.4.3', 'm4-dft':'12.4.1', 'm4-fft':'12.4.1',
+  'm4-echo-ofdm':'12.4.2', 'm4-cp':'12.4.2', 'm4-cp-b':'12.4.2', 'm4-cp-c':'12.4.1', 'm4-onetap':'12.3.2, 12.4.3',
+  'm4-prefix-len':'12.4.2', 'm4-ex-cp':'12.4.2', 'm4-ex-cp-b':'12.4.2', 'm4-pilots':'12.3.1, 12.6',
+  'm4-papr':'12.5.1', 'm4-papr-b':'12.5.1', 'm4-cfo':'12.5.2', 'm4-cfo-b':'12.5.2', 'm4-real-ofdm':'12.5.1, 12.6', 'm4-lab-of':'12.4.2'
 };
 
 /* ---- derivation --------------------------------------------------------
