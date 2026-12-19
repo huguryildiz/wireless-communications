@@ -16,4 +16,4 @@ Which weeks, topics and reference files belong to each chapter. The topics and f
 - Stanford EE359 lecture PDFs: https://web.stanford.edu/class/ee359/lectures.html
 - NYU Wireless lectures: https://github.com/sdrangan/wirelesscomm (folder `lectures/`)
 - PySDR chapters used in the plan: https://pysdr.org
-- Goldsmith and Rappaport textbooks
+- Rappaport textbook. Chapter 1 checks used the Stanford EE359 draft of Goldsmith (December 2019), not the 2005 edition; its table numbers differ.

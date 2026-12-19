@@ -21,6 +21,7 @@ The weekly plan, with the formulas and the visual for each week, is in [`docs/co
 
 ```text
 slides/    slide sources, build scripts and the converter to Claude Slides
+demos/     short Python demos run in class (numpy, scipy, matplotlib)
 docs/      the course plan
 source/    private reference material; not tracked and never redistributed
 ```
@@ -30,6 +31,12 @@ How to write and build a deck is in [`slides/README.md`](slides/README.md).
 ## Requirements
 
 Python 3, Google Chrome and poppler (`pdftoppm`, `pdftocairo`). KaTeX is vendored, so a build needs no network.
+
+The demos need the packages in `requirements.txt`:
+
+```bash
+/opt/homebrew/bin/python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+```
 
 ## Licence
 

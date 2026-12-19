@@ -13,7 +13,9 @@ The published artifact is the copy students open. This folder is the master copy
 | `src/chN/sec_*.py` | The slides of one chapter, written as Python functions that return slide HTML |
 | `src/chN/lib.py`, `src/chN/make.py` | Slide helpers and the script that writes `part*.body.html` and `PLAN.md` |
 | `src/chN/part*.body.html` | Generated slides of one chapter, joined in name order |
-| `src/chN/PLAN.md`, `src/chN/DECK.md` | The slide plan of a chapter, and the link and version of its published deck |
+| `src/chN/OUTLINE.md` | The approved design of a chapter, written before its slides |
+| `src/chN/PLAN.md`, `src/chN/DECK.md` | The slide plan generated from the slides, and the link and version of the published deck |
+| `src/chN/values.py` | Every number a chapter shows, computed once and checked against its source (`python3 src/chN/values.py`) |
 | `src/_template/` | Starting copies of `lib.py` and `make.py` for a new chapter |
 | `src/tedu.head.html`, `src/*.css.html` | Fonts and the shared look (light, hybrid pen colours, academic style) |
 | `src/tedu-logo.png` | University logo used on the covers |
