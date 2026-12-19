@@ -20,7 +20,8 @@ The weekly topics are in `docs/course-plan.md`.
 ## Teaching approach
 
 - **Picture first.** Each idea starts with a plot, a diagram or a measured signal. The formula comes after the picture, if at all.
-- **Few formulas.** Only the formulas in the course plan's "Key formulas" column appear. No derivations and no proofs.
+- **Few formulas on the slides.** A slide deck shows only the formulas in the course plan's "Key formulas" column, with no derivations and no proofs.
+- **Full derivations in the artifact.** The interactive artifact shows every derivation in full, step by step, as the sibling course artifacts do. It is where a student who wants to see where a formula comes from finds it.
 - **Numbers in dB.** Link budgets, path loss and SIR use addition and subtraction in dB.
 - **Results from curves and tables.** Students read BER from curves and blocking from an Erlang B chart rather than computing them from integrals.
 - **Systems, not theory.** MIMO, beamforming and 5G are shown at system level.

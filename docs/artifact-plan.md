@@ -17,17 +17,14 @@ The first version holds two parts:
 
 These parts are left for later versions: practice questions, in-browser Python code pages, lecture notes and PDF editions, and the public site. The engine already supports them, so adding them later needs no change to the design.
 
-## How this course differs from the siblings
+## Teaching rules
 
-The sibling courses teach derivations step by step. This course does not. Its scenes follow the teaching approach in `PRODUCT.md`:
+The artifact follows the same content and design rules as the sibling courses. The slide decks and the artifact teach the same topics in two different ways:
 
-- A scene starts with a figure. A formula appears only if the course plan lists it in the "Key formulas" column for that week.
-- No derivations and no proofs.
-- Numbers are worked in dB, by adding and subtracting.
-- BER, outage and blocking are read from curves and tables, not computed from integrals.
-- MIMO, beamforming and 5G are shown at system level.
+- **The slide decks** keep the approach in `PRODUCT.md`: a picture first, only the formulas in the course plan's "Key formulas" column, and no derivations.
+- **The artifact** shows every derivation in full, as the sibling artifacts do. It starts from the definition or the model, shows each step on its own line, and states the result at the end. A scene still opens with its figure.
 
-So the sibling rules for scene density, derivation steps and worked examples are rewritten for this course before any scene is written. The visual rules (colours, type, spacing, figure and card budget) stay as they are.
+So `DESIGN.md` and the content rules are taken from `communication-systems` unchanged, apart from the parts that name that course. Every derivation follows Goldsmith (or Rappaport for trunking and handoff) and is checked against the book.
 
 ## Modules
 
@@ -81,6 +78,6 @@ Each laboratory re-implements one demo from `demos/` in JavaScript. The planned 
 ## Order of work
 
 1. Copy the engine and an empty course skeleton, build it and check it in a browser.
-2. Rewrite the content rules for this course.
+2. Take `DESIGN.md` and the content rules from `communication-systems`, changing only the parts that name that course.
 3. Write M0 and M1 with its two laboratories as the pilot. The owner reviews M1, and once approved it is the reference for the other modules.
 4. Write M2 to M6 on the M1 pattern, one module at a time, each built, checked and reviewed before the next starts.

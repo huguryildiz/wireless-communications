@@ -11,7 +11,7 @@ Main textbook: A. Goldsmith, *Wireless Communications*, Cambridge University Pre
 The course is for senior undergraduates. It explains each idea with a picture first and uses only a few formulas.
 
 - **Picture first.** Each new idea starts with a plot, an animation or a measured signal. The formula comes after the picture, if at all.
-- **Few formulas.** Each week lists the formulas students must use (the "Key formulas" column). No derivations are taught or examined. Students read results from curves and tables.
+- **Few formulas.** Each week lists the formulas students must use (the "Key formulas" column). The slide decks show no derivations; the interactive artifact shows each derivation in full for self-study. Derivations are not examined. Students read results from curves and tables.
 - **Numbers in dB.** Link budgets, path loss and SIR are done in dB, with addition and subtraction only.
 - **One demo each week.** A short Python or MATLAB demo in class shows the effect live: the instructor changes one parameter and the class watches the plot change.
 - **Exams match the approach.** Questions ask students to read a plot, compute a link budget, choose a reuse factor or use an Erlang B table. No proofs.
