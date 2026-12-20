@@ -158,6 +158,30 @@ T. S. Rappaport, *Wireless Communications: Principles and Practice*, Chapter 3. 
 from other universities was read for coverage only. No textbook or reference text, table or figure is
 quoted, reproduced or redistributed.
 
+## Citing
+
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451615.svg)](https://doi.org/10.5281/zenodo.25451615)
+
+Cite the [20 December 2026 snapshot](https://doi.org/10.5281/zenodo.25451616) to identify this exact archive. The [project DOI](https://doi.org/10.5281/zenodo.25451615) covers all versions.
+
+If you use this material in teaching or research, please cite it. The citation metadata is in
+[`CITATION.cff`](CITATION.cff), and GitHub's **Cite this repository** button in the repository sidebar
+gives it in APA and BibTeX. In BibTeX:
+
+```bibtex
+@misc{yildiz_wireless_communications,
+  author       = {Y{\i}ld{\i}z, H{\"u}seyin U{\u{g}}ur},
+  title        = {Wireless Communications: An Interactive Lecture Artifact},
+  year         = {2026},
+  version      = {0.1},
+  howpublished = {\url{https://wireless-communications.huguryildiz.com/}},
+  note         = {Source: \url{https://github.com/huguryildiz/wireless-communications}}
+}
+```
+
+Please cite the version you used. When a new version is released, the version number in
+`CITATION.cff` changes with it.
+
 ## License
 
 The repository separates original course content from original software.
