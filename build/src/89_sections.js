@@ -100,6 +100,17 @@ CONTENT.SECTIONS = {
         'm4-papr','m4-papr-b','m4-cfo','m4-cfo-b','m4-lte-grid','m4-lte-num','m4-ex-lte','m4-nr','m4-nr-b','m4-ex-nr','m4-ex-nr-b',
         'm4-real-ofdm','m4-lab-of'] },
     { n:'4.3', title:'Summary',                                 ids:['m4-wrap','m4-quick','m4-synth'] }
+  ],
+  M5: [
+    { n:'5.0', title:'Opening',                                 ids:['m5-open'] },
+    { n:'5.1', title:'Spread spectrum',                         ids:[
+        'm5-what','m5-mult','m5-despread','m5-mseq','m5-gain','m5-jam','m5-jam-b','m5-ex-gain','m5-ex-gps','m5-ex-gps-b',
+        'm5-chips','m5-isi','m5-rake','m5-hop','m5-slowfast','m5-hopjam','m5-bt','m5-ex-bt','m5-dsfh','m5-real-ss','m5-lab-ss'] },
+    { n:'5.2', title:'Multiple access',                         ids:[
+        'm5-sep','m5-orth','m5-orth-b','m5-two','m5-offset','m5-random','m5-ber','m5-ex-cap','m5-nearfar','m5-pc','m5-async',
+        'm5-ex-async','m5-std','m5-ovsf','m5-ex-sf','m5-ex-sf-b','m5-grid','m5-fdma','m5-tdma','m5-gsm','m5-ex-gsm','m5-ofdma',
+        'm5-aloha','m5-saloha','m5-ex-aloha','m5-csma','m5-compare','m5-real-ma','m5-lab-cd'] },
+    { n:'5.3', title:'Summary',                                 ids:['m5-wrap','m5-quick','m5-synth'] }
   ]
 };
 
@@ -178,7 +189,24 @@ CONTENT.BOOK = {
   'm4-ex-wifi':'12.6', 'm4-ex-wifi-b':'12.6', 'm4-chain':'12.4.3', 'm4-dft':'12.4.1', 'm4-fft':'12.4.1',
   'm4-echo-ofdm':'12.4.2', 'm4-cp':'12.4.2', 'm4-cp-b':'12.4.2', 'm4-cp-c':'12.4.1', 'm4-onetap':'12.3.2, 12.4.3',
   'm4-prefix-len':'12.4.2', 'm4-ex-cp':'12.4.2', 'm4-ex-cp-b':'12.4.2', 'm4-pilots':'12.3.1, 12.6',
-  'm4-papr':'12.5.1', 'm4-papr-b':'12.5.1', 'm4-cfo':'12.5.2', 'm4-cfo-b':'12.5.2', 'm4-real-ofdm':'12.5.1, 12.6', 'm4-lab-of':'12.4.2'
+  'm4-papr':'12.5.1', 'm4-papr-b':'12.5.1', 'm4-cfo':'12.5.2', 'm4-cfo-b':'12.5.2', 'm4-real-ofdm':'12.5.1, 12.6', 'm4-lab-of':'12.4.2',
+
+  /* 5.1 · Goldsmith Ch. 13: principles (13.1), DSSS model (13.2.1), codes (13.2.2), RAKE (13.2.4), FHSS (13.3),
+     multiuser FHSS and Bluetooth (13.5). The GPS numbers, the chip resolution, the Bluetooth channel plan
+     and the hop tables are not in the draft and carry no anchor. */
+  'm5-what':'13.1', 'm5-mult':'13.2.1', 'm5-despread':'13.2.1', 'm5-mseq':'13.2.2', 'm5-gain':'13.1', 'm5-jam':'13.1',
+  'm5-jam-b':'13.1', 'm5-ex-gain':'13.1', 'm5-chips':'13.2.1, 13.2.4', 'm5-isi':'13.2.1, 13.2.2', 'm5-rake':'13.2.4',
+  'm5-hop':'13.1, 13.3', 'm5-slowfast':'13.1', 'm5-hopjam':'13.3', 'm5-bt':'13.5', 'm5-ex-bt':'13.5', 'm5-dsfh':'13.1',
+  'm5-real-ss':'13.1, 13.2', 'm5-lab-ss':'13.1, 13.2.1',
+
+  /* 5.2 · multiuser DSSS (13.4.1 codes, 13.4.2 downlink, 13.4.3 uplink), multiple access (14.2), random access (14.3),
+     power control (14.4). OVSF codes and the standards numbers are not in the draft and carry no anchor. */
+  'm5-sep':'13.4', 'm5-orth':'13.4.1', 'm5-orth-b':'13.4.1', 'm5-two':'13.4.2', 'm5-offset':'13.4.3',
+  'm5-random':'13.4.1, 13.4.2', 'm5-ber':'13.4.2', 'm5-ex-cap':'13.4.2', 'm5-nearfar':'13.4.3', 'm5-pc':'14.4',
+  'm5-async':'13.4.3', 'm5-ex-async':'13.4.3, 14.2.3', 'm5-std':'14.2.3', 'm5-grid':'14.2', 'm5-fdma':'14.2.1',
+  'm5-tdma':'14.2.2', 'm5-gsm':'14.2.2', 'm5-ex-gsm':'14.2', 'm5-ofdma':'14.2.1', 'm5-aloha':'14.3.1',
+  'm5-saloha':'14.3.2', 'm5-ex-aloha':'14.3.2', 'm5-csma':'14.3.3', 'm5-compare':'14.2, 14.3', 'm5-real-ma':'14.2, 14.3',
+  'm5-lab-cd':'13.4.1, 13.4.2'
 };
 
 /* ---- derivation --------------------------------------------------------
