@@ -1086,6 +1086,15 @@ gallery({ id:'m3-real-fade', nav:'Error rates around us', title:'Error rates aro
   {t:'lab', id:'BE'}
 ]},
 
+{ id:'m3-code-ber', module:'M3', nav:'Code · Error rates', title:'Error rates in code',
+  objective:'Compute the SNR that QPSK and 16-QAM need, the margin of a link in noise and in fading, and the Rayleigh outage.',
+  keywords:'code matlab python program run bit error rate qpsk 16-qam awgn rayleigh fading snr needed margin outage gap',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 3 · Error rates in code'},
+  {t:'title', text:'Error Rates in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m3-code-ber')}
+]},
+
 /* ---------------------------------------------------------------- 3.2 ---- */
 SL({ id:'m3-idea', ey:EY2, title:'Two copies, two fades',
   obj:'See that two independent branches rarely fade together and that using both removes most deep fades.',
@@ -1395,6 +1404,15 @@ gallery({ id:'m3-real-div', nav:'Diversity around us', title:'Diversity around u
   {t:'title', text:'Laboratory {lab} · Combining the Branches'},
   {t:'lede', text:'Pick a combiner and the number of branches. Raise the correlation between the branches and compare the outage and the error rate.'},
   {t:'lab', id:'DV'}
+]},
+
+{ id:'m3-code-div', module:'M3', nav:'Code · Diversity', title:'Diversity in code',
+  objective:'Compute the antenna spacing and coherence time, the gains of three combiners and the SNR that maximal-ratio combining needs.',
+  keywords:'code matlab python program run diversity antenna spacing coherence time selection equal gain maximal ratio combining branches range',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 3 · Diversity in code'},
+  {t:'title', text:'Diversity in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m3-code-div')}
 ]},
 
 /* ---------------------------------------------------------------- 3.3 ---- */

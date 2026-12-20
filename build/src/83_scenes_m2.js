@@ -1101,6 +1101,15 @@ REAL_FADE,
   {t:'lab', id:'RF'}
 ]},
 
+{ id:'m2-code-fade', module:'M2', nav:'Code · Fading', title:'Fading in code',
+  objective:'Compute the Rayleigh fade margin, the margin of a Wi-Fi link and the margin with a dominant path.',
+  keywords:'code matlab python program run rayleigh rician fade margin reliability k factor link budget',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 2 · Fading in code'},
+  {t:'title', text:'Fading in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m2-code-fade')}
+]},
+
 /* ---------------------------------------------------------------- 2.2 ---- */
 { id:'m2-doppler', module:'M2', nav:'A moving receiver shifts the frequency', title:'A moving receiver shifts the frequency',
   objective:'State the Doppler shift of one path and its largest value.',
@@ -1371,6 +1380,15 @@ REAL_DOPPLER,
   {t:'title', text:'Laboratory {lab} · A Fading Trace'},
   {t:'lede', text:'Twelve paths add at a moving receiver. Move the time to turn the arrows; change the speed or the carrier to change $f_D$ and the fade rate.'},
   {t:'lab', id:'FD'}
+]},
+
+{ id:'m2-code-doppler', module:'M2', nav:'Code · Doppler', title:'Doppler in code',
+  objective:'Compute the Doppler shift and the coherence time, and see how fast the channel decorrelates.',
+  keywords:'code matlab python program run doppler shift speed coherence time packet correlation bessel',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 2 · Doppler in code'},
+  {t:'title', text:'Doppler in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m2-code-doppler')}
 ]},
 
 /* ---------------------------------------------------------------- 2.3 ---- */
@@ -1685,6 +1703,15 @@ REAL_DELAY,
   {t:'title', text:'Laboratory {lab} · Delay Spread and Notches'},
   {t:'lede', text:'A direct path and one echo make a channel with notches. Move the delay and the strength, then widen the signal band and read the verdict.'},
   {t:'lab', id:'DS'}
+]},
+
+{ id:'m2-code-delay', module:'M2', nav:'Code · Delay spread', title:'Delay spread in code',
+  objective:'Compute the RMS delay spread and the coherence bandwidth, and classify flat and selective channels.',
+  keywords:'code matlab python program run delay spread power delay profile coherence bandwidth flat selective frequency response',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 2 · Delay spread in code'},
+  {t:'title', text:'Delay Spread in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m2-code-delay')}
 ]},
 
 /* ---------------------------------------------------------------- 2.4 ---- */

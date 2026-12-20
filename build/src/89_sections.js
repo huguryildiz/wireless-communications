@@ -62,13 +62,13 @@ CONTENT.SECTIONS = {
     { n:'2.1', title:'Multipath and fading',                    ids:[
         'm2-fast','m2-paths','m2-paths-b','m2-two','m2-phasor','m2-standing','m2-trace',
         'm2-iq-b','m2-iq-c','m2-rayleigh','m2-rayleigh-b','m2-fade','m2-margin','m2-ex-margin','m2-ex-margin-b',
-        'm2-rician','m2-rician-b','m2-kfactor','m2-same','m2-which','m2-ex-rician','m2-real-fade','m2-lab-stat'] },
+        'm2-rician','m2-rician-b','m2-kfactor','m2-same','m2-which','m2-ex-rician','m2-real-fade','m2-lab-stat','m2-code-fade'] },
     { n:'2.2', title:'Doppler and time variation',              ids:[
         'm2-doppler','m2-doppler-b','m2-doppler-size','m2-ex-doppler','m2-spectrum','m2-spectrum-b','m2-fadefast',
-        'm2-autocorr','m2-autocorr-b','m2-coherence','m2-ex-packet','m2-slowfast','m2-real-doppler','m2-lab-fading'] },
+        'm2-autocorr','m2-autocorr-b','m2-coherence','m2-ex-packet','m2-slowfast','m2-real-doppler','m2-lab-fading','m2-code-doppler'] },
     { n:'2.3', title:'Delay spread and frequency selectivity',  ids:[
         'm2-echo','m2-pdp','m2-pdp-b','m2-typical','m2-filter','m2-filter-b','m2-bc','m2-bc-b','m2-ex-pdp','m2-ex-pdp-b',
-        'm2-flat-f','m2-flat-t','m2-ex-systems','m2-four','m2-real-delay','m2-lab-delay'] },
+        'm2-flat-f','m2-flat-t','m2-ex-systems','m2-four','m2-real-delay','m2-lab-delay','m2-code-delay'] },
     { n:'2.4', title:'Summary',                                 ids:['m2-chain','m2-quick','m2-synth'] }
   ],
 
@@ -79,12 +79,12 @@ CONTENT.SECTIONS = {
         'm3-curves', 'm3-ex-price', 'm3-ex-price-b', 'm3-fadesnr', 'm3-berinst', 'm3-avg', 'm3-avg-b',
         'm3-deep', 'm3-awgn-ray', 'm3-penalty', 'm3-higher', 'm3-higher-b', 'm3-ex-link', 'm3-ex-link-b',
         'm3-outage', 'm3-outage-b', 'm3-ex-outage', 'm3-ex-outage-b', 'm3-which', 'm3-real-fade',
-        'm3-lab-ber'] },
+        'm3-lab-ber', 'm3-code-ber'] },
     { n:'3.2', title:'Diversity',                               ids:[
         'm3-idea', 'm3-both', 'm3-both-b', 'm3-sources', 'm3-space', 'm3-ex-phone', 'm3-ex-phone-b',
         'm3-struct', 'm3-sc', 'm3-sc-b', 'm3-mrc', 'm3-mrc-b', 'm3-mrc-gain', 'm3-egc', 'm3-egc-b',
         'm3-three', 'm3-which-comb', 'm3-mrc-ber', 'm3-mrc-ber-b', 'm3-gain', 'm3-dim', 'm3-compare',
-        'm3-ex-far', 'm3-ex-far-b', 'm3-real-div', 'm3-lab-div'] },
+        'm3-ex-far', 'm3-ex-far-b', 'm3-real-div', 'm3-lab-div', 'm3-code-div'] },
     { n:'3.3', title:'Summary',                                 ids:['m3-chain', 'm3-quick', 'm3-synth'] }
   ],
 
