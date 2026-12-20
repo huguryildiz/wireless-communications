@@ -91,7 +91,7 @@ print(f'Pb = {Pb:.2e}   ignoring the ISI: Q(h0/sigma) = {Q(h[0]/sigma):.2e}')
 
 plt.bar(range(1, len(y) + 1), y)
 plt.axhline(0, color='k', linewidth=0.8)   # decision threshold at 0
-plt.xticks(range(1, len(y) + 1), [''.join('+-'[s < 0] for s in r) for r in S])
+plt.xticks(range(1, len(y) + 1), [''.join('+-'[int(s < 0)] for s in r) for r in S])
 plt.xlabel(r'signs of $(a_{n-1}, a_{n-2})$'); plt.ylabel('sample $y$')
 plt.grid(True)
 plt.show()`},
