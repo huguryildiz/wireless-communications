@@ -30,6 +30,8 @@ slides/src/ch*/tex_all.json
 # --- Interactive artifact: local renders and working notes ---
 shots/
 shots-m/
+# build/textclash.js writes its full collision report here on every run.
+textclash.json
 TODO.md
 
 # --- Public site build (web/build-site.js) ---
