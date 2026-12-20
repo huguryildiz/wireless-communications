@@ -195,56 +195,47 @@ be the same colour; this is a known gap, not a decision. The print layout rules 
 
 ### The public cover page
 
-Redesigned on 2026-09-24 on the pattern of the Signals and Systems cover
-(`~/Documents/GitHub/signals-and-systems/web/index.html`); the two share the layout and differ in
-their figure and their text. The styles are inline in `web/index.html`, with no web
-font and no stylesheet request (`site.css` and the old scope, `scope.js`, were removed). The page is
-dark only: ground `#070C13`, ink `#E6E2D9`, hairlines in ink at 13% and 28%, coral `#E09A6A` for the
-nav dots and the `+` on the figure label, and the dark-theme signal tints for the traces. The cover is
-the one place where the rule against hero numbers does not apply; it has no gradient text, no glass
-and no neon.
+The cover (`web/index.html`) follows the sibling courses' cover; they share the layout and differ in
+their figure and their text. The styles are inline, with no web font and no stylesheet request. The
+page is dark only: ground `#070C13`, ink `#E6E2D9`, hairlines in ink at 13% and 28%, coral `#E09A6A`
+for the nav dot and the `+` on the figure label, and the dark-theme signal tints for the traces. The
+cover is the one place where the rule against hero numbers does not apply; it has no gradient text, no
+glass and no neon.
 
 **The frame.** The first 300vh is one pinned stage with four corner marks, like a viewfinder. It holds
-the course name and links to the modules and the documents; on the left the label `Figure 1 ·
-section 2.4`, a large serif title whose second line is italic, one caption sentence, `Open the course`
-and `Download the PDFs`; on the right Figure 1, frameless, with a `+` label naming the trace and its
-reading; a vertical label on the right edge; and at the foot the step counter, a timeline whose marks
-(Symbols, Channel, Error rate, Documents) scroll to their step, and a GitHub button linking the
-repository. The titles are "Digital *Communications.*", "Through *the noise.*" and "How often *it is
-wrong.*". On a phone the caption, the second link and the side label are hidden.
+the course name and a link to the modules; on the left the label `Figure 1 · modules 2 and 3`, a large
+serif title whose second line is italic, one caption, `Open the course` and `See the modules`; on the
+right Figure 1, frameless, with a `+` label naming the trace and its reading; a vertical label on the
+right edge; and at the foot the step counter, a timeline whose marks (Carrier, Fading, Diversity,
+Modules) scroll to their step, and a GitHub button linking the repository. The titles are "Wireless
+*Communications.*", "Into *the fade.*" and "More than *one path.*". On a phone the caption, the second
+link and the side label are hidden.
 
-After the frame: the four facts as large serif numerals, the seven modules as a two-column list, the
-three PDFs, and a footer with the copyright line and the GitHub button again.
+After the frame: three facts as large serif numerals, the six teaching modules as a two-column list
+(module 0 is named in the paragraph above it), and a footer with the copyright line and the GitHub
+button again. The course publishes no PDFs, so the cover has no document cards.
 
-**Figure 1** (`web/fig.js`) is section 2.4, the decision and its error, in three steps driven by the
-scroll position. Twelve bits leave as a Manchester waveform s(t) in cyan, drawn over a dashed trace
-of the whole word so the first frame is already a full figure (three bits are sent when the page
-opens, the rest follow the scroll); the channel adds white
-Gaussian noise and the received r(t), in green, roughens as Eb/N0 falls from 16 dB to 4 dB; then
-Pb = Q(√(2Eb/N0)) for antipodal signalling is drawn in red on a log axis, with the operating point
-moving from 4 dB (1.25 × 10⁻²) to 10 dB (3.87 × 10⁻⁶). The noise is one seeded Gaussian realisation,
-drawn with a standard deviation of 0.55/√(Eb/N0) of the pulse height: proportional to the true one,
-scaled for the eye. The figure moves only when the reader scrolls, so it needs no reduced-motion
-branch.
+**Figure 1** (`web/fig.js`) is a fading link and its cure, in three steps driven by the scroll
+position. The carrier s(t) = cos 2πf_c t leaves in cyan with its constant envelope dashed, drawn over a
+dashed trace of the whole window (a quarter is sent when the page opens, the rest follows the scroll).
+The channel is a line-of-sight path plus a sum of 16 scattered paths with Doppler; the received r(t),
+in green, rides inside the amber envelope ±|h(t)| as the Rician factor K falls from 10 to 0 and the
+fades deepen. Then the received power is drawn in dB: one branch |h₁|² in amber, and the
+maximal-ratio combination Σ|h_m|² of M independent branches in green, with M rising from 1 to 4 and
+a dotted line at a tenth of one branch's mean power. The label gives the exact Rayleigh outage below
+that line, P(γ < γ̄/10) = 1 − e^(−0.1) Σ_{k<M} 0.1^k/k!: 9.5 % for one branch, 0.47 % for two,
+1.5 × 10⁻⁴ for three and 3.8 × 10⁻⁶ for four. The fading is one seeded realisation per branch, drawn
+for the eye; only the outage numbers are exact. The figure moves only when the reader scrolls, so it
+needs no reduced-motion branch.
 
-**The backdrop** (`web/backdrop.js`) is the Signals and Systems cover's own file, Radiant Shaders
-"Signal Decay" (MIT): ten waveform tracks that degrade by clipping, quantisation and noise along their
-length. It is animated, sits behind the left of the stage at 22% opacity and fades out towards the
-figure; under reduced motion it draws one still frame. It replaced the spring-coupled grid on
-2026-09-25 so the two covers read the same.
+**The backdrop** (`web/backdrop.js`) is the sibling covers' own file, Radiant Shaders "Signal Decay"
+(MIT, notice in the file header): ten waveform tracks that degrade by clipping, quantisation and
+noise along their length. It is animated, sits behind the left of the stage at 22% opacity and fades
+out towards the figure; under reduced motion it draws one still frame.
 
 **The facts row** is written by hand, one `data-fact` attribute per number. `web/sitecheck.js` counts
-the same four things in the published artifact (modules, scenes, scenes whose id matches `-lab-x`,
-practice questions) and fails when a number on the cover disagrees.
-
-**The document images** are the real PDFs: each card shows page 1 and one inside page behind it
-(lecture notes page 22, workbook page 6, formula reference page 3), rendered with
-`pdftoppm -r 72 -jpeg -jpegopt quality=80 -singlefile -f N -l N` into
-`web/img/{ln,wb,fr}_{cover,page}.jpg`. Re-render them when those pages change.
-
-The backdrop is `web/grid.js` (Radiant Shaders, "Kinetic Grid", MIT; see `THIRD_PARTY_NOTICES.md`),
-inside the pinned frame, blended with `screen` at opacity .5 and masked to the left third so it never
-runs through the figure. It does not take pointer input on this page.
+the same three things in the published artifact (modules other than module 0, scenes, scenes whose
+id matches `-lab-x`) and fails when a number on the cover disagrees.
 
 ## Typography
 

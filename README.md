@@ -66,7 +66,12 @@ carry the figures and the formulas students use and show no derivations.
 ## How students use it
 
 Students open the course at its site address and work there. Reading progress is kept in the reader's
-own browser and is not sent anywhere. The site has no sign-in, and the artifact sends nothing.
+own browser and is not sent anywhere. The site has no sign-in. Its cover page counts visits and
+clicks on its links with GoatCounter, which sets no cookies and stores no personal data; the
+artifact sends nothing.
+
+The artifact is built as the instructor copy. The published site carries the student one: the site
+build removes the instructor material from the file itself, so it cannot be revealed in a browser.
 
 Press `?` inside the artifact for the keyboard shortcuts.
 
@@ -77,6 +82,7 @@ build/     the artifact: sources in build/src/, the build script, and the browse
 slides/    the slide sources, build scripts and the converter to Claude Slides
 verify/    Python scripts that recompute every numerical result independently
 demos/     short Python demos run in class
+web/       the public site and the script that assembles it
 docs/      the course plan and the artifact design record
 dist/      generated output; never edited by hand
 assets/    the course icon
@@ -94,13 +100,16 @@ installed and nothing is fetched from the network.
 
 ```bash
 cd build && node build.js                              # the artifact
+node web/build-site.js                                 # the public site, in site/
 ```
 
 The artifact build is byte-reproducible. If a rebuild from unchanged sources changes the output, that
 difference needs to be explained before anything ships.
 
-The site is hosted on Vercel as static files: `vercel.json` serves `dist/` and opens the artifact at the
-root address.
+The site is hosted on Vercel as static files. On each deploy `vercel.json` runs `node web/build-site.js`,
+which rebuilds the artifact, removes the instructor material from the published copy, and assembles the
+cover page and the artifact in `site/`. After a site build, `cd build && node pw.js ../web/sitecheck.js`
+walks the published artifact and checks the cover's figure, links and facts.
 
 The numerical checks and the demos use a local Python environment:
 

@@ -1,15 +1,12 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "",
-  "outputDirectory": "dist",
+  "buildCommand": "node web/build-site.js",
+  "outputDirectory": "site",
   "installCommand": "echo \"no dependencies\"",
   "framework": null,
   "git": {
     "deploymentEnabled": { "main": true, "**": false }
   },
-  "rewrites": [
-    { "source": "/", "destination": "/Wireless_Communications.html" }
-  ],
   "headers": [
     {
       "source": "/(.*).html",

@@ -1,4 +1,4 @@
-# Only dist/ is served. The first entry must never leave this machine:
+# Only the site built by web/build-site.js is served. The first entry must never leave this machine:
 # source/ holds restricted reference material.
 source/
 .venv/
