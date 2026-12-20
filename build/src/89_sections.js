@@ -111,6 +111,13 @@ CONTENT.SECTIONS = {
         'm5-ex-async','m5-std','m5-ovsf','m5-ex-sf','m5-ex-sf-b','m5-grid','m5-fdma','m5-tdma','m5-gsm','m5-ex-gsm','m5-ofdma',
         'm5-aloha','m5-saloha','m5-ex-aloha','m5-csma','m5-compare','m5-real-ma','m5-lab-cd'] },
     { n:'5.3', title:'Summary',                                 ids:['m5-wrap','m5-quick','m5-synth'] }
+  ],
+  M6: [
+    { n:'6.0', title:'Opening', ids:['m6-open'] },
+    { n:'6.1', title:'The cellular concept', ids:['m6-why','m6-reuse','m6-cluster','m6-cluster-b','m6-ex-carriers','m6-cochannel','m6-sir','m6-ex-sir','m6-sir-n','m6-ex-minn','m6-ex-minn-b','m6-real','m6-sector','m6-ex-sector','m6-ex-sector-b','m6-split','m6-ex-split','m6-real-reuse','m6-lab-reuse'] },
+    { n:'6.2', title:'Handoff and trunking', ids:['m6-ho','m6-ho-margin','m6-ho-margin-b','m6-ho-shadow','m6-ho-guard','m6-ho-guard-b','m6-ex-ho','m6-trunk','m6-traffic','m6-ex-traffic','m6-blocking','m6-erlang-b','m6-erlang-b-b','m6-chart','m6-ex-channels','m6-ex-channels-b','m6-eff','m6-ex-pool','m6-real-trunk','m6-lab-erlang'] },
+    { n:'6.3', title:'Capacity, 4G, 5G and 6G', ids:['m6-cover','m6-cover-b','m6-ex-city','m6-ex-city-b','m6-limited','m6-project','m6-gens','m6-lte','m6-nr-aims','m6-bands','m6-ex-mmw','m6-ex-mmw-b','m6-beam','m6-beam-b','m6-steer','m6-mimo','m6-net','m6-6g','m6-real-5g','m6-lab-beam'] },
+    { n:'6.4', title:'Summary', ids:['m6-wrap','m6-quick','m6-synth'] }
   ]
 };
 
@@ -206,7 +213,8 @@ CONTENT.BOOK = {
   'm5-async':'13.4.3', 'm5-ex-async':'13.4.3, 14.2.3', 'm5-std':'14.2.3', 'm5-grid':'14.2', 'm5-fdma':'14.2.1',
   'm5-tdma':'14.2.2', 'm5-gsm':'14.2.2', 'm5-ex-gsm':'14.2', 'm5-ofdma':'14.2.1', 'm5-aloha':'14.3.1',
   'm5-saloha':'14.3.2', 'm5-ex-aloha':'14.3.2', 'm5-csma':'14.3.3', 'm5-compare':'14.2, 14.3', 'm5-real-ma':'14.2, 14.3',
-  'm5-lab-cd':'13.4.1, 13.4.2'
+  'm5-lab-cd':'13.4.1, 13.4.2',
+  'm6-why':'15.1', 'm6-reuse':'15.2', 'm6-cluster':'15.2', 'm6-cluster-b':'15.2', 'm6-cochannel':'15.3', 'm6-sir':'15.3.1', 'm6-ex-sir':'15.3.1', 'm6-sir-n':'15.3.1', 'm6-ex-minn':'15.3.1', 'm6-ex-minn-b':'15.3.1', 'm6-real':'15.3', 'm6-sector':'15.4', 'm6-ex-sector':'15.4', 'm6-ex-sector-b':'15.4', 'm6-split':'15.1', 'm6-ex-split':'15.1', 'm6-real-reuse':'15.2', 'm6-lab-reuse':'15.2, 15.3.1', 'm6-ho':'1.2.2, 15.1', 'm6-cover':'2.3, 2.5.1', 'm6-cover-b':'2.3, 2.5.1', 'm6-limited':'15.1', 'm6-ex-city-b':'15.1', 'm6-gens':'1.1.3', 'm6-ex-mmw':'2.3', 'm6-ex-mmw-b':'7.3.1', 'm6-beam':'10.9', 'm6-steer':'10.9', 'm6-mimo':'14.9', 'm6-lab-beam':'10.9'
 };
 
 /* ---- derivation --------------------------------------------------------
