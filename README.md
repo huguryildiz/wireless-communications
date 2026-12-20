@@ -195,7 +195,7 @@ The repository separates original course content from original software.
 - **Generated HTML files** combine both, plus third-party components, and each part keeps its own
   license.
 
-KaTeX and the TED University logo keep their own terms; see `THIRD_PARTY_NOTICES.md`. Material in
+KaTeX, the backdrop shader on the public page and the TED University logo keep their own terms; see `THIRD_PARTY_NOTICES.md`. Material in
 `source/` is third-party and is covered by neither project license.
 
 Suggested attribution:

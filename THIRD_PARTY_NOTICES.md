@@ -10,6 +10,16 @@ Copyright (c) 2013–2020 Khan Academy and other contributors.
 
 The MIT license text is included in `LICENSE` and applies to this component under its original copyright notice.
 
+## Radiant Shaders, “Signal Decay”
+
+The hero background of the public page, `web/backdrop.js`, is the upstream shader as adapted for the
+sibling course covers. What was changed is written at the top of that file.
+
+Copyright (c) Paul Bakaus
+
+Released under the MIT License. Source project:
+https://github.com/pbakaus/radiant
+
 ## TED University logo
 
 `slides/src/tedu-logo.png` is the logo of TED University. It is used on the deck covers and is not licensed by this repository.
