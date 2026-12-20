@@ -159,6 +159,11 @@ T. S. Rappaport, *Wireless Communications: Principles and Practice*, Chapter 3. 
 from other universities was read for coverage only. No textbook or reference text, table or figure is
 quoted, reproduced or redistributed.
 
+**Reference textbooks**
+
+- A. Goldsmith, *Wireless Communications*. Cambridge, UK: Cambridge University Press, 2005.
+- T. S. Rappaport, *Wireless Communications: Principles and Practice*, 2nd ed. Upper Saddle River, NJ: Prentice Hall, 2002.
+
 ## Citing
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25451615.svg)](https://doi.org/10.5281/zenodo.25451615)
