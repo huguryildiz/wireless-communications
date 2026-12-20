@@ -7,8 +7,8 @@
 <h1 align="center">Wireless Communications</h1>
 
 <p align="center">
-  <strong>Interactive Lecture Artifact and Slides</strong><br>
-  <sub>An interactive deck and a set of lecture slides for EE 414 Wireless Communications, a senior undergraduate elective in electrical engineering at TED University.</sub>
+  <strong>Interactive Lecture Artifact</strong><br>
+  <sub>An interactive deck and a set of lecture slides for the senior undergraduate wireless communications course I teach to electrical engineering students.</sub>
 </p>
 
 <p align="center">
@@ -16,24 +16,40 @@
   <img src="https://img.shields.io/badge/KaTeX-0b1220?style=for-the-badge&logo=latex&logoColor=4FBECE" alt="KaTeX">
   <img src="https://img.shields.io/badge/NumPy_%C2%B7_SciPy-0b1220?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy and SciPy">
   <img src="https://img.shields.io/badge/Playwright-0b1220?style=for-the-badge&logo=playwright&logoColor=45BA4B" alt="Playwright">
-  <a href="https://wireless-communications.huguryildiz.com/"><img src="https://img.shields.io/badge/wireless--communications.huguryildiz.com-0b1220?style=for-the-badge&logo=vercel&logoColor=white" alt="Live"></a>
+  <a href="https://wireless-communications.huguryildiz.com/"><img src="https://img.shields.io/badge/wireless--communications.huguryildiz.com-0b1220?style=for-the-badge&logo=vercel&logoColor=white" alt="Live site"></a>
 </p>
+
+<h3 align="center">
+  <a href="#what-this-is">Overview</a>
+  &nbsp;·&nbsp;
+  <a href="#topics">Topics</a>
+  &nbsp;·&nbsp;
+  <a href="#repository-layout">Architecture</a>
+  &nbsp;·&nbsp;
+  <a href="#building">Building</a>
+  &nbsp;·&nbsp;
+  <a href="#checks">Checks</a>
+</h3>
 
 ---
 
 ## What this is
 
-The course has two deliverables built from this repository.
+The course is taught from a single HTML document that works as both a lecture deck and a study
+guide. Each scene reveals one idea at a time, so a derivation can be followed step by step, whether
+it is projected in the lecture room or read alone before an exam. Every derivation is shown in full.
 
-- **The interactive artifact** is a single HTML document that works as both a lecture deck and a study guide. Each scene reveals one idea at a time, so a derivation can be followed step by step, whether it is projected in the lecture room or read alone before an exam. Every derivation is shown in full.
-- **The lecture slides** are six decks, one per chapter. They carry the figures and the formulas students use, and they show no derivations.
-
-The course runs from radio propagation and the link budget, through fading, diversity, equalization and OFDM, to spread spectrum, multiple access and cellular networks. Its one question is how a radio link keeps working when the channel fades, spreads the signal in time and is shared with other users.
+The course runs from radio propagation and the link budget, through fading, diversity, equalization
+and OFDM, to spread spectrum, multiple access and cellular networks. Its one question is how a radio
+link keeps working when the channel fades, spreads the signal in time and is shared with other users.
 
 Alongside the scenes, the artifact contains:
 
-- **Laboratories.** Each has controls for a link, a channel or a receiver. Moving one updates the plot and the numbers beside it, computed from the definitions at that moment.
-- **Laser pointer and whiteboard.** The Laser button steps the pointer through three states: off, a red dot, and a dot that leaves ink behind it. Pressing `W` opens a whiteboard over the page.
+- **Laboratories.** Each has controls for a link, a channel or a receiver; moving one updates the plot and the numbers beside it, computed from the definitions at that moment.
+- **Laser pointer and whiteboard.** The Laser button steps the pointer through three states — off, a red dot, and a dot that leaves ink behind it. Pressing `A` draws on the slide, and pressing `W` opens a whiteboard over the page.
+
+The same course also has six lecture slide decks, one per chapter, built from `slides/`. The slides
+carry the figures and the formulas students use and show no derivations.
 
 ## Topics
 
@@ -47,11 +63,12 @@ Alongside the scenes, the artifact contains:
 | 5 | Spread spectrum and multiple access | Direct-sequence and frequency-hopping spread spectrum · processing gain · the RAKE receiver · CDMA, near-far and power control · FDMA, TDMA and OFDMA · ALOHA and CSMA |
 | 6 | Cellular systems and next-generation networks | The cellular concept and frequency reuse · co-channel interference · handoff and trunking · cell splitting and sectoring · capacity, 4G, 5G and 6G |
 
-The modules follow A. Goldsmith, *Wireless Communications* (Cambridge University Press), with section numbers taken from the March 2020 draft of its second edition. Trunking and handoff also follow T. S. Rappaport, *Wireless Communications: Principles and Practice*, Chapter 3. The weekly plan, with the formulas and the visual for each week, is in [`docs/course-plan.md`](docs/course-plan.md).
-
 ## How students use it
 
-Students open the course at its site address and work there. Reading progress is kept in the reader's own browser and is not sent anywhere. Press `?` inside the artifact for the keyboard shortcuts.
+Students open the course at its site address and work there. Reading progress is kept in the reader's
+own browser and is not sent anywhere. The site has no sign-in, and the artifact sends nothing.
+
+Press `?` inside the artifact for the keyboard shortcuts.
 
 ## Repository layout
 
@@ -66,28 +83,48 @@ assets/    the course icon
 source/    private reference material; not tracked and never redistributed
 ```
 
-`build/src/` is a set of numbered files concatenated in order. Content is data: scenes and laboratories are plain JavaScript objects, and one renderer and one plotting module draw them. Figures are drawn at render time, so they always follow the current light or dark theme.
+`build/src/` is a set of numbered files concatenated in order. Content is data: scenes and laboratories
+are plain JavaScript objects, and one renderer and one plotting module draw them. Figures are drawn at
+render time, so they always follow the current light or dark theme.
 
 ## Building
 
-Node.js is the only requirement for the artifact. KaTeX is vendored into the sources, so nothing is installed and nothing is fetched from the network.
+Node.js is the only requirement for the artifact. KaTeX is vendored into the sources, so nothing is
+installed and nothing is fetched from the network.
 
 ```bash
-cd build && node build.js
+cd build && node build.js                              # the artifact
 ```
+
+The artifact build is byte-reproducible. If a rebuild from unchanged sources changes the output, that
+difference needs to be explained before anything ships.
+
+The site is hosted on Vercel as static files: `vercel.json` serves `dist/` and opens the artifact at the
+root address.
 
 The numerical checks and the demos use a local Python environment:
 
 ```bash
 /opt/homebrew/bin/python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python verify/verify_scenes.py
 ```
 
-How to write and build a slide deck is in [`slides/README.md`](slides/README.md). The decks also need Google Chrome and poppler (`pdftoppm`, `pdftocairo`).
+How to write and build a slide deck is in [`slides/README.md`](slides/README.md). The decks also need
+Google Chrome and poppler (`pdftoppm`, `pdftocairo`).
 
 ## Checks
 
-Before a release, the sources pass a chain of checks. Browser checks render every scene and look for overflow, damaged mathematics and labels that collide with a drawn curve, and they drive every laboratory control in both themes. Python scripts recompute every number the course states. The browser checks run through `build/pw.js`, which locates the local Playwright install (set `PW_PATH` if it is elsewhere). A rebuild from unchanged sources leaves `dist/` byte for byte the same.
+Before a release, the sources pass a chain of checks. Browser checks render every scene and look for
+overflow, damaged mathematics and labels that collide with a drawn curve, and they drive every
+laboratory control in both themes. Python scripts in `verify/` recompute every number the course
+states. The browser checks run through `build/pw.js`, which locates the local Playwright install (set
+`PW_PATH` if it is elsewhere). Report the result a run actually printed, not a remembered one.
+
+## Reporting errors
+
+If you find a mistake in a scene, a figure or a slide, please open an issue on
+[GitHub Issues](https://github.com/huguryildiz/wireless-communications/issues). Say where it is (the
+scene title or the slide number), what is wrong, and, if it is a display problem, which browser and
+theme you used. A screenshot helps.
 
 ## Conventions
 
@@ -99,12 +136,34 @@ These are fixed for the whole course and stated in the artifact where a reader f
 
 ## Design
 
-The visual language, the colour roles of signals and the figure rules are in [`DESIGN.md`](DESIGN.md). The audience, purpose and constraints are in [`PRODUCT.md`](PRODUCT.md). The design is shared with the sibling courses [Communication Systems](https://github.com/huguryildiz/communication-systems), [Digital Communications](https://github.com/huguryildiz/digital-communications) and [Signals and Systems](https://github.com/huguryildiz/signals-and-systems).
+The visual language, the colour roles of signals and the figure rules are in [`DESIGN.md`](DESIGN.md).
+The audience, purpose and constraints are in [`PRODUCT.md`](PRODUCT.md). The weekly plan, with the
+formulas and the visual for each week, is in [`docs/course-plan.md`](docs/course-plan.md).
 
 ## Sources
 
-The content is written in the course's own words, with the textbook as the authority for section numbers, notation and scope. Public lecture material from other universities was read for coverage only. No textbook or reference text, table or figure is quoted, reproduced or redistributed.
+The course has no lecture notes of its own. The content is written in the course's own words, with
+A. Goldsmith, *Wireless Communications*, as the authority for section numbers, notation and scope;
+section numbers follow the March 2020 draft of its second edition. Trunking and handoff also follow
+T. S. Rappaport, *Wireless Communications: Principles and Practice*, Chapter 3. Public lecture material
+from other universities was read for coverage only. No textbook or reference text, table or figure is
+quoted, reproduced or redistributed.
 
-## Licence
+## License
 
-The scripts are under the MIT License ([`LICENSE`](LICENSE)). The course content is under CC BY-NC-SA 4.0 ([`LICENSE-CONTENT`](LICENSE-CONTENT)). Third-party components are listed in [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
+The repository separates original course content from original software.
+
+- **Course content** (scenes, laboratories, worked examples, slides, figures and the authored material
+  in the generated files) is licensed under
+  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). See `LICENSE-CONTENT`.
+- **Software** (the build pipeline, renderer, plotting code, checks, slide pipeline and demos) is
+  licensed under the MIT License. See `LICENSE`.
+- **Generated HTML files** combine both, plus third-party components, and each part keeps its own
+  license.
+
+KaTeX and the TED University logo keep their own terms; see `THIRD_PARTY_NOTICES.md`. Material in
+`source/` is third-party and is covered by neither project license.
+
+Suggested attribution:
+
+> Hüseyin Uğur Yıldız, *Wireless Communications*, https://huguryildiz.com/
