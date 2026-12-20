@@ -13,7 +13,7 @@
    end-of-chapter problems of Goldsmith, Wireless Communications (2005),
    Chapters 13 and 14, or are new variants where no problem fits. Every
    statement is written anew and every number set is new; `src` names the
-   problem the shape follows and renders only in the instructor edition.
+   problem the shape follows and renders only in the full (unpublished) copy.
    Every number a solution states is re-derived by an independent route in
    verify/drills_m5.py.
    ========================================================================== */

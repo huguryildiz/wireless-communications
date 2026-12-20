@@ -13,7 +13,7 @@
    budget, or are new variants of them where the textbook has no matching
    problem (the handoff margin, guard channels and sectors). Every statement
    is written anew and every number set is new; `src` names the problem the
-   shape follows and renders only in the instructor edition. Every number a
+   shape follows and renders only in the full (unpublished) copy. Every number a
    solution states is re-derived by an independent route in
    verify/drills_m6.py.
    ========================================================================== */

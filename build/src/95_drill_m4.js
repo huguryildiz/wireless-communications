@@ -11,7 +11,7 @@
    Communications (2005), Chapters 11 and 12, or are new variants of them
    where the textbook has no matching problem (the LTE and NR questions).
    Every statement is written anew and every number set is new; `src` names
-   the problem the shape follows and renders only in the instructor edition.
+   the problem the shape follows and renders only in the full (unpublished) copy.
    Every number a solution states is re-derived by an independent route in
    verify/drills_m4.py.
    ========================================================================== */

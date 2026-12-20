@@ -12,7 +12,7 @@
    end-of-chapter problems of Goldsmith, Wireless Communications (2005),
    Chapter 3. Every statement is written anew and every number set is new;
    `src` names the problem the shape follows and renders only in the
-   instructor edition. Every number a solution states is re-derived by an
+   full (unpublished) copy. Every number a solution states is re-derived by an
    independent route in verify/drills_m2.py.
    ========================================================================== */
 (function(){
