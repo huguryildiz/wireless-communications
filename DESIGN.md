@@ -228,10 +228,11 @@ that line, P(γ < γ̄/10) = 1 − e^(−0.1) Σ_{k<M} 0.1^k/k!: 9.5 % for one b
 for the eye; only the outage numbers are exact. The figure moves only when the reader scrolls, so it
 needs no reduced-motion branch.
 
-**The backdrop** (`web/backdrop.js`) is the sibling covers' own file, Radiant Shaders "Signal Decay"
-(MIT, notice in the file header): ten waveform tracks that degrade by clipping, quantisation and
-noise along their length. It is animated, sits behind the left of the stage at 22% opacity and fades
-out towards the figure; under reduced motion it draws one still frame.
+**The backdrop** (`web/backdrop.js`) is Radiant Shaders "Pendulum Wave" (MIT; see
+`THIRD_PARTY_NOTICES.md`): a row of pendulums of slightly different lengths that drift in and out of
+phase, like the paths of a fading channel. Each sibling cover has its own backdrop, chosen for its
+course. It is animated, sits behind the left of the stage at 22% opacity and fades out towards the
+figure; under reduced motion it draws one still frame.
 
 **The facts row** is written by hand, one `data-fact` attribute per number. `web/sitecheck.js` counts
 the same three things in the published artifact (modules other than module 0, scenes, scenes whose
