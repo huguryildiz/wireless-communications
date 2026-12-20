@@ -33,10 +33,10 @@ something is wrong.
 
 ## The gate chain
 
-**In this course's first version** there are no lecture notes, practice questions, code pages or
-public site, and no `verify/` or `tools/` folder yet. The lines below that name `notes/`, drills,
-`verify_ber.py`, PDFs, `site/` or Pyodide apply once those parts are added. Until then the chain is
-`qa.js`, `labtest.js`, `textclash.js`, `mathscan.js`, `labwalk.js`, `seccheck.js` and `mcheck.js`.
+**In this course's first version** there are no lecture notes or `tools/` folder yet.
+The lines below that name `notes/`, `verify_ber.py`, `rule_check.py`, PDFs or Pyodide apply once those
+parts are added. Until then the chain is `qa.js`, `labtest.js`, `textclash.js`, `mathscan.js`,
+`labwalk.js`, `seccheck.js`, `mcheck.js`, `verify_scenes.py` and `verify_drills.py`.
 
 Routine edits (styling, wording, a single figure) need only a rebuild and a screenshot. Run the full
 chain before a release, after a change to mathematics or laboratory logic, or when the owner asks.

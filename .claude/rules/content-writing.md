@@ -112,6 +112,12 @@ decides for. See `figures-and-math.md` and `DESIGN.md` for where these tokens li
   keeps the problem's shape and nothing else: the statement is rewritten in the course's wording and
   every number is new. `src` names the problem (`'Madhow P6.28'`) and renders only in the instructor
   edition. The plan is `.claude/plans/2026-09-24-madhow-question-transfer.md`.
+- In this course there are no examination papers to take shapes from. A practice question's shape
+  comes from an end-of-chapter problem of Goldsmith (2005) or Rappaport, or it is a new variant of
+  one; the statement is written anew and every number is new, and `src` names the problem
+  (`'Goldsmith P2.18'`). Each chapter carries twenty questions, five types of four, with no point
+  weights; a chapter grows toward thirty only when a new question adds a skill or a mistake the
+  twenty do not. Every number a solution prints has a line in `verify/drills_m<N>.py`.
 - A slide may ask for a prediction with `note.ask` choices (one per teaching slide, in the card headed
   **Given**), and a module closes before its summary with one quick-check slide of six short
   predictions in a 3×2 grid. A prediction needs no paper calculation, gives its reason in one sentence,

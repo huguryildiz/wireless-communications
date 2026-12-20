@@ -15,7 +15,7 @@ The first version holds two parts:
 - **Scenes.** The six chapters, plus a short opening module. Their content comes from this course's own slide decks.
 - **Laboratories.** About one for each week, built from the Python demos in `demos/`.
 
-These parts are left for later versions: practice questions, in-browser Python code pages, lecture notes and PDF editions, and the public site. The engine already supports them, so adding them later needs no change to the design.
+Each chapter closes with a practice-question scene (`m<N>-drill`) after its summary. These parts are left for later versions: lecture notes and PDF editions, and the public site. The engine already supports them, so adding them later needs no change to the design.
 
 ## Teaching rules
 
