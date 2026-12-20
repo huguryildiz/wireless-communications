@@ -31,3 +31,5 @@ slides/src/ch*/tex_all.json
 shots/
 shots-m/
 TODO.md
+.vercel
+.env*

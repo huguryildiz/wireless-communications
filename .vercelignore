@@ -1,0 +1,11 @@
+# Only dist/ is served. The first entry must never leave this machine:
+# source/ holds restricted reference material.
+source/
+.venv/
+.claude/
+shots/
+shots-m/
+slides/out/
+slides/pdf/
+textclash.json
+*.tmp
