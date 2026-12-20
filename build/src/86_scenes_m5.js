@@ -813,6 +813,15 @@ gallery({ id:'m5-real-ss', nav:'Spread spectrum around us', title:'Spread spectr
   {t:'lab', id:'SS'}
 ]},
 
+{ id:'m5-code-ss', module:'M5', nav:'Code · Spreading', title:'Spreading in code',
+  objective:'Compute the processing gain of four systems, a 31-chip code from a shift register and the error rate against a tone jammer.',
+  keywords:'code matlab python program run processing gain gps is-95 wcdma m-sequence shift register autocorrelation jammer error rate code length',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 5 · Spreading in code'},
+  {t:'title', text:'Spreading in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m5-code-ss')}
+]},
+
 /* ---------------------------------------------------------------- 5.2 ---- */
 SL({ id:'m5-sep', ey:EY2, title:'Same band, same time, different codes',
   obj:'State the idea of code division and count the codes of a Walsh set.',
@@ -1183,6 +1192,15 @@ gallery({ id:'m5-real-ma', nav:'Multiple access around us', title:'Multiple acce
   {t:'title', text:'Laboratory {lab} · CDMA with Several Users'},
   {t:'lede', text:'User 1 is the wanted user. The other users send at the same power and at the same time. Compare random codes, aligned Walsh codes and Walsh codes that are late by some chips.'},
   {t:'lab', id:'CD'}
+]},
+
+{ id:'m5-code-cd', module:'M5', nav:'Code · Multiple access', title:'Multiple access in code',
+  objective:'Compute the error rate of one user among K random-code users, two Walsh users aligned and late, and the users that fit with three kinds of code.',
+  keywords:'code matlab python program run cdma users random codes walsh orthogonal late chips asynchronous error rate capacity',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 5 · Multiple access in code'},
+  {t:'title', text:'Multiple access in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m5-code-cd')}
 ]},
 
 /* ---------------------------------------------------------------- 5.3 ---- */

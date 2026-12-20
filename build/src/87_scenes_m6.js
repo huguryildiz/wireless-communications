@@ -597,6 +597,15 @@ gallery({ id:'m6-real-reuse', nav:'Reuse plans around us', title:'Reuse plans ar
   {t:'title', text:'Laboratory {lab} · Reuse and SIR'},
   {t:'lede', text:'Move the cluster size and the exponent. The map shows the channel groups and the curve shows the SIR at the cell edge. Switch the sectors on to cut the interferers from six to two.'},
   {t:'lab', id:'RU'}
+]},
+
+{ id:'m6-code-reuse', module:'M6', nav:'Code · Reuse', title:'Reuse in code',
+  objective:'Compute the cell-edge SIR, the smallest allowed cluster size and the gain from sectors.',
+  keywords:'code matlab python program run reuse cluster size sir sectors carriers path loss exponent',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 6 · Reuse in code'},
+  {t:'title', text:'Reuse in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m6-code-reuse')}
 ]}
 
 );
@@ -1079,7 +1088,7 @@ SL({ id:'m6-ex-pool', ey:'Chapter 6 · Worked example', title:'Worked example: t
     def('Given', 'A cell has $30$ channels and a blocking target of $1\\ \\%$. It is either one pool, or three sectors of $10$ channels each, with no sharing.<div class="nsep"></div>Find the traffic of each design and the loss.'),
     [1, eq('Step 1 · One pool', 'A_{\\text{pool}}=A_{1\\%}(30)=20.337\\ \\text{E}',
       'This is the offered traffic from the chart or the table. The carried traffic is $0.99$ of it.')],
-    [1, eq('Step 2 · Three sectors', 'A_{\\text{sectors}}=3\\,A_{1\\%}(10)=3\\times4.46122=13.384\\ \\text{E}',
+    [1, eq('Step 2 · Three sectors', 'A_{\\text{sectors}}=3\\,A_{1\\%}(10)=3\\times4.46118=13.384\\ \\text{E}',
       'Each sector must meet the target alone, and the traffic of the sectors adds.')],
     [2, eq('Step 3 · The loss', '1-\\frac{13.384}{20.337}=0.342\\;\\Rightarrow\\;34.2\\ \\%\\ \\ (20.337-13.384\\approx6.95\\ \\text{E})',
       'The carried traffic is $0.99$ of each offered value, so the loss is the same $34.2\\ \\%$. Sectoring raises the signal-to-interference ratio, as Chapter 6 showed, but it splits the pool.')],
@@ -1109,6 +1118,15 @@ gallery({ id:'m6-real-trunk', nav:'Handoff and trunking around us', title:'Hando
   {t:'title', text:'Laboratory {lab} · Erlang B and Trunking'},
   {t:'lede', text:'Move the number of channels $C$ of one sector and the total traffic $A$ of the three sectors. Each sector offers $A/3$ to its own $C$ channels. The same traffic on one pool of $3C$ channels blocks far less.'},
   {t:'lab', id:'EB'}
+]},
+
+{ id:'m6-code-erlang', module:'M6', nav:'Code · Trunking', title:'Trunking in code',
+  objective:'Build the Erlang B recursion, size a channel group for a blocking target and compare one pool with three sectors.',
+  keywords:'code matlab python program run erlang b recursion blocking channels traffic pool sectors trunking efficiency',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 6 · Trunking in code'},
+  {t:'title', text:'Trunking in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m6-code-erlang')}
 ]}
 
 );
@@ -1582,6 +1600,15 @@ gallery({ id:'m6-real-5g', nav:'5G around us', title:'5G around us', eyebrow:EY3
   {t:'title', text:'Laboratory {lab} · Beamforming with an Antenna Line'},
   {t:'lede', text:'Move the number of elements and the steering angle. More elements give a narrower beam and a higher peak gain. A beam steered away from broadside is wider.'},
   {t:'lab', id:'BF'}
+]},
+
+{ id:'m6-code-beam', module:'M6', nav:'Code · Beamforming', title:'Beamforming in code',
+  objective:'Compare array gain with the millimetre-wave loss and find the width of a beam at broadside and when steered.',
+  keywords:'code matlab python program run beamforming array gain millimetre wave beam width half power steering antenna line',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 6 · Beamforming in code'},
+  {t:'title', text:'Beamforming in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m6-code-beam')}
 ]}
 
 );

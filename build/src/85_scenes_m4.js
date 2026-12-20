@@ -903,6 +903,15 @@ gallery({ id:'m4-real-eq', nav:'Equalization around us', title:'Equalization aro
   {t:'lab', id:'EQ'}
 ]},
 
+{ id:'m4-code-eq', module:'M4', nav:'Code · Equalization', title:'Equalization in code',
+  objective:'Compute the eye opening, the error rate with ISI, and the zero-forcing and MMSE equalizers.',
+  keywords:'code matlab python program run eye opening isi error rate q function zero forcing mmse equalizer noise gain taps',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 4 · Equalization in code'},
+  {t:'title', text:'Equalization in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m4-code-eq')}
+]},
+
 /* ---------------------------------------------------------------- 4.2 ---- */
 SL({ id:'m4-split', ey:EY2, title:'Split the band',
   obj:'Explain how $N$ narrow subcarriers each see a flat channel and a symbol time $N$ times longer.',
@@ -1305,6 +1314,15 @@ gallery({ id:'m4-real-ofdm', nav:'OFDM around us', title:'OFDM around us', eyebr
   {t:'title', text:'Laboratory {lab} · OFDM and the Cyclic Prefix'},
   {t:'lede', text:'Move the prefix and the delay of the last echo. When the prefix is at least as long as the echo, the points sit in four clusters, as small as the noise allows. The SNR is set at the transmitter, before the channel.'},
   {t:'lab', id:'OF'}
+]},
+
+{ id:'m4-code-ofdm', module:'M4', nav:'Code · OFDM', title:'OFDM in code',
+  objective:'Compute the Wi-Fi symbol and rate, the prefix and one-tap equalizer, and the prefix and Doppler of 5G NR.',
+  keywords:'code matlab python program run ofdm wi-fi rate cyclic prefix one tap equalizer fft 5g nr doppler leakage subcarrier spacing',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 4 · OFDM in code'},
+  {t:'title', text:'OFDM in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m4-code-ofdm')}
 ]},
 
 /* ---------------------------------------------------------------- 4.3 ---- */

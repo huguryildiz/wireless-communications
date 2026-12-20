@@ -93,30 +93,30 @@ CONTENT.SECTIONS = {
     { n:'4.1', title:'ISI and equalization',                    ids:[
         'm4-echo','m4-model','m4-sum','m4-floor','m4-rule','m4-ex-links','m4-ex-links-b','m4-eye','m4-eye-b',
         'm4-idea','m4-inverse','m4-zf','m4-zf-b','m4-nenh','m4-mmse','m4-mmse-b','m4-eye-after','m4-ber','m4-ber-b',
-        'm4-ex-snr','m4-ex-snr-b','m4-train','m4-ex-span','m4-real-eq','m4-lab-eq'] },
+        'm4-ex-snr','m4-ex-snr-b','m4-train','m4-ex-span','m4-real-eq','m4-lab-eq','m4-code-eq'] },
     { n:'4.2', title:'OFDM',                                    ids:[
         'm4-split','m4-split-b','m4-orth','m4-orth-b','m4-spacing','m4-ex-wifi','m4-ex-wifi-b','m4-chain','m4-dft','m4-fft',
         'm4-echo-ofdm','m4-cp','m4-cp-b','m4-cp-c','m4-onetap','m4-prefix-len','m4-ex-cp','m4-ex-cp-b','m4-pilots',
         'm4-papr','m4-papr-b','m4-cfo','m4-cfo-b','m4-lte-grid','m4-lte-num','m4-ex-lte','m4-nr','m4-nr-b','m4-ex-nr','m4-ex-nr-b',
-        'm4-real-ofdm','m4-lab-of'] },
+        'm4-real-ofdm','m4-lab-of','m4-code-ofdm'] },
     { n:'4.3', title:'Summary',                                 ids:['m4-wrap','m4-quick','m4-synth'] }
   ],
   M5: [
     { n:'5.0', title:'Opening',                                 ids:['m5-open'] },
     { n:'5.1', title:'Spread spectrum',                         ids:[
         'm5-what','m5-mult','m5-despread','m5-mseq','m5-gain','m5-jam','m5-jam-b','m5-ex-gain','m5-ex-gps','m5-ex-gps-b',
-        'm5-chips','m5-isi','m5-rake','m5-hop','m5-slowfast','m5-hopjam','m5-bt','m5-ex-bt','m5-dsfh','m5-real-ss','m5-lab-ss'] },
+        'm5-chips','m5-isi','m5-rake','m5-hop','m5-slowfast','m5-hopjam','m5-bt','m5-ex-bt','m5-dsfh','m5-real-ss','m5-lab-ss','m5-code-ss'] },
     { n:'5.2', title:'Multiple access',                         ids:[
         'm5-sep','m5-orth','m5-orth-b','m5-two','m5-offset','m5-random','m5-ber','m5-ex-cap','m5-nearfar','m5-pc','m5-async',
         'm5-ex-async','m5-std','m5-ovsf','m5-ex-sf','m5-ex-sf-b','m5-grid','m5-fdma','m5-tdma','m5-gsm','m5-ex-gsm','m5-ofdma',
-        'm5-aloha','m5-saloha','m5-ex-aloha','m5-csma','m5-compare','m5-real-ma','m5-lab-cd'] },
+        'm5-aloha','m5-saloha','m5-ex-aloha','m5-csma','m5-compare','m5-real-ma','m5-lab-cd','m5-code-cd'] },
     { n:'5.3', title:'Summary',                                 ids:['m5-wrap','m5-quick','m5-synth'] }
   ],
   M6: [
     { n:'6.0', title:'Opening', ids:['m6-open'] },
-    { n:'6.1', title:'The cellular concept', ids:['m6-why','m6-reuse','m6-cluster','m6-cluster-b','m6-ex-carriers','m6-cochannel','m6-sir','m6-ex-sir','m6-sir-n','m6-ex-minn','m6-ex-minn-b','m6-real','m6-sector','m6-ex-sector','m6-ex-sector-b','m6-split','m6-ex-split','m6-real-reuse','m6-lab-reuse'] },
-    { n:'6.2', title:'Handoff and trunking', ids:['m6-ho','m6-ho-margin','m6-ho-margin-b','m6-ho-shadow','m6-ho-guard','m6-ho-guard-b','m6-ex-ho','m6-trunk','m6-traffic','m6-ex-traffic','m6-blocking','m6-erlang-b','m6-erlang-b-b','m6-chart','m6-ex-channels','m6-ex-channels-b','m6-eff','m6-ex-pool','m6-real-trunk','m6-lab-erlang'] },
-    { n:'6.3', title:'Capacity, 4G, 5G and 6G', ids:['m6-cover','m6-cover-b','m6-ex-city','m6-ex-city-b','m6-limited','m6-project','m6-gens','m6-lte','m6-nr-aims','m6-bands','m6-ex-mmw','m6-ex-mmw-b','m6-beam','m6-beam-b','m6-steer','m6-mimo','m6-net','m6-6g','m6-real-5g','m6-lab-beam'] },
+    { n:'6.1', title:'The cellular concept', ids:['m6-why','m6-reuse','m6-cluster','m6-cluster-b','m6-ex-carriers','m6-cochannel','m6-sir','m6-ex-sir','m6-sir-n','m6-ex-minn','m6-ex-minn-b','m6-real','m6-sector','m6-ex-sector','m6-ex-sector-b','m6-split','m6-ex-split','m6-real-reuse','m6-lab-reuse','m6-code-reuse'] },
+    { n:'6.2', title:'Handoff and trunking', ids:['m6-ho','m6-ho-margin','m6-ho-margin-b','m6-ho-shadow','m6-ho-guard','m6-ho-guard-b','m6-ex-ho','m6-trunk','m6-traffic','m6-ex-traffic','m6-blocking','m6-erlang-b','m6-erlang-b-b','m6-chart','m6-ex-channels','m6-ex-channels-b','m6-eff','m6-ex-pool','m6-real-trunk','m6-lab-erlang','m6-code-erlang'] },
+    { n:'6.3', title:'Capacity, 4G, 5G and 6G', ids:['m6-cover','m6-cover-b','m6-ex-city','m6-ex-city-b','m6-limited','m6-project','m6-gens','m6-lte','m6-nr-aims','m6-bands','m6-ex-mmw','m6-ex-mmw-b','m6-beam','m6-beam-b','m6-steer','m6-mimo','m6-net','m6-6g','m6-real-5g','m6-lab-beam','m6-code-beam'] },
     { n:'6.4', title:'Summary', ids:['m6-wrap','m6-quick','m6-synth'] }
   ]
 };
