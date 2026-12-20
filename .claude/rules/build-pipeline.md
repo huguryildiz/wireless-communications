@@ -34,9 +34,11 @@ something is wrong.
 ## The gate chain
 
 **In this course's first version** there are no lecture notes or `tools/` folder yet.
-The lines below that name `notes/`, `verify_ber.py`, `rule_check.py`, PDFs or Pyodide apply once those
-parts are added. Until then the chain is `qa.js`, `labtest.js`, `textclash.js`, `mathscan.js`,
-`labwalk.js`, `seccheck.js`, `mcheck.js`, `verify_scenes.py` and `verify_drills.py`.
+The lines below that name `notes/`, `verify_ber.py`, `rule_check.py` or PDFs apply once those parts
+are added. Until then the chain is `qa.js`, `labtest.js`, `textclash.js`, `mathscan.js`,
+`labwalk.js`, `seccheck.js`, `mcheck.js`, `verify_scenes.py`, `verify_drills.py` and `code_check.py`.
+`code_check.py` runs every code-page program in both languages; the MATLAB half needs a local MATLAB
+and takes about ten minutes, and CI runs the Python half only.
 
 Routine edits (styling, wording, a single figure) need only a rebuild and a screenshot. Run the full
 chain before a release, after a change to mathematics or laboratory logic, or when the owner asks.
@@ -54,6 +56,7 @@ cd build && node pw.js labwalk.js            # PROBLEMS: none
 cd build && node pw.js seccheck.js           # PROBLEMS: none
 cd verify && ../.venv/bin/python verify_scenes.py   # N passed, 0 failed
 cd verify && ../.venv/bin/python verify_drills.py   # N passed, 0 failed
+.venv/bin/python verify/code_check.py               # N passed, 0 failed, 0 skipped
 cd verify && ../.venv/bin/python verify_ber.py      # N passed, 0 failed
 .venv/bin/python tools/rule_check.py "build/src/8[1-9]_scenes*.js" \
   "build/src/9[2-8]_drill_m*.js" "build/src/91_*.js" "build/src/70_labs.js" \

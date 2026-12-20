@@ -8,7 +8,7 @@ paths:
 
 # Student-facing content and fixed mathematics
 
-These rules apply to the artifact, notes, PDFs, practice questions, and instructor solutions. Run the relevant gates in `build-pipeline.md` before delivery. In the first version of this course's artifact (scenes and laboratories only), a teaching section closes gallery, laboratory; the code page that follows the laboratory in the sibling courses is added with the code pages.
+These rules apply to the artifact, notes, PDFs, practice questions, and instructor solutions. Run the relevant gates in `build-pipeline.md` before delivery. A teaching section with a laboratory closes gallery, laboratory, code page.
 
 ## Who this is for
 

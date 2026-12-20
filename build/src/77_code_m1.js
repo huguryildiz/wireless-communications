@@ -11,11 +11,130 @@
    it prints with `out`.
    ========================================================================== */
 const CODE_BANKS_M1 = {
+  'm1-code-budget': ['budget-noise', 'budget-snr', 'budget-wifi'],
   'm1-code-path':   ['path-fspl', 'path-radius', 'path-exponent'],
   'm1-code-shadow': ['shadow-edge', 'shadow-power', 'shadow-cover']
 };
 
 const CODE_M1 = {
+
+/* -------------------------------------------------------------- 1.2 ---- */
+'budget-noise': {
+  title:'Thermal noise and the noise floor',
+  what:'Thermal noise in a bandwidth $B$ has power $kTB$, with $k$ the Boltzmann constant and $T=290$ K the absolute temperature. The program prints $kT$ in dBm/Hz and the floor for four bandwidths, without and with a noise figure $NF=6$ dB.',
+  try:'Add $B=40$ MHz to the list. Predict the floor without $NF$.',
+  out:'kT = -174.0 dBm/Hz\nB =  0.2 MHz   kTB = -121.0 dBm   with NF = -115.0 dBm\nB =  1.0 MHz   kTB = -114.0 dBm   with NF = -108.0 dBm\nB = 10.0 MHz   kTB = -104.0 dBm   with NF =  -98.0 dBm\nB = 20.0 MHz   kTB = -101.0 dBm   with NF =  -95.0 dBm',
+  m:`% Thermal noise kTB in dBm, then the receiver noise figure NF added on top
+k = 1.381e-23;  T = 290;             % Boltzmann constant (J/K), temperature (K)
+N0 = 10*log10(k*T/1e-3);             % noise density (dBm/Hz)
+NF = 6;                              % receiver noise figure (dB)
+fprintf('kT = %.1f dBm/Hz\\n', N0)
+for B = [0.2e6 1e6 10e6 20e6]        % bandwidths (Hz)
+    N = N0 + 10*log10(B);            % thermal noise floor (dBm)
+    fprintf('B = %4.1f MHz   kTB = %6.1f dBm   with NF = %6.1f dBm\\n', B/1e6, N, N + NF)
+end
+
+B = logspace(4, 8, 200);             % 10 kHz to 100 MHz
+semilogx(B, N0 + 10*log10(B), B, N0 + 10*log10(B) + NF, 'LineWidth', 1.5)
+legend('thermal', sprintf('NF = %g dB', NF)), grid on
+xlabel('B (Hz)'), ylabel('N (dBm)')`,
+  py:`import numpy as np
+import matplotlib.pyplot as plt
+
+# Thermal noise kTB in dBm, then the receiver noise figure NF added on top
+k, T = 1.381e-23, 290                # Boltzmann constant (J/K), temperature (K)
+N0 = 10*np.log10(k*T/1e-3)           # noise density (dBm/Hz)
+NF = 6                               # receiver noise figure (dB)
+print(f'kT = {N0:.1f} dBm/Hz')
+for B in [0.2e6, 1e6, 10e6, 20e6]:   # bandwidths (Hz)
+    N = N0 + 10*np.log10(B)          # thermal noise floor (dBm)
+    print(f'B = {B/1e6:4.1f} MHz   kTB = {N:6.1f} dBm   with NF = {N + NF:6.1f} dBm')
+
+B = np.logspace(4, 8, 200)           # 10 kHz to 100 MHz
+plt.semilogx(B, N0 + 10*np.log10(B), linewidth=1.5, label='thermal')
+plt.semilogx(B, N0 + 10*np.log10(B) + NF, linewidth=1.5, label=f'NF = {NF} dB')
+plt.xlabel(r'$B$ (Hz)'); plt.ylabel(r'$N$ (dBm)'); plt.legend()
+plt.grid(True, which='both')
+plt.show()`},
+
+'budget-snr': {
+  title:'SNR and margin from a link budget',
+  what:'The received power $P_r=P_t+G_t+G_r-PL$ is the transmit power plus both antenna gains minus the path loss $PL$. The program prints the signal-to-noise ratio in $20$ MHz and the margin above $P_{\\min}=N+\\mathrm{SNR}_{\\min}$, the noise $N$ plus the least SNR that works.',
+  try:'Add a wall of $13$ dB to $PL$. Predict whether the margin stays positive.',
+  out:'Pr = -67.0 dBm   N = -101.0 dBm   SNR = 34.0 dB\nPmin = -85.0 dBm   margin = 18.0 dB',
+  m:`% Link budget P_r = P_t + G_t + G_r - PL, then SNR and margin at the receiver
+Pt = 20;  Gt = 10;  Gr = 3;  PL = 100;   % dBm, dBi, dBi, path loss (dB)
+N = -174 + 10*log10(20e6);           % thermal floor in 20 MHz (dBm)
+SNRmin = 16;                         % SNR the receiver needs (dB)
+Pr = Pt + Gt + Gr - PL;              % received power (dBm)
+Pmin = N + SNRmin;                   % sensitivity (dBm)
+fprintf('Pr = %.1f dBm   N = %.1f dBm   SNR = %.1f dB\\n', Pr, N, Pr - N)
+fprintf('Pmin = %.1f dBm   margin = %.1f dB\\n', Pmin, Pr - Pmin)
+
+L = linspace(80, 130, 200);          % path loss (dB)
+plot(L, Pt + Gt + Gr - L - Pmin, 'LineWidth', 1.5), hold on
+yline(0, '--'), hold off, grid on    % zero margin: the link fails beyond here
+xlabel('PL (dB)'), ylabel('margin (dB)')`,
+  py:`import numpy as np
+import matplotlib.pyplot as plt
+
+# Link budget P_r = P_t + G_t + G_r - PL, then SNR and margin at the receiver
+Pt, Gt, Gr, PL = 20, 10, 3, 100      # dBm, dBi, dBi, path loss (dB)
+N = -174 + 10*np.log10(20e6)         # thermal floor in 20 MHz (dBm)
+SNRmin = 16                          # SNR the receiver needs (dB)
+Pr = Pt + Gt + Gr - PL               # received power (dBm)
+Pmin = N + SNRmin                    # sensitivity (dBm)
+print(f'Pr = {Pr:.1f} dBm   N = {N:.1f} dBm   SNR = {Pr - N:.1f} dB')
+print(f'Pmin = {Pmin:.1f} dBm   margin = {Pr - Pmin:.1f} dB')
+
+L = np.linspace(80, 130, 200)        # path loss (dB)
+plt.plot(L, Pt + Gt + Gr - L - Pmin, linewidth=1.5)
+plt.axhline(0, linestyle='--')       # zero margin: the link fails beyond here
+plt.xlabel(r'$PL$ (dB)'); plt.ylabel('margin (dB)')
+plt.grid(True)
+plt.show()`},
+
+'budget-wifi': {
+  title:'A Wi-Fi link budget',
+  what:'A $2.4$ GHz router sends $20$ dBm with $2$ dBi to a laptop $30$ m away, behind two walls of $3.4$ dB each. The program prints the path loss, the received power $P_r$ and the margin above the sensitivity $-82$ dBm.',
+  try:'Set the number of walls to $4$. Predict the margin before you run it.',
+  out:'PL = 76.4 dB   Pr = -54.4 dBm   margin = 27.6 dB\nPr = 3.6e-06 mW',
+  m:`% A 2.4 GHz router and a laptop 30 m away, behind plasterboard walls
+lam = 3e8/2.4e9;                     % wavelength (m)
+Pt = 20;  Gt = 2;  Gr = 0;  Pmin = -82;   % dBm, dBi, dBi, sensitivity (dBm)
+d = 30;  walls = 2;  Lw = 3.4;       % distance (m), wall count, loss per wall (dB)
+PL = 20*log10(4*pi*d/lam) + walls*Lw;    % free space plus walls (dB)
+Pr = Pt + Gt + Gr - PL;              % received power (dBm)
+fprintf('PL = %.1f dB   Pr = %.1f dBm   margin = %.1f dB\\n', PL, Pr, Pr - Pmin)
+fprintf('Pr = %.1e mW\\n', 10^(Pr/10))
+
+dd = linspace(1, 100, 300);          % distance (m)
+for w = 0:walls
+    Pd = Pt + Gt + Gr - 20*log10(4*pi*dd/lam) - w*Lw;
+    plot(dd, Pd, 'LineWidth', 1.5, 'DisplayName', sprintf('walls = %d', w)), hold on
+end
+yline(Pmin, '--', 'HandleVisibility', 'off'), hold off, grid on, legend
+xlabel('d (m)'), ylabel('P_r (dBm)')`,
+  py:`import numpy as np
+import matplotlib.pyplot as plt
+
+# A 2.4 GHz router and a laptop 30 m away, behind plasterboard walls
+lam = 3e8 / 2.4e9                    # wavelength (m)
+Pt, Gt, Gr, Pmin = 20, 2, 0, -82     # dBm, dBi, dBi, sensitivity (dBm)
+d, walls, Lw = 30, 2, 3.4            # distance (m), wall count, loss per wall (dB)
+PL = 20*np.log10(4*np.pi*d/lam) + walls*Lw   # free space plus walls (dB)
+Pr = Pt + Gt + Gr - PL               # received power (dBm)
+print(f'PL = {PL:.1f} dB   Pr = {Pr:.1f} dBm   margin = {Pr - Pmin:.1f} dB')
+print(f'Pr = {10**(Pr/10):.1e} mW')
+
+dd = np.linspace(1, 100, 300)        # distance (m)
+for w in range(walls + 1):
+    Pd = Pt + Gt + Gr - 20*np.log10(4*np.pi*dd/lam) - w*Lw
+    plt.plot(dd, Pd, linewidth=1.5, label=f'walls = {w}')
+plt.axhline(Pmin, linestyle='--')    # sensitivity
+plt.xlabel(r'$d$ (m)'); plt.ylabel(r'$P_r$ (dBm)'); plt.legend()
+plt.grid(True)
+plt.show()`},
 
 /* -------------------------------------------------------------- 1.3 ---- */
 'path-fspl': {

@@ -45,7 +45,7 @@ CONTENT.SECTIONS = {
         'm1-hard','m1-link','m1-history','m1-gens','m1-spectrum','m1-terms'] },
     { n:'1.2', title:'Decibels, noise and the link budget',     ids:[
         'm1-db','m1-noise','m1-noise-b','m1-snr','m1-budget','m1-budget-b','m1-margin',
-        'm1-ex-wifi','m1-ex-wifi-b','m1-real-budget','m1-lab-budget'] },
+        'm1-ex-wifi','m1-ex-wifi-b','m1-real-budget','m1-lab-budget','m1-code-budget'] },
     { n:'1.3', title:'Path loss',                               ids:[
         'm1-scales','m1-mech','m1-friis','m1-friis-b','m1-freq','m1-ex-fspl',
         'm1-tworay','m1-tworay-b','m1-tworay-c','m1-logdist','m1-logdist-b','m1-exponents',

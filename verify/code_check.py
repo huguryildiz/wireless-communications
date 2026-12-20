@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Run every code entry that a figure offers (`fig.code`, build/src/7?_code_m*.js)
-in MATLAB and in Python, and compare what each prints with the entry's `out`.
+"""Run every program of the code pages (build/src/7?_code_m*.js) in MATLAB and in
+Python, and compare what each prints with the entry's `out`.
 
-Python needs NumPy and Matplotlib; the project venv has neither Matplotlib nor a
-need for it, so run this with an interpreter that has both, for example
-/usr/bin/python3 on this machine. MATLAB is found through $MATLAB or the usual
-macOS install path; if none is found, the MATLAB half is reported as SKIP."""
+Python runs with the interpreter that runs this script; it needs NumPy and
+Matplotlib, which the project venv has. MATLAB is found through $MATLAB or the
+usual macOS install path; if none is found, the MATLAB half is reported as SKIP."""
 import glob, json, os, subprocess, sys, tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))

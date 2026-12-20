@@ -35,3 +35,6 @@ jobs:
       - name: Numerical checks
         working-directory: verify
         run: python verify_scenes.py
+
+      - name: Code pages print what they state (Python; MATLAB is not on the runner)
+        run: python verify/code_check.py

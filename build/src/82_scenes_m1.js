@@ -982,6 +982,15 @@ REAL_BUDGET,
   {t:'lab', id:'LB'}
 ]},
 
+{ id:'m1-code-budget', module:'M1', nav:'Code · Link budget', title:'Link budget in code',
+  objective:'Compute the thermal noise floor, the SNR and margin of a link and a Wi-Fi link budget.',
+  keywords:'code matlab python program run link budget decibel dbm noise floor kTB noise figure snr sensitivity margin wifi',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 1 · Link budget in code'},
+  {t:'title', text:'Link Budget in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m1-code-budget')}
+]},
+
 /* ---------------------------------------------------------------- 1.3 ---- */
 { id:'m1-scales', module:'M1', nav:'Three effects on three scales', title:'Three effects on three scales',
   objective:'Separate path loss, shadowing and multipath fading by the distance over which each changes.',
