@@ -17,6 +17,7 @@
   <img src="https://img.shields.io/badge/NumPy_%C2%B7_SciPy-0b1220?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy and SciPy">
   <img src="https://img.shields.io/badge/Playwright-0b1220?style=for-the-badge&logo=playwright&logoColor=45BA4B" alt="Playwright">
   <a href="https://wireless-communications.huguryildiz.com/"><img src="https://img.shields.io/badge/wireless--communications.huguryildiz.com-0b1220?style=for-the-badge&logo=vercel&logoColor=white" alt="Live site"></a>
+  <a href="https://github.com/huguryildiz/wireless-communications/actions/workflows/checks.yml"><img src="https://img.shields.io/github/actions/workflow/status/huguryildiz/wireless-communications/checks.yml?branch=main&style=for-the-badge&label=checks" alt="Checks"></a>
 </p>
 
 <h3 align="center">
