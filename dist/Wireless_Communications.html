@@ -11863,15 +11863,15 @@ function figLinks(){
 /* the eye of a response c (symbol-spaced taps, decision tap D) with raised-cosine pulses; BPSK, no noise */
 function figEye(c, D, o){
   o = o || {};
-  const a = P.Axes(SZ(Object.assign({xr:[-1,1], yr:[-2.1,2.1], xlabel:'t/T_s', ylabel:'', xstep:0.5, xticksOverride:[-1,-0.5,0,0.5,1], yticksOverride:[-2,-1,0,1,2]}, o.ax || {})));
+  const X0 = 2, Y0 = 3, a = P.Axes(SZ(Object.assign({xr:[X0-1, X0+1], yr:[Y0-2.1, Y0+2.1], xlabel:'t/T_s', ylabel:'', xstep:0.5, xticksOverride:[X0-1, X0-0.5, X0, X0+0.5, X0+1], xtickfmt:v => String(v-X0), yticksOverride:[Y0-2, Y0-1, Y0, Y0+1, Y0+2], ytickfmt:v => String(v-Y0)}, o.ax || {})));
   const pulse = t => c.reduce((v, x, m) => v + x*rc(t-(m-D), 0.5), 0), g = rng(o.seed || 7), u = urand(o.seed || 7);
   const sc = o.scale || 1;
   for(let n=0;n<70;n++){ const A = []; for(let k=-5;k<=5;k++) A.push(u() < 0.5 ? -1 : 1);
     const f = t => A.reduce((v, x, i) => v + x*pulse(t-(i-5)), 0)*sc;
-    a.curve(f, {color:o.color || C.out, width:1.1, opacity:0.5, n:60}); }
-  a.hline(0, {color:C.muted, dash:'3 3', opacity:0.7}); a.vline(0, {color:C.muted, dash:'3 3', opacity:0.7});
+    a.curve(t => f(t-X0)+Y0, {color:o.color || C.out, width:1.1, opacity:0.5, n:60}); }
+  a.hline(Y0, {color:C.muted, dash:'3 3', opacity:0.7}); a.vline(X0, {color:C.muted, dash:'3 3', opacity:0.7});
   const op = eyeOf(c, D)*Math.abs(c[D])*sc;
-  if(op > 0 && o.mark !== false){ a.poly([[0.12, -op],[0.12, op]], {color:C.err, width:3}); }
+  if(op > 0 && o.mark !== false){ a.poly([[X0+0.12, Y0-op],[X0+0.12, Y0+op]], {color:C.err, width:3}); }
   return a.svg();
 }
 const figEyeBefore = () => figEye(HX, 1, {scale:1.0, ax:{h:250}});
@@ -12107,11 +12107,11 @@ function figPilots(){
 }
 /* 4.2 · probability that the peak-to-average power ratio exceeds a level */
 function figPapr(){
-  const a = P.Axes(SZ({xr:[2,14], yr:[-4.4,0], xlabel:'\\text{PAPR level}\\;(\\text{dB})', ylabel:'P', xstep:4, zeroAxes:false, yticksOverride:[-3,-2,-1], ytickfmt:()=>''}));
+  const a = P.Axes(SZ({xr:[2,14], yr:[-4.4,-0.03], xlabel:'\\text{PAPR level}\\;(\\text{dB})', ylabel:'P', xstep:4, zeroAxes:false, yticksOverride:[-3,-2,-1], ytickfmt:()=>''}));
   decTicks(a, 2.1, [-3,-2]); a.note(2.1, -0.7, '10^{-1}', {tex:true, color:C.muted, anchor:'start'});
   [[16,C.in],[64,C.out],[256,C.err]].forEach(([N, col]) => a.curve(d => { const p = 1 - Math.pow(1 - EXP(-lin(d)), N); return p < 4e-5 ? NaN : LOG(p); }, {color:col, width:2.6, n:400}));
   a.hline(-3, {color:C.muted, dash:'3 3', opacity:0.7});
-  [[16,C.in],[64,C.out],[256,C.err]].forEach(([N, col], i) => { a.poly([[11.1, -1.3-0.45*i],[11.8, -1.3-0.45*i]], {color:col, width:2.6}); a.note(12.0, -1.3-0.45*i, 'N='+N, {tex:true, color:col, anchor:'start', fs:12}); });
+  [[16,C.in],[64,C.out],[256,C.err]].forEach(([N, col], i) => { a.poly([[11.1, -1.1-0.75*i],[11.8, -1.1-0.75*i]], {color:col, width:2.6}); a.note(12.0, -1.1-0.75*i, 'N='+N, {tex:true, color:col, anchor:'start', fs:12}); });
   return a.svg();
 }
 /* 4.2 · the share of the signal that leaks into other subcarriers against the frequency offset */
@@ -12405,8 +12405,8 @@ SL({ id:'m4-eye-after', title:'The eye before and after', ey:EY1,
   obj:'Compare the eye of the example channel with no equalizer, after zero-forcing and after MMSE.',
   kw:'eye diagram before after equalizer zero forcing mmse opening 0.10 1.00 0.62 noise free',
   figs:[
-    [() => figEye(HX, 1, {ax:{h:175}, mark:false}), 'No equalizer: opening $0.10$.'],
-    [() => figEye(conv(EQ_ZF.g, HX), EQ_ZF.D, {ax:{h:175}, mark:false}), 'After zero-forcing: opening $1.00$.']],
+    [() => figEye(HX, 1, {ax:{h:215}, mark:false}), 'No equalizer: opening $0.10$.'],
+    [() => figEye(conv(EQ_ZF.g, HX), EQ_ZF.D, {ax:{h:215}, mark:false}), 'After zero-forcing: opening $1.00$.']],
   cards:[
     def('Opening, relative to the peak', 'The opening of a response $c$ is $\\max\\big(0,\\,1-\\sum_{k\\ne D}|c_k|/|c_D|\\big)$. It is a fraction of the decision tap, and $0$ means a closed eye.'),
     [1, eq('Three values', '\\text{none: }0.10,\\qquad\\text{ZF: }1.00,\\qquad\\text{MMSE (20 dB): }0.62',
