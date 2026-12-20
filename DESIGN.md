@@ -230,9 +230,9 @@ needs no reduced-motion branch.
 
 **The backdrop** (`web/backdrop.js`) is Radiant Shaders "Signal Decay" (MIT; see
 `THIRD_PARTY_NOTICES.md`): ten waveform tracks that degrade by clipping, quantisation and noise along
-their length. The communication courses and Signals and Systems share it; the other sibling covers
-have a backdrop of their own. It is animated, sits behind the left of the stage at 22% opacity and
-fades out towards the figure; under reduced motion it draws one still frame.
+their length. The three communication courses share it; the other sibling covers have a backdrop of
+their own. It is animated, sits behind the left of the stage at 22% opacity and fades out towards the
+figure; under reduced motion it draws one still frame.
 
 **The facts row** is written by hand, one `data-fact` attribute per number. `web/sitecheck.js` counts
 the same three things in the published artifact (modules other than module 0, scenes, scenes whose
