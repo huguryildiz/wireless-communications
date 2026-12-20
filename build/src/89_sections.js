@@ -49,11 +49,11 @@ CONTENT.SECTIONS = {
     { n:'1.3', title:'Path loss',                               ids:[
         'm1-scales','m1-mech','m1-friis','m1-friis-b','m1-freq','m1-ex-fspl',
         'm1-tworay','m1-tworay-b','m1-tworay-c','m1-logdist','m1-logdist-b','m1-exponents',
-        'm1-hata','m1-indoor','m1-ex-radius','m1-ex-radius-b','m1-real-path','m1-lab-path'] },
+        'm1-hata','m1-indoor','m1-ex-radius','m1-ex-radius-b','m1-real-path','m1-lab-path','m1-code-path'] },
     { n:'1.4', title:'Shadowing and coverage',                  ids:[
         'm1-scatter','m1-shadow','m1-shadow-b','m1-combined','m1-outage','m1-outage-b','m1-margin-tab',
         'm1-ex-edge','m1-ex-power','m1-ex-power-b','m1-cover','m1-cover-b','m1-cover-c','m1-ex-cover',
-        'm1-real-shadow','m1-lab-outage'] },
+        'm1-real-shadow','m1-lab-outage','m1-code-shadow'] },
     { n:'1.5', title:'Summary',                                 ids:['m1-chain','m1-quick','m1-synth'] }
   ],
 

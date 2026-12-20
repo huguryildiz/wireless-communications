@@ -1329,6 +1329,15 @@ REAL_PATH,
   {t:'lab', id:'PL'}
 ]},
 
+{ id:'m1-code-path', module:'M1', nav:'Code · Path loss', title:'Path loss in code',
+  objective:'Compute the free-space loss, the coverage radius of a cell and the effect of the path-loss exponent.',
+  keywords:'code matlab python program run path loss free space friis log distance exponent coverage radius',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 1 · Path loss in code'},
+  {t:'title', text:'Path Loss in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m1-code-path')}
+]},
+
 /* ---------------------------------------------------------------- 1.4 ---- */
 { id:'m1-scatter', module:'M1', nav:'Same distance, different power', title:'Same distance, different power',
   objective:'See that the received power at one distance varies from place to place around the path-loss line.',
@@ -1635,6 +1644,15 @@ REAL_SHADOW,
   {t:'title', text:'Laboratory {lab} · Outage and Coverage'},
   {t:'lede', text:'The bell is the received power at the cell edge. Move the margin and $\\sigma$ and watch the tail; the readout gives the coverage of the whole cell.'},
   {t:'lab', id:'OU'}
+]},
+
+{ id:'m1-code-shadow', module:'M1', nav:'Code · Shadowing', title:'Shadowing in code',
+  objective:'Compute the outage at the cell edge, the transmit power for a target reliability and the coverage of a whole cell.',
+  keywords:'code matlab python program run shadowing outage fade margin reliability transmit power cell coverage',
+  slide:true, steps:0, budget:'a code page: the program draws its own figure', blocks:[
+  {t:'eyebrow', text:'Chapter 1 · Shadowing in code'},
+  {t:'title', text:'Shadowing in Code'},
+  {t:'raw', html:()=>CODEBANK.page('m1-code-shadow')}
 ]},
 
 /* ---------------------------------------------------------------- 1.5 ---- */

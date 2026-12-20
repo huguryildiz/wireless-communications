@@ -35,5 +35,7 @@ TODO.md
 # --- Public site build (web/build-site.js) ---
 # Assembled from dist/ on every deploy; nothing in it is authored by hand.
 site/
+# web/pyodide.js keeps the fetched Python runtime here between builds.
+web/.cache/
 .vercel
 .env*

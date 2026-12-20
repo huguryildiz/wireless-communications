@@ -2,8 +2,8 @@
    web/build-site.js — assemble the public site in `site/`.
 
    The site is the cover page and the artifact. The course has no lecture
-   notes, workbook or PDFs, so nothing else is published, and it has no code
-   pages, so no Python runtime is fetched.
+   notes, workbook or PDFs, so nothing else is published. Its code pages run
+   Python in the browser, so the pinned Python runtime is fetched as well.
 
    The artifact is published with its instructor edition removed, not hidden.
    In the artifact the instructor material is separated from the student
@@ -276,9 +276,14 @@ for (const f of ['backdrop.js', 'fig.js'])
   copy(path.join(__dirname, f), f);
 copy(path.join(ROOT, 'assets', 'icon.svg'), 'icon.svg');
 
+/* The Python runtime for the code pages' Run button, fetched and checked
+   against pinned hashes by web/pyodide.js. */
+execFileSync(process.execPath, [path.join(__dirname, 'pyodide.js'), path.join(SITE, 'pyodide')],
+  { stdio: ['ignore', 'inherit', 'inherit'] });
+
 /* ------------------------------------------------------------ 6. last look */
 
-const published = fs.readdirSync(SITE, { recursive: true }).sort();
+const published = fs.readdirSync(SITE, { recursive: true }).filter(f => !f.startsWith('pyodide')).sort();
 const forbidden = published.filter(f => /instructor/i.test(f));
 if (forbidden.length) fail('instructor material reached the site: ' + forbidden.join(', '));
 
