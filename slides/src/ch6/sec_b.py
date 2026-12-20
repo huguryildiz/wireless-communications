@@ -151,7 +151,7 @@ def build():
     out.append(opener(2, EB2, 'Squeeze more users out of the same spectrum, and keep calls alive while people move.'))
 
     body = stage(fig_sector(), 'A <b>directional antenna</b> (three sectors of 120°) hears only the co-channel cells in front of it. In the ideal case the six interferers become <b>two</b>: the SIR rises by about <b>4.8 dB</b>.')
-    out.append(slide(EB2, 'Sectoring', body, aside=f'Learns: sectoring. Ideal case: six interferers become two (values.SECT_GAIN = {V.SECT_GAIN:.2f} dB); with real antenna patterns and exact distances the gain is a little smaller. Each sector gets a share of the cell channels, which costs trunking efficiency (Section 3). Rappaport Ch 3.5.'))
+    out.append(slide(EB2, 'Sectoring', body, aside=f'Learns: sectoring. Ideal case: six interferers become two (values.SECT_GAIN = {V.SECT_GAIN:.2f} dB); with real antenna patterns and exact distances the gain is a little smaller. Each sector gets a share of the cell channels, which costs trunking efficiency (Section 3). Rappaport Ch 3.7.2.'))
 
     stmt = 'Required SIR is 18 dB, n = 4. An operator wants to shrink the cluster from N = 7 to N = 4 by installing 120° sector antennas (ideal: two interferers).'
     qs = [('a', 'SIR for N = 4 without and with sectors', True), ('b', 'Does N = 4 now meet 18 dB?', True), ('c', 'Channels per cell compared with N = 7?', True)]
@@ -165,7 +165,7 @@ def build():
     body = ('<div class="stage">' + fig_split()
             + '<p class="lead f" style="margin-top:6px">A congested area is covered by smaller cells. <b>Half the radius</b> means <b>one quarter of the area</b>, so four times as many cells and four times the channels per area. Each new cell transmits <b>12 dB less</b> power (n = 4).</p>'
             + '<p class="ann f" style="margin-top:6px">Layers: <b>macro</b> cells (kilometres), <b>micro</b> (hundreds of metres), <b>pico</b> (tens of metres), <b>femto</b> (a home). 5G adds many small cells.</p></div>')
-    out.append(slide(EB2, 'Cell splitting', body, aside=f'Learns: cell splitting. The power drop keeps the same received power at the new cell edge: path loss at R/2 is lower by 10 n log 2 = {V.split_power_drop(4):.2f} dB for n = 4 ({V.split_power_drop(3):.2f} dB for n = 3) (values.split_power_drop). The window counts in the figure come from the drawing. Cell layers: orders of magnitude only. Rappaport Ch 3.6.', k=0.96))
+    out.append(slide(EB2, 'Cell splitting', body, aside=f'Learns: cell splitting. The power drop keeps the same received power at the new cell edge: path loss at R/2 is lower by 10 n log 2 = {V.split_power_drop(4):.2f} dB for n = 4 ({V.split_power_drop(3):.2f} dB for n = 3) (values.split_power_drop). The window counts in the figure come from the drawing. Cell layers: orders of magnitude only. Rappaport Ch 3.7.1.', k=0.96))
 
     stmt = 'A city of 1280 km² is covered by hexagonal cells of radius 1.6 km. Demand grows and the cells are split to radius 0.8 km.'
     qs = [('a', 'How many cells before and after?', True), ('b', 'How much less power does a new cell need (n = 4)?', True)]

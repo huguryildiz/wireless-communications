@@ -42,7 +42,7 @@ def draw(snr):
     y = curves[(state['mod'], state['ch'])]
     ber = np.interp(snr, db, y)
     ax.plot([snr], [max(ber, 1e-12)], 'ko', ms=10)
-    outage = 1 - np.exp(-10 ** (-(snr - 10) / 10)) if snr > 10 else 1.0           # threshold 10 dB, Rayleigh
+    outage = 1 - np.exp(-10 ** ((10 - snr) / 10))                                   # threshold 10 dB, Rayleigh: P(γ < γ_th) = 1 − e^(−γ_th/γ̄)
     ax.set_title(f'{state["mod"]}, {state["ch"]}: average SNR {snr:.0f} dB → BER {ber:.1e};  Rayleigh outage for a 10 dB threshold {outage*100:.2f} %')
     ax.set_xlabel('average SNR per bit (dB)'); ax.set_ylabel('bit error rate')
     ax.set_xlim(0, 40); ax.set_ylim(1e-6, 1); ax.grid(alpha=0.3, which='both')

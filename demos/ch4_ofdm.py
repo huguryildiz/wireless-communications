@@ -1,6 +1,6 @@
 """Chapter 4 demo: the cyclic prefix of an OFDM link.
 A 64-subcarrier QPSK OFDM link with an ideal one-tap equalizer sends 60 symbols through a channel with three paths: the direct path, an echo at the delay you choose (0.6 of the size) and a second echo at half that delay (0.3).
-Move the prefix length (in samples) and the delay of the last echo. When the prefix is shorter than the last echo the points smear; when it is longer they sit in four tight clusters.
+Move the prefix length (in samples) and the delay of the last echo. When the prefix is shorter than the last echo the points smear; when it is at least as long they sit in four tight clusters.
 The right-hand plot shows the echoes (red) and the prefix (gold bar). The title prints the error vector magnitude (EVM, lower is better).
 Run: python3 demos/ch4_ofdm.py   (needs numpy and matplotlib)
 Headless check: MPLBACKEND=Agg python3 demos/ch4_ofdm.py --save ofdm.png"""
@@ -36,10 +36,10 @@ def draw(_=None):
     pts, ref, h = points(ncp, delay, snr)
     evm = np.sqrt(np.mean(np.abs(pts - ref) ** 2))
     ax1.clear(); ax2.clear()
-    ax1.scatter(pts.real, pts.imag, s=6, alpha=0.4, color='C2' if ncp > delay else 'C3')
+    ax1.scatter(pts.real, pts.imag, s=6, alpha=0.4, color='C2' if ncp >= delay else 'C3')
     ax1.set_xlim(-2, 2); ax1.set_ylim(-2, 2); ax1.set_aspect('equal'); ax1.grid(alpha=0.3)
     ax1.set_xlabel('I'); ax1.set_ylabel('Q')
-    ax1.set_title(f'equalised points, EVM {evm:.2f}' + ('' if ncp > delay else '  (prefix not longer than the last echo)'))
+    ax1.set_title(f'equalised points, EVM {evm:.2f}' + ('' if ncp >= delay else '  (prefix shorter than the last echo)'))
     for k, v in enumerate(h):
         if abs(v) > 0: ax2.vlines(k, 0, abs(v), color='C3', lw=4)
     ax2.axvspan(0, ncp, ymin=0, ymax=0.08, color='goldenrod', alpha=0.9)

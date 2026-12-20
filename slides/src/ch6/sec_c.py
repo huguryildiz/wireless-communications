@@ -102,12 +102,12 @@ def build():
     out = []
     out.append(opener(3, EB3, 'More users than channels, and still almost every call goes through. Why, and when does it fail?'))
 
-    out.append(slide(EB3, 'Share the channels: trunking', stage(fig_users(), 'A cell has <b>far fewer channels than subscribers</b> because people rarely talk at once. Sharing the channels this way is <b>trunking</b>. The price is occasional <b>blocking</b>.'), aside='Learns: trunking. Picture: 100 users with 0.04 E each give 4 E on average (values.EX7 per-user traffic). Rappaport Ch 3.7; UBC lec15.'))
+    out.append(slide(EB3, 'Share the channels: trunking', stage(fig_users(), 'A cell has <b>far fewer channels than subscribers</b> because people rarely talk at once. Sharing the channels this way is <b>trunking</b>. The price is occasional <b>blocking</b>.'), aside='Learns: trunking. Picture: 100 users with 0.04 E each give 4 E on average (values.EX7 per-user traffic). Rappaport Ch 3.6; UBC lec15.'))
 
     body = ('<div class="stage">' + fig_erlang_line()
             + '<div class="f" style="display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:6px">' + M('A = \\lambda \\, H', 52)
             + '<p class="ann" style="margin:0"><b>λ</b> = call rate (calls per hour), <b>H</b> = mean holding time (hours). The unit of A is the <b>Erlang</b>: one Erlang keeps one channel busy all the time.</p></div></div>')
-    out.append(slide(EB3, 'Traffic in Erlangs', body, aside='Learns: A = lambda x H (Week 13). 10 calls/h x 3 min = 0.5 E. Erlang is dimensionless. Rappaport Ch 3.7; UBC lec15 (Au = lambda H).'))
+    out.append(slide(EB3, 'Traffic in Erlangs', body, aside='Learns: A = lambda x H (Week 13). 10 calls/h x 3 min = 0.5 E. Erlang is dimensionless. Rappaport Ch 3.6; UBC lec15 (Au = lambda H).'))
 
     stmt = f'In the busy hour each user makes {V.EX7["rate"]} calls per hour and a call lasts {V.EX7["hold_min"]:.0f} minutes. A district has {V.EX7["users"]} users.'
     qs = [('a', 'Traffic per user', True), ('b', 'Traffic of the district', True)]
@@ -118,7 +118,7 @@ def build():
     out.append(example(EB3, 'Traffic of a district', 'Example 7', 'EXAMPLE', stmt, qs, sol, cols=560, k=1.0))
     out[-1] = out[-1].replace('<aside>Example.</aside>', f'<aside>Example 7. values.EX7: 1.2 x (2/60) = 0.04 E; 500 x 0.04 = 20 E (asserted). The busy hour is the one-hour period with most traffic.</aside>')
 
-    out.append(slide(EB3, 'Blocking and grade of service', stage(fig_gos(), 'If all channels are busy, a new call is <b>blocked and cleared</b>: the user hangs up and tries later. The share of blocked calls is the <b>grade of service</b> (GOS). Cellular systems aim for about 1 to 2 %.'), aside=f'Learns: blocked calls cleared, offered, carried and blocked traffic. Numbers are Example 8: A = 20 E, C = {V.EX8["C"]}, B = {V.EX8["blk"]*100:.2f} %, carried {V.EX8["carried"]:.2f} E (values.EX8). Rappaport Ch 3.7.'))
+    out.append(slide(EB3, 'Blocking and grade of service', stage(fig_gos(), 'If all channels are busy, a new call is <b>blocked and cleared</b>: the user hangs up and tries later. The share of blocked calls is the <b>grade of service</b> (GOS). Cellular systems aim for about 1 to 2 %.'), aside=f'Learns: blocked calls cleared, offered, carried and blocked traffic. Numbers are Example 8: A = 20 E, C = {V.EX8["C"]}, B = {V.EX8["blk"]*100:.2f} %, carried {V.EX8["carried"]:.2f} E (values.EX8). Rappaport Ch 3.6.'))
 
     body = stage(fig_erlang(), 'The <b>Erlang B chart</b>: pick the traffic on the bottom, go up to the blocking you accept, and read how many channels you need. It assumes many users, random (Poisson) call arrivals and blocked calls cleared.')
     out.append(slide(EB3, 'The Erlang B chart', body, aside='Learns: reading Erlang B (Week 13: read from chart or table; the formula is not shown). Curves computed in values.erlang_b (recursion, cross-checked against the textbook sum and against standard table entries: 10 channels 4.46 E, 20 channels 12.03 E, 30 channels 20.34 E at 1 %). Assumptions: infinite sources, Poisson arrivals, exponential holding times, blocked calls cleared. UBC lec15.'))

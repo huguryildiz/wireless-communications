@@ -185,7 +185,7 @@ def build():
     body = ('<div class="stage">' + fig_cluster_ij()
             + '<div class="f" style="display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;margin-top:4px">' + M('N = i^2 + ij + j^2', 46)
             + '<p class="ann" style="margin:0">Count <b>i</b> cells along one line, turn 60°, count <b>j</b> cells: you land on the nearest cell with the <b>same channels</b>. Only some N exist: 1, 3, 4, 7, 9, 12, 13, 16, 19, …</p></div></div>')
-    out.append(slide(EB1, 'Cluster size N = i² + ij + j²', body, aside=f'Learns: the cluster-size formula (Week 12). Allowed N (values.ALLOWED): {V.ALLOWED[:10]}. (2, 1) gives 7, as drawn. Goldsmith Ch 15; Rappaport Ch 3.3.', k=0.97))
+    out.append(slide(EB1, 'Cluster size N = i² + ij + j²', body, aside=f'Learns: the cluster-size formula (Week 12). Allowed N (values.ALLOWED): {V.ALLOWED[:10]}. (2, 1) gives 7, as drawn. Goldsmith Ch 15; Rappaport Ch 3.2, Eq. (3.3).', k=0.97))
 
     stmt = f'A system has {V.CARRIERS} carriers (the GSM 900 band of Chapter 5). The carriers are split among the cells of a cluster.'
     qs = [('a', 'How many carriers does one cell get for N = 4, 7 and 12?', True), ('b', 'Which N gives the most capacity?', True)]

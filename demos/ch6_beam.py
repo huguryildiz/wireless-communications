@@ -18,6 +18,15 @@ def pattern(N, theta_deg, steer_deg):
     return af ** 2
 
 
+def half_power_width(p):
+    """Span between the first half-power angles either side of the main peak; None if the lobe reaches ±90 deg first."""
+    k = int(np.argmax(p)); lo = k; hi = k
+    while lo > 0 and p[lo] >= 0.5: lo -= 1                         # walk left until the pattern drops below one half
+    while hi < len(p) - 1 and p[hi] >= 0.5: hi += 1                # walk right the same way
+    if p[lo] >= 0.5 or p[hi] >= 0.5: return None                   # hit the horizon before falling to one half
+    return th[hi - 1] - th[lo + 1]                                 # last angles still at or above one half
+
+
 fig = plt.figure(figsize=(9, 7))
 ax = fig.add_axes([0.1, 0.25, 0.8, 0.68], projection='polar')
 ax.set_theta_zero_location('N'); ax.set_theta_direction(-1)
@@ -30,8 +39,9 @@ def draw(_=None):
     ax.plot(np.radians(th), np.sqrt(pattern(N, th, 0)), color='0.6', ls='--', label='broadside')
     p = pattern(N, th, st)
     ax.plot(np.radians(th), np.sqrt(p), color='C3', lw=3, label=f'steered to {st:.0f} deg')
-    inside = th[p >= 0.5]
-    ax.set_title(f'{N} antennas: half-power width {inside.max() - inside.min():.1f} deg, peak gain {10 * np.log10(N):.1f} dB', pad=14)
+    width = half_power_width(p)                                    # None when the main lobe reaches the horizon
+    wtxt = 'main lobe reaches the horizon, no half-power width' if width is None else f'half-power width {width:.1f} deg'
+    ax.set_title(f'{N} antennas: {wtxt}, peak gain {10 * np.log10(N):.1f} dB', pad=14)
     ax.legend(loc='lower left', bbox_to_anchor=(-0.1, -0.05))
     fig.canvas.draw_idle()
 
