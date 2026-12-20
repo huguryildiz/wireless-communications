@@ -1,45 +1,109 @@
-# EE 414 · Wireless Communications
+<!-- markdownlint-disable MD033 MD041 -->
 
-Lecture slides and an interactive learning artifact for EE 414 Wireless Communications, a senior undergraduate elective in electrical engineering at TED University.
+<p align="center">
+  <img src="assets/icon.svg" alt="Wireless Communications logo" width="120" height="120">
+</p>
 
-The course covers radio propagation, fading, diversity, equalization, OFDM, spread spectrum, multiple access, cellular systems, trunking and next-generation networks. It is taught with many figures and few formulas.
+<h1 align="center">Wireless Communications</h1>
 
-## Chapters
+<p align="center">
+  <strong>Interactive Lecture Artifact and Slides</strong><br>
+  <sub>An interactive deck and a set of lecture slides for EE 414 Wireless Communications, a senior undergraduate elective in electrical engineering at TED University.</sub>
+</p>
 
-| Ch. | Title | Weeks |
+<p align="center">
+  <img src="https://img.shields.io/badge/HTML_%C2%B7_JavaScript-0b1220?style=for-the-badge&logo=javascript&logoColor=F7DF1E" alt="HTML and JavaScript">
+  <img src="https://img.shields.io/badge/KaTeX-0b1220?style=for-the-badge&logo=latex&logoColor=4FBECE" alt="KaTeX">
+  <img src="https://img.shields.io/badge/NumPy_%C2%B7_SciPy-0b1220?style=for-the-badge&logo=numpy&logoColor=4DABCF" alt="NumPy and SciPy">
+  <img src="https://img.shields.io/badge/Playwright-0b1220?style=for-the-badge&logo=playwright&logoColor=45BA4B" alt="Playwright">
+  <a href="https://wireless-communications.huguryildiz.com/"><img src="https://img.shields.io/badge/wireless--communications.huguryildiz.com-0b1220?style=for-the-badge&logo=vercel&logoColor=white" alt="Live"></a>
+</p>
+
+---
+
+## What this is
+
+The course has two deliverables built from this repository.
+
+- **The interactive artifact** is a single HTML document that works as both a lecture deck and a study guide. Each scene reveals one idea at a time, so a derivation can be followed step by step, whether it is projected in the lecture room or read alone before an exam. Every derivation is shown in full.
+- **The lecture slides** are six decks, one per chapter. They carry the figures and the formulas students use, and they show no derivations.
+
+The course runs from radio propagation and the link budget, through fading, diversity, equalization and OFDM, to spread spectrum, multiple access and cellular networks. Its one question is how a radio link keeps working when the channel fades, spreads the signal in time and is shared with other users.
+
+Alongside the scenes, the artifact contains:
+
+- **Laboratories.** Each has controls for a link, a channel or a receiver. Moving one updates the plot and the numbers beside it, computed from the definitions at that moment.
+- **Laser pointer and whiteboard.** The Laser button steps the pointer through three states: off, a red dot, and a dot that leaves ink behind it. Pressing `W` opens a whiteboard over the page.
+
+## Topics
+
+| Module | Title | Topics |
 | --- | --- | --- |
-| 1 | Introduction and Radio Propagation | 1–3 |
-| 2 | Fading and Multipath | 4–5 |
-| 3 | Modulation and Diversity in Fading | 6–7 |
-| 4 | Equalization and OFDM | 8–9 |
-| 5 | Spread Spectrum and Multiple Access | 10–11 |
-| 6 | Cellular Systems and Next-Generation Networks | 12–14 |
+| 0 | Using the course artifact | How to move through scenes · the tools · the keyboard shortcuts |
+| 1 | Introduction and radio propagation | Wireless systems today · decibels, noise and the link budget · free-space and two-ray path loss · empirical path-loss models · shadowing, outage and cell coverage |
+| 2 | Fading and multipath | Multipath and the received envelope · Rayleigh and Rician fading · Doppler and coherence time · delay spread and coherence bandwidth · flat and frequency-selective fading |
+| 3 | Modulation and diversity in fading | Error rates of BPSK, QPSK and QAM in noise · average error rate and outage in Rayleigh fading · diversity · selection, equal-gain and maximal-ratio combining |
+| 4 | Equalization and OFDM | Intersymbol interference · the eye diagram · zero-forcing and MMSE equalizers · OFDM, the FFT and the cyclic prefix · peak power · Wi-Fi, LTE and 5G NR numerology |
+| 5 | Spread spectrum and multiple access | Direct-sequence and frequency-hopping spread spectrum · processing gain · the RAKE receiver · CDMA, near-far and power control · FDMA, TDMA and OFDMA · ALOHA and CSMA |
+| 6 | Cellular systems and next-generation networks | The cellular concept and frequency reuse · co-channel interference · handoff and trunking · cell splitting and sectoring · capacity, 4G, 5G and 6G |
 
-The weekly plan, with the formulas and the visual for each week, is in [`docs/course-plan.md`](docs/course-plan.md).
+The modules follow A. Goldsmith, *Wireless Communications* (Cambridge University Press), with section numbers taken from the March 2020 draft of its second edition. Trunking and handoff also follow T. S. Rappaport, *Wireless Communications: Principles and Practice*, Chapter 3. The weekly plan, with the formulas and the visual for each week, is in [`docs/course-plan.md`](docs/course-plan.md).
+
+## How students use it
+
+Students open the course at its site address and work there. Reading progress is kept in the reader's own browser and is not sent anywhere. Press `?` inside the artifact for the keyboard shortcuts.
 
 ## Repository layout
 
 ```text
-slides/    slide sources, build scripts and the converter to Claude Slides
-build/     the interactive artifact: sources in build/src/, the build script and the browser checks
-dist/      the built artifact; never edited by hand
-assets/    the course icon
-demos/     short Python demos run in class (numpy, scipy, matplotlib)
+build/     the artifact: sources in build/src/, the build script, and the browser checks
+slides/    the slide sources, build scripts and the converter to Claude Slides
+verify/    Python scripts that recompute every numerical result independently
+demos/     short Python demos run in class
 docs/      the course plan and the artifact design record
+dist/      generated output; never edited by hand
+assets/    the course icon
 source/    private reference material; not tracked and never redistributed
 ```
 
-How to write and build a deck is in [`slides/README.md`](slides/README.md). The artifact is built with `cd build && node build.js`, which needs only Node.js; its design is in [`docs/artifact-plan.md`](docs/artifact-plan.md).
+`build/src/` is a set of numbered files concatenated in order. Content is data: scenes and laboratories are plain JavaScript objects, and one renderer and one plotting module draw them. Figures are drawn at render time, so they always follow the current light or dark theme.
 
-## Requirements
+## Building
 
-Python 3, Google Chrome and poppler (`pdftoppm`, `pdftocairo`). KaTeX is vendored, so a build needs no network.
+Node.js is the only requirement for the artifact. KaTeX is vendored into the sources, so nothing is installed and nothing is fetched from the network.
 
-The demos need the packages in `requirements.txt`:
+```bash
+cd build && node build.js
+```
+
+The numerical checks and the demos use a local Python environment:
 
 ```bash
 /opt/homebrew/bin/python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+.venv/bin/python verify/verify_scenes.py
 ```
+
+How to write and build a slide deck is in [`slides/README.md`](slides/README.md). The decks also need Google Chrome and poppler (`pdftoppm`, `pdftocairo`).
+
+## Checks
+
+Before a release, the sources pass a chain of checks. Browser checks render every scene and look for overflow, damaged mathematics and labels that collide with a drawn curve, and they drive every laboratory control in both themes. Python scripts recompute every number the course states. The browser checks run through `build/pw.js`, which locates the local Playwright install (set `PW_PATH` if it is elsewhere). A rebuild from unchanged sources leaves `dist/` byte for byte the same.
+
+## Conventions
+
+These are fixed for the whole course and stated in the artifact where a reader first meets them.
+
+- Powers are in dBm, gains and losses in dB, and path loss is a positive number of dB.
+- Noise is white and Gaussian with two-sided power spectral density `N₀/2`, unless a scene says otherwise.
+- Thermal noise power is `kTB`, which is −174 dBm per hertz at `T = 290 K`. With `N₀ = kT`, the noise power in a bandwidth `B` is `N₀B`.
+
+## Design
+
+The visual language, the colour roles of signals and the figure rules are in [`DESIGN.md`](DESIGN.md). The audience, purpose and constraints are in [`PRODUCT.md`](PRODUCT.md). The design is shared with the sibling courses [Communication Systems](https://github.com/huguryildiz/communication-systems), [Digital Communications](https://github.com/huguryildiz/digital-communications) and [Signals and Systems](https://github.com/huguryildiz/signals-and-systems).
+
+## Sources
+
+The content is written in the course's own words, with the textbook as the authority for section numbers, notation and scope. Public lecture material from other universities was read for coverage only. No textbook or reference text, table or figure is quoted, reproduced or redistributed.
 
 ## Licence
 
